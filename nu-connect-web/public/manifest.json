@@ -1,0 +1,18 @@
+{
+  "name": "NU CONNECT — Virtual Campus Plaza",
+  "short_name": "NU CONNECT",
+  "description": "คอมมูนิตี้ 2.5D ลานน้ำพุ ม.นเรศวร สำหรับหาเพื่อนติว เล่นบอร์ดเกม UNO หมากรุก และรับคูปองคาเฟ่ท่าโพธิ์ (Prototype)",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FFFBEB",
+  "theme_color": "#E86F1F",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

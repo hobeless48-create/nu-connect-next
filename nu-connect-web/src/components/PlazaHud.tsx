@@ -1,0 +1,493 @@
+import React, { useState } from 'react';
+import {
+  ChevronDown,
+  ChevronUp,
+  Coffee,
+  Crown,
+  DoorOpen,
+  Gamepad2,
+  Menu,
+  MessageCircle,
+  RotateCcw,
+  Send,
+  ShieldAlert,
+  Shirt,
+  Sparkles,
+  Users,
+  Volume2,
+  VolumeX,
+  X,
+} from 'lucide-react';
+import type {
+  CampusRoom,
+  ChatMessage,
+  MapPropInteractionType,
+  MapPropSpec,
+  ModalName,
+  PlayerProfile,
+  Point2D,
+  RigClipName,
+} from '../types';
+import { PROTOTYPE_DATA_BADGE, QUICK_EMOJIS } from '../data/mockCampusData';
+import { ThumbJoystick } from './ThumbJoystick';
+
+const REACTION_STICKERS = ['❤️', '✨', '🔥', '☕', '🎵'];
+
+interface PlazaHudProps {
+  playerProfile: PlayerProfile;
+  currentRoom: CampusRoom;
+  chatMessages: ChatMessage[];
+  nearbyProp: MapPropSpec | null;
+  dpadVectorRef: React.MutableRefObject<Point2D>;
+  claimedCouponsCount: number;
+  audioMuted: boolean;
+  onToggleMute: () => void;
+  onOpenModal: (modal: Exclude<ModalName, null>) => void;
+  onInteractProp: (type: MapPropInteractionType) => void;
+  onSendChat: (text: string) => void;
+  onPlayEmote: (clip: Extract<RigClipName, 'wave' | 'jump'>) => void;
+  onTriggerReaction: (emoji: string) => void;
+  onResetOnboarding: () => void;
+}
+
+export const PlazaHud: React.FC<PlazaHudProps> = React.memo(({
+  playerProfile,
+  currentRoom,
+  chatMessages,
+  nearbyProp,
+  dpadVectorRef,
+  claimedCouponsCount,
+  audioMuted,
+  onToggleMute,
+  onOpenModal,
+  onInteractProp,
+  onSendChat,
+  onPlayEmote,
+  onTriggerReaction,
+  onResetOnboarding,
+}) => {
+  const [chatInput, setChatInput] = useState('');
+  const [mobileChatOpen, setMobileChatOpen] = useState(false);
+  const [desktopChatExpanded, setDesktopChatExpanded] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [reactionsOpen, setReactionsOpen] = useState(false);
+
+  const handleChatSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!chatInput.trim()) return;
+    onSendChat(chatInput);
+    setChatInput('');
+  };
+
+  const latestMessage = chatMessages[chatMessages.length - 1];
+  const recentMessages = chatMessages.slice(desktopChatExpanded || mobileChatOpen ? -6 : -3);
+
+  const openAndCloseMobileDock = (modal: Exclude<ModalName, null>) => {
+    setMobileMenuOpen(false);
+    onOpenModal(modal);
+  };
+
+  return (
+    <div className="pointer-events-none fixed inset-0 z-20 flex flex-col justify-between pt-[max(0.5rem,env(safe-area-inset-top))] pb-[max(0.5rem,env(safe-area-inset-bottom))] pl-[max(0.5rem,env(safe-area-inset-left))] pr-[max(0.5rem,env(safe-area-inset-right))] sm:p-4">
+      {/* Top Bar */}
+      <header className="flex flex-col gap-2">
+        {/* Compact 1-Row Top Bar on Mobile, Full Toolbar on Desktop */}
+        <div className="flex items-center justify-between gap-1 sm:items-start sm:gap-2">
+          {/* Left: Brand + Profile + Room Switcher */}
+          <div className="pointer-events-auto flex min-w-0 items-center gap-1 sm:gap-2">
+            <button
+              type="button"
+              onClick={onResetOnboarding}
+              title="ตั้งค่าโปรไฟล์ / เริ่มเดโมใหม่"
+              className="flex min-h-[44px] min-w-0 max-w-[116px] items-center gap-1.5 rounded-2xl border border-slate-200/90 bg-white/95 px-2 py-1.5 text-left shadow-md transition hover:bg-orange-50 active:scale-95 sm:max-w-none sm:gap-2 sm:px-3"
+            >
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-orange-500 text-[11px] font-extrabold text-white">
+                NU
+              </span>
+              <span className="min-w-0 leading-tight">
+                <span className="flex items-center gap-1.5">
+                  <span className="truncate text-xs font-bold text-slate-900 sm:text-sm">
+                    {playerProfile.nickname}
+                  </span>
+                  <span className="hidden rounded-full bg-slate-900 px-2 py-0.5 text-[10px] font-semibold text-white md:inline-block">
+                    {PROTOTYPE_DATA_BADGE}
+                  </span>
+                </span>
+                <span className="block truncate text-[10px] font-medium text-slate-500">
+                  {playerProfile.faculty.replace('คณะ', '')}
+                </span>
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => onOpenModal('rooms')}
+              aria-label="สลับห้อง NU CONNECT"
+              className="inline-flex min-h-[44px] shrink-0 items-center gap-1 rounded-2xl border border-slate-200/90 bg-white/95 px-2 py-1.5 text-xs font-bold text-slate-800 shadow-md transition hover:bg-slate-50 active:scale-95 sm:gap-1.5 sm:px-3"
+            >
+              <DoorOpen className="h-4 w-4 shrink-0 text-teal-600" />
+              <span className="max-w-[66px] truncate sm:max-w-[170px]">
+                {currentRoom.shortName}
+              </span>
+              <span className="hidden rounded-full bg-teal-50 px-1.5 py-0.5 text-[10px] font-bold text-teal-700 sm:inline">
+                {currentRoom.occupancy}/{currentRoom.maxCapacity}
+              </span>
+            </button>
+          </div>
+
+          {/* Mobile Controls (< 768px) */}
+          <div className="pointer-events-auto flex shrink-0 items-center gap-1 md:hidden">
+            <button
+              type="button"
+              onClick={onToggleMute}
+              aria-pressed={audioMuted}
+              aria-label={audioMuted ? 'เปิดเสียงเอฟเฟกต์' : 'ปิดเสียงเอฟเฟกต์'}
+              className={`inline-flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-xl border shadow-md active:scale-95 ${
+                audioMuted
+                  ? 'border-slate-300 bg-slate-100 text-slate-500'
+                  : 'border-orange-200 bg-white/95 text-orange-600'
+              }`}
+            >
+              {audioMuted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
+            </button>
+            <button
+              type="button"
+              onClick={() => onOpenModal('quick_match')}
+              className="inline-flex min-h-[44px] shrink-0 items-center gap-1 whitespace-nowrap rounded-xl bg-teal-600 px-2 text-xs font-bold text-white shadow-md active:scale-95"
+            >
+              <Users className="h-4 w-4" />
+              <span>จับคู่</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              aria-expanded={mobileMenuOpen}
+              aria-label="เปิดเมนูฟีเจอร์ทั้งหมด"
+              className="inline-flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white/95 text-slate-800 shadow-md active:scale-95"
+            >
+              {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
+          </div>
+
+          {/* Desktop Action Bar (>= 768px) */}
+          <nav
+            aria-label="เมนูลัด NU CONNECT"
+            className="pointer-events-auto hidden flex-wrap items-center justify-end gap-1.5 md:flex"
+          >
+            <button
+              type="button"
+              onClick={() => onOpenModal('wardrobe')}
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-orange-200 bg-white/95 px-2.5 py-2 text-xs font-bold text-slate-800 shadow-md transition hover:bg-orange-50 active:scale-95"
+            >
+              <Shirt className="h-4 w-4 text-orange-500" />
+              <span>แต่งตัว</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => onOpenModal('quick_match')}
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-teal-200 bg-teal-600 px-3 py-2 text-xs font-bold text-white shadow-md transition hover:bg-teal-700 active:scale-95"
+            >
+              <Users className="h-4 w-4" />
+              <span>Quick Match</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => onOpenModal('uno')}
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-amber-200 bg-white/95 px-2.5 py-2 text-xs font-bold text-slate-800 shadow-md transition hover:bg-amber-50 active:scale-95"
+            >
+              <Gamepad2 className="h-4 w-4 text-amber-600" />
+              <span>UNO</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => onOpenModal('chess')}
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-indigo-200 bg-white/95 px-2.5 py-2 text-xs font-bold text-slate-800 shadow-md transition hover:bg-indigo-50 active:scale-95"
+            >
+              <Crown className="h-4 w-4 text-indigo-600" />
+              <span>หมากรุก</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => onOpenModal('cafe_coupon')}
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-rose-200 bg-white/95 px-2.5 py-2 text-xs font-bold text-slate-800 shadow-md transition hover:bg-rose-50 active:scale-95"
+            >
+              <Coffee className="h-4 w-4 text-rose-500" />
+              <span>คูปอง{claimedCouponsCount > 0 ? ` (${claimedCouponsCount})` : ''}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => onOpenModal('safety')}
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-slate-200 bg-white/95 px-2.5 py-2 text-xs font-bold text-slate-700 shadow-md transition hover:bg-slate-100 active:scale-95"
+              aria-label="ศูนย์ความปลอดภัยและรายงาน"
+            >
+              <ShieldAlert className="h-4 w-4 text-slate-600" />
+              <span>ปลอดภัย</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={onToggleMute}
+              aria-pressed={audioMuted}
+              aria-label={audioMuted ? 'เปิดเสียงเอฟเฟกต์' : 'ปิดเสียงเอฟเฟกต์'}
+              title={audioMuted ? 'เปิดเสียงเอฟเฟกต์' : 'ปิดเสียงเอฟเฟกต์'}
+              className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border px-2.5 py-2 text-xs font-bold shadow-md transition active:scale-95 ${
+                audioMuted
+                  ? 'border-slate-300 bg-slate-100 text-slate-500'
+                  : 'border-orange-200 bg-white/95 text-orange-600 hover:bg-orange-50'
+              }`}
+            >
+              {audioMuted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
+              <span className="hidden lg:inline">{audioMuted ? 'ปิดเสียง' : 'เสียง'}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={onResetOnboarding}
+              className="inline-flex min-h-[40px] items-center gap-1 rounded-xl border border-slate-200 bg-white/95 px-2.5 py-2 text-xs font-bold text-slate-600 shadow-md transition hover:bg-slate-100 active:scale-95"
+              title="ตั้งค่าโปรไฟล์ / เริ่มเดโมใหม่"
+            >
+              <RotateCcw className="h-3.5 w-3.5" />
+              <span className="hidden xl:inline">เริ่มเดโมใหม่</span>
+            </button>
+          </nav>
+        </div>
+
+        {/* Collapsible Mobile Action Dock (< 768px) */}
+        {mobileMenuOpen && (
+          <nav
+            aria-label="เมนูด่วนมือถือ"
+            className="pointer-events-auto grid grid-cols-3 gap-1.5 rounded-2xl border border-slate-200 bg-white/95 p-2 shadow-xl md:hidden"
+          >
+            <button
+              type="button"
+              onClick={() => openAndCloseMobileDock('wardrobe')}
+              className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-orange-50 px-2 text-xs font-bold text-orange-900"
+            >
+              <Shirt className="h-4 w-4 text-orange-500" />
+              <span>แต่งตัว</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => openAndCloseMobileDock('uno')}
+              className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-amber-50 px-2 text-xs font-bold text-amber-900"
+            >
+              <Gamepad2 className="h-4 w-4 text-amber-600" />
+              <span>UNO</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => openAndCloseMobileDock('chess')}
+              className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-indigo-50 px-2 text-xs font-bold text-indigo-900"
+            >
+              <Crown className="h-4 w-4 text-indigo-600" />
+              <span>หมากรุก</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => openAndCloseMobileDock('cafe_coupon')}
+              className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-rose-50 px-2 text-xs font-bold text-rose-900"
+            >
+              <Coffee className="h-4 w-4 text-rose-500" />
+              <span>คูปอง{claimedCouponsCount > 0 ? ` (${claimedCouponsCount})` : ''}</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => openAndCloseMobileDock('safety')}
+              className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-slate-100 px-2 text-xs font-bold text-slate-800"
+            >
+              <ShieldAlert className="h-4 w-4 text-slate-600" />
+              <span>ปลอดภัย</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                onResetOnboarding();
+              }}
+              className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl bg-slate-100 px-2 text-xs font-bold text-slate-700"
+            >
+              <RotateCcw className="h-4 w-4" />
+              <span>ตั้งค่าใหม่</span>
+            </button>
+          </nav>
+        )}
+      </header>
+
+      {/* Bottom Area: Proximity CTA + Collapsible Chat + 360° Thumb Joystick */}
+      <div className="flex flex-col gap-2">
+        {/* Proximity Prompt */}
+        {nearbyProp?.interaction && (
+          <div className="flex justify-center">
+            <button
+              type="button"
+              onClick={() => onInteractProp(nearbyProp.interaction!.type)}
+              className="pointer-events-auto inline-flex min-h-[46px] items-center gap-2 rounded-full border-2 border-white bg-orange-500 px-5 py-2 text-sm font-bold text-white shadow-lg transition hover:bg-orange-600 active:scale-95"
+            >
+              <Sparkles className="h-4 w-4" />
+              <span>{nearbyProp.interaction.label}</span>
+            </button>
+          </div>
+        )}
+
+        <div className="flex items-end justify-between gap-2">
+          {/* Bottom-Left Column: Quick Reactions + Quick Emotes + Chat */}
+          <div className="flex min-w-0 max-w-[calc(100vw-124px)] flex-col gap-1.5 sm:max-w-none">
+            {reactionsOpen && (
+              <div
+                role="group"
+                aria-label="เลือกรีแอ็กชันลอยบนหัว"
+                className="pointer-events-auto inline-flex w-fit items-center gap-1 rounded-2xl border border-orange-200 bg-white/95 p-1 shadow-lg"
+              >
+                {REACTION_STICKERS.map((emoji) => (
+                  <button
+                    key={emoji}
+                    type="button"
+                    onClick={() => {
+                      onTriggerReaction(emoji);
+                      setReactionsOpen(false);
+                    }}
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-xl text-lg transition hover:bg-orange-50 active:scale-90"
+                    aria-label={`ปล่อยรีแอ็กชัน ${emoji}`}
+                  >
+                    {emoji}
+                  </button>
+                ))}
+              </div>
+            )}
+
+            <div className="pointer-events-auto flex flex-wrap items-center gap-1 sm:gap-1.5">
+              <button
+                type="button"
+                onClick={() => onPlayEmote('wave')}
+                className="inline-flex min-h-[40px] items-center gap-1 rounded-full border border-orange-200 bg-white/95 px-2.5 text-xs font-bold text-slate-800 shadow-md transition hover:bg-orange-50 active:scale-95 sm:px-3"
+              >
+                <span>👋 โบกมือ</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => onPlayEmote('jump')}
+                className="inline-flex min-h-[40px] items-center gap-1 rounded-full border border-teal-200 bg-white/95 px-2.5 text-xs font-bold text-slate-800 shadow-md transition hover:bg-teal-50 active:scale-95 sm:px-3"
+              >
+                <span>🎉 กระโดด</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setReactionsOpen((prev) => !prev)}
+                aria-expanded={reactionsOpen}
+                className={`inline-flex min-h-[40px] items-center gap-1 rounded-full border px-2.5 text-xs font-bold shadow-md transition active:scale-95 sm:px-3 ${
+                  reactionsOpen
+                    ? 'border-orange-500 bg-orange-500 text-white'
+                    : 'border-amber-200 bg-white/95 text-slate-800 hover:bg-amber-50'
+                }`}
+              >
+                <span>✨ รีแอ็ก</span>
+              </button>
+            </div>
+
+            <section
+              aria-label="แชตลาน NU Plaza"
+              className="pointer-events-auto w-full"
+            >
+            {/* Mobile Collapsed Pill (< 640px when !mobileChatOpen) */}
+            {!mobileChatOpen && (
+              <button
+                type="button"
+                onClick={() => setMobileChatOpen(true)}
+                className="flex min-h-[44px] w-full items-center gap-2 rounded-2xl border border-slate-700/70 bg-slate-900/84 px-3 py-2 text-left text-white shadow-lg sm:hidden"
+              >
+                <MessageCircle className="h-4 w-4 shrink-0 text-orange-300" />
+                <span className="min-w-0 flex-1 truncate text-xs">
+                  <strong className="text-orange-300">{latestMessage?.senderName}: </strong>
+                  {latestMessage?.text}
+                </span>
+                <ChevronUp className="h-4 w-4 shrink-0 text-slate-300" />
+              </button>
+            )}
+
+            {/* Expanded Chat Card (always on sm:+, toggleable on mobile) */}
+            <div
+              className={`${
+                mobileChatOpen ? 'flex' : 'hidden sm:flex'
+              } w-[245px] flex-col gap-1.5 rounded-2xl border border-slate-700/70 bg-slate-900/84 p-2 text-white shadow-lg sm:w-[340px] sm:p-2.5`}
+            >
+              <div className="flex items-center justify-between text-[11px] text-slate-200">
+                <span className="font-semibold">แชต: {currentRoom.shortName}</span>
+                <div className="flex items-center gap-1">
+                  <button
+                    type="button"
+                    onClick={() => setDesktopChatExpanded((prev) => !prev)}
+                    className="hidden min-h-[28px] rounded px-1.5 text-[11px] font-medium text-orange-300 hover:bg-white/10 sm:inline-flex sm:items-center"
+                  >
+                    {desktopChatExpanded ? 'ย่อลง' : 'ดูเพิ่ม'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setMobileChatOpen(false)}
+                    className="inline-flex min-h-[32px] items-center gap-0.5 rounded px-2 text-[11px] font-semibold text-orange-300 sm:hidden"
+                    aria-label="พับกล่องแชต"
+                  >
+                    <span>พับ</span>
+                    <ChevronDown className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+              </div>
+
+              <div className="max-h-24 space-y-1 overflow-y-auto pr-1 text-[11.5px] leading-snug sm:max-h-28">
+                {recentMessages.map((msg) => (
+                  <div
+                    key={msg.id}
+                    className={msg.isSystem ? 'text-amber-200' : 'text-white'}
+                  >
+                    <span className="font-bold text-orange-300">{msg.senderName}: </span>
+                    <span>{msg.text}</span>
+                  </div>
+                ))}
+              </div>
+
+              <div className="flex items-center gap-1 overflow-x-auto pb-0.5">
+                {QUICK_EMOJIS.map((emoji) => (
+                  <button
+                    key={emoji}
+                    type="button"
+                    onClick={() => onSendChat(emoji)}
+                    className="inline-flex h-8 min-w-[30px] shrink-0 items-center justify-center rounded-lg bg-white/12 text-sm hover:bg-white/25 active:scale-95"
+                    aria-label={`ส่งอีโมจิ ${emoji}`}
+                  >
+                    {emoji}
+                  </button>
+                ))}
+              </div>
+
+              <form onSubmit={handleChatSubmit} className="flex items-center gap-1.5">
+                <input
+                  type="text"
+                  value={chatInput}
+                  onChange={(e) => setChatInput(e.target.value)}
+                  placeholder="พิมพ์ทักทาย..."
+                  maxLength={80}
+                  className="min-h-[42px] min-w-0 flex-1 rounded-xl border border-white/25 bg-white/15 px-2.5 text-[16px] text-white placeholder:text-slate-300 focus:border-orange-400 focus:outline-none sm:text-xs"
+                />
+                <button
+                  type="submit"
+                  className="inline-flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-xl bg-orange-500 text-white shadow hover:bg-orange-600 active:scale-95"
+                  aria-label="ส่งข้อความแชต"
+                >
+                  <Send className="h-4 w-4" />
+                </button>
+              </form>
+            </div>
+          </section>
+          </div>
+
+          {/* Bottom-Right 360° Floating Thumb Joystick */}
+          <ThumbJoystick vectorRef={dpadVectorRef} />
+        </div>
+      </div>
+    </div>
+  );
+});

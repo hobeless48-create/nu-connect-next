@@ -1,0 +1,280 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+
+  <defs>
+    <!-- Soft ground shadow gradient -->
+    <radialGradient id="shadowGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#4A3654" stop-opacity="0.34"/>
+      <stop offset="56%" stop-color="#5E4969" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#5E4969" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Skin gradients (warm creamy peach) -->
+    <radialGradient id="skinFaceGrad" cx="44%" cy="36%" r="64%">
+      <stop offset="0%" stop-color="#FFF6EE"/>
+      <stop offset="64%" stop-color="#FFE4D3"/>
+      <stop offset="100%" stop-color="#F6C8B2"/>
+    </radialGradient>
+    <linearGradient id="skinBodyGrad" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#FFF2E8"/>
+      <stop offset="58%" stop-color="#FFE1CE"/>
+      <stop offset="100%" stop-color="#F4C3AC"/>
+    </linearGradient>
+    <linearGradient id="skinLegGrad" x1="25%" y1="0%" x2="75%" y2="100%">
+      <stop offset="0%" stop-color="#F4C5AF"/>
+      <stop offset="28%" stop-color="#FFE5D4"/>
+      <stop offset="100%" stop-color="#F4C3AC"/>
+    </linearGradient>
+
+    <!-- Cheek & knee blush -->
+    <radialGradient id="blushGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FF789A" stop-opacity="0.60"/>
+      <stop offset="52%" stop-color="#FF9DB6" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#FFB9CA" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bodyBlushGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFA0B7" stop-opacity="0.36"/>
+      <stop offset="100%" stop-color="#FFA0B7" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Hair gradients (Warm Milk-Chocolate Chestnut with rosy-caramel warmth) -->
+    <linearGradient id="hairMainGrad" x1="30%" y1="0%" x2="70%" y2="100%">
+      <stop offset="0%" stop-color="#915C47"/>
+      <stop offset="40%" stop-color="#724334"/>
+      <stop offset="85%" stop-color="#583126"/>
+      <stop offset="100%" stop-color="#4A271E"/>
+    </linearGradient>
+    <linearGradient id="hairBackGrad" x1="40%" y1="0%" x2="60%" y2="100%">
+      <stop offset="0%" stop-color="#60362B"/>
+      <stop offset="52%" stop-color="#704234"/>
+      <stop offset="100%" stop-color="#4B2820"/>
+    </linearGradient>
+    <linearGradient id="hairBackLight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#A66D55" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#704234" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="hairShineGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFEDE0" stop-opacity="0.78"/>
+      <stop offset="100%" stop-color="#E7AC8D" stop-opacity="0.16"/>
+    </linearGradient>
+
+    <!-- Eye iris gradient (Jewel-like Caramel-Cocoa LINE PLAY eyes) -->
+    <linearGradient id="irisGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#311815"/>
+      <stop offset="38%" stop-color="#613326"/>
+      <stop offset="72%" stop-color="#BC6F44"/>
+      <stop offset="100%" stop-color="#F7BF72"/>
+    </linearGradient>
+    <radialGradient id="irisLowerGlow" cx="50%" cy="76%" r="50%">
+      <stop offset="0%" stop-color="#FFF0BC" stop-opacity="0.95"/>
+      <stop offset="60%" stop-color="#F6B05E" stop-opacity="0.52"/>
+      <stop offset="100%" stop-color="#F6B05E" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Outfit 1: NU Student Uniform (warm pastel shadows, never cold grey) -->
+    <linearGradient id="shirtWhiteGrad" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="66%" stop-color="#F8F7FC"/>
+      <stop offset="100%" stop-color="#E3E3F0"/>
+    </linearGradient>
+    <linearGradient id="skirtNavyGrad" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#3D4A6B"/>
+      <stop offset="55%" stop-color="#2A334D"/>
+      <stop offset="100%" stop-color="#1E253A"/>
+    </linearGradient>
+    <linearGradient id="nuOrangeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFB854"/>
+      <stop offset="52%" stop-color="#F58220"/>
+      <stop offset="100%" stop-color="#D25D0D"/>
+    </linearGradient>
+    <linearGradient id="goldPinGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF4B8"/>
+      <stop offset="50%" stop-color="#F8BC36"/>
+      <stop offset="100%" stop-color="#C87A14"/>
+    </linearGradient>
+    <linearGradient id="shoeDarkGrad" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#533B3D"/>
+      <stop offset="52%" stop-color="#332225"/>
+      <stop offset="100%" stop-color="#201417"/>
+    </linearGradient>
+
+    <!-- Outfit 2: NU Engineering Workshop -->
+    <linearGradient id="workshopGrad" x1="18%" y1="0%" x2="82%" y2="100%">
+      <stop offset="0%" stop-color="#A63248"/>
+      <stop offset="52%" stop-color="#802034"/>
+      <stop offset="100%" stop-color="#5A1322"/>
+    </linearGradient>
+    <linearGradient id="denimGrad" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#6687B2"/>
+      <stop offset="55%" stop-color="#4B6890"/>
+      <stop offset="100%" stop-color="#364D6E"/>
+    </linearGradient>
+    <linearGradient id="sneakerOrangeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFA94D"/>
+      <stop offset="55%" stop-color="#F2781C"/>
+      <stop offset="100%" stop-color="#C95409"/>
+    </linearGradient>
+
+    <!-- Accessory: NU Cat-Ear Headband -->
+    <linearGradient id="catEarOuterGrad" x1="30%" y1="0%" x2="70%" y2="100%">
+      <stop offset="0%" stop-color="#FFAC54"/>
+      <stop offset="55%" stop-color="#F58220"/>
+      <stop offset="100%" stop-color="#D25D10"/>
+    </linearGradient>
+    <linearGradient id="catEarInnerGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#FFF4EA"/>
+      <stop offset="60%" stop-color="#FFD6BF"/>
+      <stop offset="100%" stop-color="#F6A893"/>
+    </linearGradient>
+
+    <filter id="softBlur2" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2.0"/>
+    </filter>
+    <filter id="softBlur4" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4.0"/>
+    </filter>
+  </defs>
+
+
+  <g id="layer-body-base">
+    <!-- === LEGS & FEET (3/4 standing stance, centered on anchor x=256, y=448) === -->
+    <!-- Viewer's left leg (planted slightly back/left, toe gently angled right) -->
+    <path d="
+      M 227,374
+      C 224,394 224,415 225,431
+      C 225,438 223,442 226,445
+      C 230,447 244,447 248,444
+      C 250,441 247,433 247,424
+      C 247,408 249,390 250,376 Z"
+      fill="url(#skinLegGrad)" stroke="#4D2F2A" stroke-width="3"
+      stroke-linejoin="round" stroke-linecap="round"/>
+
+    <!-- Viewer's right leg (stepping gently forward/angled slightly right) -->
+    <path d="
+      M 263,376
+      C 264,392 266,410 266,426
+      C 266,435 266,442 270,445
+      C 275,447 289,447 292,444
+      C 295,441 290,437 289,430
+      C 289,414 288,393 285,374 Z"
+      fill="url(#skinLegGrad)" stroke="#4D2F2A" stroke-width="3"
+      stroke-linejoin="round" stroke-linecap="round"/>
+
+    <!-- Subtle cute knee blush -->
+    <ellipse cx="237" cy="408" rx="6.5" ry="3.8" fill="url(#bodyBlushGrad)"/>
+    <ellipse cx="277" cy="408" rx="6.5" ry="3.8" fill="url(#bodyBlushGrad)"/>
+
+    <!-- === RIGHT ARM (viewer's right — slightly behind torso in 3/4 turn) === -->
+    <path d="
+      M 285,308
+      C 299,315 308,332 311,349
+      C 313,360 311,369 305,372
+      C 299,375 293,370 291,361
+      C 289,351 286,339 282,328 Z"
+      fill="url(#skinBodyGrad)" stroke="#4D2F2A" stroke-width="3"
+      stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M 297,361 C 294,363 294,367 298,369"
+      fill="none" stroke="#4D2F2A" stroke-width="1.9" stroke-linecap="round"/>
+
+    <!-- === TORSO (delicate 3/4 Chibi body) === -->
+    <path d="
+      M 244,296
+      L 268,296
+      C 278,299 287,304 290,314
+      C 292,332 293,356 291,376
+      C 290,384 277,389 256,389
+      C 235,389 222,384 221,376
+      C 219,356 220,332 222,314
+      C 225,304 234,299 244,296 Z"
+      fill="url(#skinBodyGrad)" stroke="#4D2F2A" stroke-width="3"
+      stroke-linejoin="round"/>
+
+    <!-- Clean pastel base undergarments (strictly inside torso so outfits cover 100%) -->
+    <path d="
+      M 234,306
+      L 242,306 L 244,320
+      Q 257,325 270,320
+      L 272,306 L 280,306
+      L 284,322 C 287,340 288,356 287,366
+      Q 257,372 226,366
+      C 225,356 226,340 229,322 Z"
+      fill="#FFF6F0" stroke="#D8B9B2" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="
+      M 226,363
+      Q 257,369 287,363
+      L 288,379
+      C 285,386 271,388 261,385
+      L 256,380 L 251,385
+      C 241,388 227,386 224,379 Z"
+      fill="#FBE4E6" stroke="#D9A8B0" stroke-width="1.8" stroke-linejoin="round"/>
+
+    <!-- === LEFT ARM (viewer's left — closer shoulder, cute soft curve forward) === -->
+    <path d="
+      M 225,307
+      C 212,315 203,333 200,351
+      C 198,362 201,372 208,374
+      C 214,376 221,371 222,362
+      C 224,352 226,340 230,329 Z"
+      fill="url(#skinBodyGrad)" stroke="#4D2F2A" stroke-width="3"
+      stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M 216,362 C 219,364 219,368 215,370"
+      fill="none" stroke="#4D2F2A" stroke-width="1.9" stroke-linecap="round"/>
+
+    <!-- === NECK & CHIN CAST SHADOW === -->
+    <path d="M 244,284 L 244,302 C 244,307 268,307 268,302 L 268,284 Z"
+      fill="#F7CCB5" stroke="#4D2F2A" stroke-width="2.8" stroke-linejoin="round"/>
+    <ellipse cx="256" cy="294" rx="13" ry="6" fill="#E3A991" opacity="0.68"/>
+
+    <!-- === EARS (3/4 asymmetry: left ear fuller/closer, right ear softly tucked) === -->
+    <!-- Left ear -->
+    <path d="
+      M 176,227
+      C 162,228 159,248 166,258
+      C 172,265 180,263 182,256 Z"
+      fill="#FFE2CF" stroke="#4D2F2A" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M 174,237 C 169,240 169,249 175,253"
+      fill="none" stroke="#D89885" stroke-width="2.2" stroke-linecap="round"/>
+
+    <!-- Right ear (smaller/tucked back in 3/4 view) -->
+    <path d="
+      M 336,229
+      C 345,231 347,247 341,255
+      C 338,260 332,260 330,254 Z"
+      fill="#F6CCB6" stroke="#4D2F2A" stroke-width="2.9" stroke-linejoin="round"/>
+    <path d="M 336,238 C 340,241 340,248 336,251"
+      fill="none" stroke="#D29280" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- === HEAD (signature LINE PLAY 3/4 squishy-mochi cheek silhouette!) === -->
+    <path d="
+      M 255,130
+      C 304,130 337,161 339,209
+      C 340,231 342,252 334,269
+      C 323,288 296,296 260,296
+      C 221,296 190,289 177,270
+      C 169,253 171,232 173,210
+      C 176,162 208,130 255,130 Z"
+      fill="url(#skinFaceGrad)" stroke="#4D2F2A" stroke-width="3.2"
+      stroke-linejoin="round"/>
+
+    <!-- Soft cel shadow along lower jaw & subtle 3/4 far cheek -->
+    <path d="
+      M 185,272
+      C 202,289 231,294 260,294
+      C 290,294 316,288 330,270
+      C 315,283 289,289 260,289
+      C 229,289 201,283 185,272 Z"
+      fill="#EBB198" opacity="0.46"/>
+    <!-- Subtle bang shadow on forehead -->
+    <path d="
+      M 184,187
+      Q 222,206 258,203
+      Q 295,205 330,188
+      Q 295,195 258,193
+      Q 220,196 184,187 Z"
+      fill="#E5A790" opacity="0.30" filter="url(#softBlur2)"/>
+
+    <!-- Subtle warm base cheek glow -->
+    <ellipse cx="199" cy="260" rx="18" ry="10" fill="url(#bodyBlushGrad)"/>
+    <ellipse cx="316" cy="260" rx="16" ry="9.5" fill="url(#bodyBlushGrad)"/>
+  </g>
+
+</svg>

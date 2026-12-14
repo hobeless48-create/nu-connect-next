@@ -1,0 +1,133 @@
+{
+  "world": {
+    "width": 1600,
+    "height": 1000
+  },
+  "background": "map_bg.png",
+  "spawn": {
+    "x": 800,
+    "y": 640
+  },
+  "walkBounds": {
+    "minX": 140,
+    "maxX": 1460,
+    "minY": 310,
+    "maxY": 910
+  },
+  "props": [
+    {
+      "id": "nu_fountain",
+      "file": "prop_fountain.png",
+      "width": 320,
+      "height": 260,
+      "x": 800,
+      "y": 520,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "collision": {
+        "rx": 95,
+        "ry": 48
+      },
+      "interaction": null
+    },
+    {
+      "id": "uno_table",
+      "file": "prop_uno_table.png",
+      "width": 260,
+      "height": 210,
+      "x": 420,
+      "y": 650,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.78
+      },
+      "collision": {
+        "rx": 78,
+        "ry": 40
+      },
+      "interaction": {
+        "type": "uno",
+        "label": "เล่น UNO Party",
+        "radius": 145
+      }
+    },
+    {
+      "id": "study_gazebo",
+      "file": "prop_study_gazebo.png",
+      "width": 300,
+      "height": 260,
+      "x": 1180,
+      "y": 540,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.8
+      },
+      "collision": {
+        "rx": 90,
+        "ry": 46
+      },
+      "interaction": {
+        "type": "quick_match",
+        "label": "หาเพื่อนติว / Quick Match",
+        "radius": 160
+      }
+    },
+    {
+      "id": "cafe_booth",
+      "file": "prop_cafe_booth.png",
+      "width": 280,
+      "height": 250,
+      "x": 1190,
+      "y": 780,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.82
+      },
+      "collision": {
+        "rx": 82,
+        "ry": 42
+      },
+      "interaction": {
+        "type": "cafe_coupon",
+        "label": "รับคูปองคาเฟ่ท่าโพธิ์",
+        "radius": 155
+      }
+    },
+    {
+      "id": "tree_left",
+      "file": "prop_tree.png",
+      "width": 200,
+      "height": 240,
+      "x": 240,
+      "y": 440,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.85
+      },
+      "collision": {
+        "rx": 40,
+        "ry": 22
+      },
+      "interaction": null
+    },
+    {
+      "id": "tree_right",
+      "file": "prop_tree.png",
+      "width": 200,
+      "height": 240,
+      "x": 1380,
+      "y": 440,
+      "anchor": {
+        "x": 0.5,
+        "y": 0.85
+      },
+      "collision": {
+        "rx": 40,
+        "ry": 22
+      },
+      "interaction": null
+    }
+  ]
+}

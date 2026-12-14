@@ -1,0 +1,359 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+
+  <defs>
+    <!-- Skin tone for held-object fingers matching body_base -->
+    <linearGradient id="skinHandGrad" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#FFF2E8"/>
+      <stop offset="60%" stop-color="#FFE1CE"/>
+      <stop offset="100%" stop-color="#F4C3AC"/>
+    </linearGradient>
+
+    <!-- Cheek blush gradients matching face_01 -->
+    <radialGradient id="blushGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FF789A" stop-opacity="0.62"/>
+      <stop offset="52%" stop-color="#FF9DB6" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#FFB9CA" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="blushSoftGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FF8DA8" stop-opacity="0.38"/>
+      <stop offset="60%" stop-color="#FFB0C2" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#FFB9CA" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Eye iris gradients matching face_01 -->
+    <linearGradient id="irisGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#311815"/>
+      <stop offset="38%" stop-color="#613326"/>
+      <stop offset="72%" stop-color="#BC6F44"/>
+      <stop offset="100%" stop-color="#F7BF72"/>
+    </linearGradient>
+    <linearGradient id="irisFocusedGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#291412"/>
+      <stop offset="44%" stop-color="#572D24"/>
+      <stop offset="78%" stop-color="#A6603E"/>
+      <stop offset="100%" stop-color="#E6A65F"/>
+    </linearGradient>
+    <radialGradient id="irisLowerGlow" cx="50%" cy="76%" r="50%">
+      <stop offset="0%" stop-color="#FFF0BC" stop-opacity="0.95"/>
+      <stop offset="60%" stop-color="#F6B05E" stop-opacity="0.52"/>
+      <stop offset="100%" stop-color="#F6B05E" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- NU Signature Orange & Gold -->
+    <linearGradient id="nuOrangeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFB854"/>
+      <stop offset="52%" stop-color="#F58220"/>
+      <stop offset="100%" stop-color="#D25D0D"/>
+    </linearGradient>
+    <linearGradient id="goldPinGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF4B8"/>
+      <stop offset="50%" stop-color="#F8BC36"/>
+      <stop offset="100%" stop-color="#C87A14"/>
+    </linearGradient>
+
+    <!-- Outfit 03: Medical & Health Coat -->
+    <linearGradient id="labCoatGrad" x1="18%" y1="0%" x2="82%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="62%" stop-color="#F5F8FC"/>
+      <stop offset="100%" stop-color="#DCE5F0"/>
+    </linearGradient>
+    <linearGradient id="scrubMintGrad" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#9BE5D4"/>
+      <stop offset="55%" stop-color="#65C4B1"/>
+      <stop offset="100%" stop-color="#48A291"/>
+    </linearGradient>
+    <linearGradient id="medPantsGrad" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#4A5C75"/>
+      <stop offset="55%" stop-color="#344257"/>
+      <stop offset="100%" stop-color="#253042"/>
+    </linearGradient>
+    <linearGradient id="medShoeGrad" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="68%" stop-color="#EEF5F7"/>
+      <stop offset="100%" stop-color="#D1E4E6"/>
+    </linearGradient>
+    <linearGradient id="metalSilverGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="48%" stop-color="#C8D4E0"/>
+      <stop offset="100%" stop-color="#8797A8"/>
+    </linearGradient>
+
+    <!-- Outfit 04: NU Street Hoodie -->
+    <linearGradient id="hoodieOrangeGrad" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#FFA94D"/>
+      <stop offset="48%" stop-color="#F58220"/>
+      <stop offset="100%" stop-color="#CE580D"/>
+    </linearGradient>
+    <linearGradient id="hoodieCreamGrad" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF8"/>
+      <stop offset="65%" stop-color="#F8EDE0"/>
+      <stop offset="100%" stop-color="#E5D3BE"/>
+    </linearGradient>
+    <linearGradient id="joggerGrad" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#585D70"/>
+      <stop offset="55%" stop-color="#3E4354"/>
+      <stop offset="100%" stop-color="#2C303D"/>
+    </linearGradient>
+    <linearGradient id="streetShoeGrad" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#FFF9F0"/>
+      <stop offset="60%" stop-color="#EFE4D6"/>
+      <stop offset="100%" stop-color="#D7C6B4"/>
+    </linearGradient>
+
+    <!-- Outfit 05: Tha Pho Cafe Casual -->
+    <linearGradient id="matchaCardiganGrad" x1="18%" y1="0%" x2="82%" y2="100%">
+      <stop offset="0%" stop-color="#C9E8BB"/>
+      <stop offset="52%" stop-color="#98C988"/>
+      <stop offset="100%" stop-color="#75A668"/>
+    </linearGradient>
+    <linearGradient id="latteSkirtGrad" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#E5C7A8"/>
+      <stop offset="55%" stop-color="#C9A27E"/>
+      <stop offset="100%" stop-color="#A8805D"/>
+    </linearGradient>
+    <linearGradient id="loaferCaramelGrad" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#B87A54"/>
+      <stop offset="55%" stop-color="#8F5534"/>
+      <stop offset="100%" stop-color="#6B3B21"/>
+    </linearGradient>
+    <linearGradient id="toteCanvasGrad" x1="10%" y1="0%" x2="90%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF7"/>
+      <stop offset="65%" stop-color="#F5EADB"/>
+      <stop offset="100%" stop-color="#E3D2BE"/>
+    </linearGradient>
+
+    <!-- Hair 02: Soft Espresso-Black Bob -->
+    <linearGradient id="hairBobMainGrad" x1="30%" y1="0%" x2="70%" y2="100%">
+      <stop offset="0%" stop-color="#53424A"/>
+      <stop offset="38%" stop-color="#3A2C33"/>
+      <stop offset="82%" stop-color="#271D23"/>
+      <stop offset="100%" stop-color="#1E161B"/>
+    </linearGradient>
+    <linearGradient id="hairBobBackGrad" x1="40%" y1="0%" x2="60%" y2="100%">
+      <stop offset="0%" stop-color="#35282F"/>
+      <stop offset="55%" stop-color="#2B2026"/>
+      <stop offset="100%" stop-color="#1B1318"/>
+    </linearGradient>
+    <linearGradient id="hairBobShineGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F7E4EE" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#B090A1" stop-opacity="0.14"/>
+    </linearGradient>
+
+    <!-- Hair 03: Sporty Short Dark Brown -->
+    <linearGradient id="hairShortMainGrad" x1="30%" y1="0%" x2="70%" y2="100%">
+      <stop offset="0%" stop-color="#765140"/>
+      <stop offset="40%" stop-color="#55362A"/>
+      <stop offset="84%" stop-color="#3F251C"/>
+      <stop offset="100%" stop-color="#321C15"/>
+    </linearGradient>
+    <linearGradient id="hairShortBackGrad" x1="40%" y1="0%" x2="60%" y2="100%">
+      <stop offset="0%" stop-color="#4A2E24"/>
+      <stop offset="100%" stop-color="#321D16"/>
+    </linearGradient>
+    <linearGradient id="hairShortShineGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFE6D4" stop-opacity="0.68"/>
+      <stop offset="100%" stop-color="#C79277" stop-opacity="0.14"/>
+    </linearGradient>
+
+    <!-- Hair 04: Warm Caramel High Ponytail -->
+    <linearGradient id="hairCaramelMainGrad" x1="28%" y1="0%" x2="72%" y2="100%">
+      <stop offset="0%" stop-color="#E5A260"/>
+      <stop offset="40%" stop-color="#C47B3D"/>
+      <stop offset="84%" stop-color="#9E5B29"/>
+      <stop offset="100%" stop-color="#84481E"/>
+    </linearGradient>
+    <linearGradient id="hairCaramelTailGrad" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#D8914E"/>
+      <stop offset="50%" stop-color="#B56C32"/>
+      <stop offset="100%" stop-color="#894B20"/>
+    </linearGradient>
+    <linearGradient id="hairCaramelShineGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF7DC" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#F2C07E" stop-opacity="0.16"/>
+    </linearGradient>
+
+    <!-- Accessory 02: Study Glasses -->
+    <linearGradient id="glassesFrameGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9A6042"/>
+      <stop offset="50%" stop-color="#6E3E29"/>
+      <stop offset="100%" stop-color="#4F2B1D"/>
+    </linearGradient>
+
+    <!-- Accessory 03: Pastel Orange-Cream Headphones -->
+    <linearGradient id="hpBandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFC06B"/>
+      <stop offset="50%" stop-color="#F58220"/>
+      <stop offset="100%" stop-color="#D66010"/>
+    </linearGradient>
+    <linearGradient id="hpCreamGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="65%" stop-color="#F8ECDD"/>
+      <stop offset="100%" stop-color="#E3CEB8"/>
+    </linearGradient>
+
+    <!-- Accessory 04: Tha Pho Iced Thai Tea Cup -->
+    <linearGradient id="thaiTeaGrad" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#FF9B42"/>
+      <stop offset="45%" stop-color="#EA6E1D"/>
+      <stop offset="100%" stop-color="#C4480E"/>
+    </linearGradient>
+    <linearGradient id="kraftSleeveGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E8C399"/>
+      <stop offset="60%" stop-color="#D4A473"/>
+      <stop offset="100%" stop-color="#B88555"/>
+    </linearGradient>
+
+    <filter id="softBlur2" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2.0"/>
+    </filter>
+    <filter id="softBlur4" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4.0"/>
+    </filter>
+  </defs>
+
+
+  <g id="layer-outfit-04-nu-hoodie">
+    <!-- === CHUNKY STREET SNEAKERS (cream + charcoal + NU orange accent, soles on y=448) === -->
+    <!-- Left sneaker -->
+    <path d="
+      M 221,426
+      L 249,426
+      C 252,432 253,440 251,445
+      C 247,448 222,448 217,445
+      C 215,440 218,432 221,426 Z"
+      fill="url(#streetShoeGrad)" stroke="#4D2F2A" stroke-width="2.8" stroke-linejoin="round"/>
+    <!-- Charcoal collar trim & orange swoosh stripe -->
+    <path d="M 221,426 L 249,426 L 249,431 L 220,431 Z" fill="#3E4354" stroke="#4D2F2A" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M 220,437 Q 234,440 248,435" fill="none" stroke="#F58220" stroke-width="3.2" stroke-linecap="round"/>
+    <!-- Thick white street sole -->
+    <path d="M 217,442 Q 234,445 251,442 L 250,446 C 245,448 223,448 218,446 Z"
+      fill="#FFFFFF" stroke="#4D2F2A" stroke-width="2.2" stroke-linejoin="round"/>
+
+    <!-- Right sneaker -->
+    <path d="
+      M 264,426
+      L 292,426
+      C 295,432 300,440 298,445
+      C 293,448 267,448 264,445
+      C 262,440 262,432 264,426 Z"
+      fill="url(#streetShoeGrad)" stroke="#4D2F2A" stroke-width="2.8" stroke-linejoin="round"/>
+    <path d="M 264,426 L 292,426 L 293,431 L 264,431 Z" fill="#3E4354" stroke="#4D2F2A" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M 266,435 Q 280,440 295,437" fill="none" stroke="#F58220" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M 264,442 Q 281,445 298,442 L 297,446 C 292,448 269,448 265,446 Z"
+      fill="#FFFFFF" stroke="#4D2F2A" stroke-width="2.2" stroke-linejoin="round"/>
+
+    <!-- === COMFY CHARCOAL STREET JOGGER PANTS === -->
+    <path d="
+      M 220,366
+      L 292,366
+      C 296,385 296,408 293,427
+      L 263,427
+      C 262,412 260,399 257,392
+      C 253,399 251,412 249,427
+      L 219,427
+      C 216,408 216,385 220,366 Z"
+      fill="url(#joggerGrad)" stroke="#4D2F2A" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Subtle cream athletic side stripes -->
+    <path d="M 222,374 Q 220,398 222,421" fill="none" stroke="#F5E8D8" stroke-width="2.6" stroke-linecap="round" opacity="0.72"/>
+    <path d="M 290,374 Q 292,398 290,421" fill="none" stroke="#F5E8D8" stroke-width="2.6" stroke-linecap="round" opacity="0.72"/>
+    <!-- Ribbed jogger ankle cuffs -->
+    <rect x="219" y="420" width="31" height="8.5" rx="3" fill="#2E3240" stroke="#4D2F2A" stroke-width="2.3"/>
+    <rect x="262" y="420" width="31" height="8.5" rx="3" fill="#2E3240" stroke="#4D2F2A" stroke-width="2.3"/>
+
+    <!-- === COLORBLOCK CREAM RAGLAN SLEEVES WITH NU ORANGE RIBBED CUFFS === -->
+    <!-- Left hoodie sleeve -->
+    <path d="
+      M 228,302
+      C 208,308 195,327 194,353
+      Q 208,359 222,354
+      L 228,322 Z"
+      fill="url(#hoodieCreamGrad)" stroke="#4D2F2A" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M 194,346 Q 208,352 222,347 L 222,355 Q 208,360 194,354 Z"
+      fill="url(#hoodieOrangeGrad)" stroke="#4D2F2A" stroke-width="2.3" stroke-linejoin="round"/>
+    <!-- Sleeve orange racing stripe -->
+    <path d="M 210,312 Q 203,328 202,344" fill="none" stroke="#F58220" stroke-width="2.8" stroke-linecap="round" opacity="0.75"/>
+
+    <!-- Right hoodie sleeve -->
+    <path d="
+      M 284,302
+      C 303,308 315,327 316,353
+      Q 303,359 289,354
+      L 283,322 Z"
+      fill="url(#hoodieCreamGrad)" stroke="#4D2F2A" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M 289,347 Q 303,352 316,346 L 316,354 Q 303,360 289,355 Z"
+      fill="url(#hoodieOrangeGrad)" stroke="#4D2F2A" stroke-width="2.3" stroke-linejoin="round"/>
+    <path d="M 302,312 Q 308,328 309,344" fill="none" stroke="#F58220" stroke-width="2.8" stroke-linecap="round" opacity="0.75"/>
+
+    <!-- === COZY OVERSIZED NU ORANGE HOODIE BODY === -->
+    <path d="
+      M 239,297
+      L 273,297
+      C 285,301 294,307 296,319
+      L 298,373
+      Q 257,382 214,373
+      L 216,319
+      C 218,307 227,301 239,297 Z"
+      fill="url(#hoodieOrangeGrad)" stroke="#4D2F2A" stroke-width="3" stroke-linejoin="round"/>
+
+    <!-- Cream colorblock upper chest band / stripe -->
+    <path d="
+      M 216,321
+      Q 257,327 296,321
+      L 297,347
+      Q 257,353 215,347 Z"
+      fill="url(#hoodieCreamGrad)" stroke="#4D2F2A" stroke-width="2.2" stroke-linejoin="round"/>
+
+    <!-- Ribbed cream bottom hoodie waistband -->
+    <path d="
+      M 215,371
+      Q 257,379 297,371
+      L 296,380
+      Q 257,388 216,380 Z"
+      fill="url(#hoodieCreamGrad)" stroke="#4D2F2A" stroke-width="2.6" stroke-linejoin="round"/>
+    <!-- Subtle ribbed lines -->
+    <line x1="234" y1="376" x2="234" y2="382" stroke="#D7C3AE" stroke-width="1.6"/>
+    <line x1="257" y1="378" x2="257" y2="384" stroke="#D7C3AE" stroke-width="1.6"/>
+    <line x1="280" y1="376" x2="280" y2="382" stroke="#D7C3AE" stroke-width="1.6"/>
+
+    <!-- Front kangaroo pouch pocket -->
+    <path d="
+      M 232,352
+      Q 257,356 282,352
+      L 287,372
+      Q 257,377 227,372 Z"
+      fill="#DF6812" stroke="#4D2F2A" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M 234,354 L 229,370" stroke="#FFE4C4" stroke-width="1.3" stroke-linecap="round" opacity="0.55"/>
+    <path d="M 280,354 L 285,370" stroke="#FFE4C4" stroke-width="1.3" stroke-linecap="round" opacity="0.55"/>
+
+    <!-- === VECTOR VARSITY "NU" EMBROIDERED LOGO (font-independent!) === -->
+    <!-- Stylized varsity shield/badge underline -->
+    <g id="nu-varsity-logo" transform="translate(256, 338.5)">
+      <!-- Letter N -->
+      <path d="M -14,6.5 L -14,-6.5 L -10,-6.5 L -4,1.8 L -4,-6.5 L 0,-6.5 L 0,6.5 L -4,6.5 L -10,-1.8 L -10,6.5 Z"
+        fill="#F58220" stroke="#4D2F2A" stroke-width="1.7" stroke-linejoin="round"/>
+      <!-- Letter U -->
+      <path d="M 4,-6.5 L 8,-6.5 L 8,1.3 C 8,3.3 9.5,4.1 11,4.1 C 12.5,4.1 14,3.3 14,1.3 L 14,-6.5 L 18,-6.5 L 18,1.6 C 18,5.4 15,7.2 11,7.2 C 7,7.2 4,5.4 4,1.6 Z"
+        fill="#F58220" stroke="#4D2F2A" stroke-width="1.7" stroke-linejoin="round"/>
+    </g>
+
+    <!-- === PLUSH BUNCHED HOOD COLLAR (below chin y=296, hugs neck snugly) === -->
+    <path d="
+      M 234,297
+      C 228,303 230,313 242,315
+      Q 257,319 272,315
+      C 284,313 286,303 280,297
+      C 271,304 243,304 234,297 Z"
+      fill="url(#hoodieOrangeGrad)" stroke="#4D2F2A" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M 241,304 Q 257,311 273,304" fill="none" stroke="#C4510A" stroke-width="2.2" stroke-linecap="round"/>
+
+    <!-- Cream hoodie drawstrings with golden aglet tips (shortened cleanly above NU logo) -->
+    <path d="M 247,312 C 245,317 244,321 245,324" fill="none" stroke="#4D2F2A" stroke-width="3.8" stroke-linecap="round"/>
+    <path d="M 247,312 C 245,317 244,321 245,324" fill="none" stroke="#FFFBF2" stroke-width="1.9" stroke-linecap="round"/>
+    <circle cx="245" cy="324.8" r="1.9" fill="url(#goldPinGrad)" stroke="#4D2F2A" stroke-width="1"/>
+
+    <path d="M 268,312 C 270,317 271,321 270,324" fill="none" stroke="#4D2F2A" stroke-width="3.8" stroke-linecap="round"/>
+    <path d="M 268,312 C 270,317 271,321 270,324" fill="none" stroke="#FFFBF2" stroke-width="1.9" stroke-linecap="round"/>
+    <circle cx="270" cy="324.8" r="1.9" fill="url(#goldPinGrad)" stroke="#4D2F2A" stroke-width="1"/>
+  </g>
+
+</svg>

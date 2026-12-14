@@ -1,0 +1,236 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+
+  <defs>
+    <!-- Skin gradients (warm creamy peach matching v1 body_base) -->
+    <radialGradient id="skinFaceGrad" cx="44%" cy="36%" r="64%">
+      <stop offset="0%" stop-color="#FFF6EE"/>
+      <stop offset="64%" stop-color="#FFE4D3"/>
+      <stop offset="100%" stop-color="#F6C8B2"/>
+    </radialGradient>
+    <linearGradient id="skinBodyGrad" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#FFF2E8"/>
+      <stop offset="58%" stop-color="#FFE1CE"/>
+      <stop offset="100%" stop-color="#F4C3AC"/>
+    </linearGradient>
+    <linearGradient id="skinLegGrad" x1="25%" y1="0%" x2="75%" y2="100%">
+      <stop offset="0%" stop-color="#F4C5AF"/>
+      <stop offset="28%" stop-color="#FFE5D4"/>
+      <stop offset="100%" stop-color="#F4C3AC"/>
+    </linearGradient>
+
+    <!-- Cheek & knee blush -->
+    <radialGradient id="blushGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FF789A" stop-opacity="0.60"/>
+      <stop offset="52%" stop-color="#FF9DB6" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#FFB9CA" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="blushSoftGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FF8DA8" stop-opacity="0.38"/>
+      <stop offset="60%" stop-color="#FFB0C2" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#FFB9CA" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bodyBlushGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFA0B7" stop-opacity="0.36"/>
+      <stop offset="100%" stop-color="#FFA0B7" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- NU Signature Orange & Gold -->
+    <linearGradient id="nuOrangeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFB854"/>
+      <stop offset="52%" stop-color="#F58220"/>
+      <stop offset="100%" stop-color="#D25D0D"/>
+    </linearGradient>
+    <linearGradient id="goldPinGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF4B8"/>
+      <stop offset="50%" stop-color="#F8BC36"/>
+      <stop offset="100%" stop-color="#C87A14"/>
+    </linearGradient>
+
+    <!-- Outfit 01: NU Student Uniform -->
+    <linearGradient id="shirtWhiteGrad" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="66%" stop-color="#F8F7FC"/>
+      <stop offset="100%" stop-color="#E3E3F0"/>
+    </linearGradient>
+    <linearGradient id="skirtNavyGrad" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#3D4A6B"/>
+      <stop offset="55%" stop-color="#2A334D"/>
+      <stop offset="100%" stop-color="#1E253A"/>
+    </linearGradient>
+    <linearGradient id="shoeDarkGrad" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#533B3D"/>
+      <stop offset="52%" stop-color="#332225"/>
+      <stop offset="100%" stop-color="#201417"/>
+    </linearGradient>
+
+    <!-- Outfit 02: NU Engineering Workshop -->
+    <linearGradient id="workshopGrad" x1="18%" y1="0%" x2="82%" y2="100%">
+      <stop offset="0%" stop-color="#A63248"/>
+      <stop offset="52%" stop-color="#802034"/>
+      <stop offset="100%" stop-color="#5A1322"/>
+    </linearGradient>
+    <linearGradient id="denimGrad" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#6687B2"/>
+      <stop offset="55%" stop-color="#4B6890"/>
+      <stop offset="100%" stop-color="#364D6E"/>
+    </linearGradient>
+    <linearGradient id="sneakerOrangeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFA94D"/>
+      <stop offset="55%" stop-color="#F2781C"/>
+      <stop offset="100%" stop-color="#C95409"/>
+    </linearGradient>
+
+    <!-- Outfit 03: Medical & Health Coat -->
+    <linearGradient id="labCoatGrad" x1="18%" y1="0%" x2="82%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="62%" stop-color="#F5F8FC"/>
+      <stop offset="100%" stop-color="#DCE5F0"/>
+    </linearGradient>
+    <linearGradient id="scrubMintGrad" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#9BE5D4"/>
+      <stop offset="55%" stop-color="#65C4B1"/>
+      <stop offset="100%" stop-color="#48A291"/>
+    </linearGradient>
+    <linearGradient id="medPantsGrad" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#4A5C75"/>
+      <stop offset="55%" stop-color="#344257"/>
+      <stop offset="100%" stop-color="#253042"/>
+    </linearGradient>
+    <linearGradient id="medShoeGrad" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="68%" stop-color="#EEF5F7"/>
+      <stop offset="100%" stop-color="#D1E4E6"/>
+    </linearGradient>
+    <linearGradient id="metalSilverGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="48%" stop-color="#C8D4E0"/>
+      <stop offset="100%" stop-color="#8797A8"/>
+    </linearGradient>
+
+    <!-- Outfit 04: NU Street Hoodie -->
+    <linearGradient id="hoodieOrangeGrad" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#FFA94D"/>
+      <stop offset="48%" stop-color="#F58220"/>
+      <stop offset="100%" stop-color="#CE580D"/>
+    </linearGradient>
+    <linearGradient id="hoodieCreamGrad" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF8"/>
+      <stop offset="65%" stop-color="#F8EDE0"/>
+      <stop offset="100%" stop-color="#E5D3BE"/>
+    </linearGradient>
+    <linearGradient id="joggerGrad" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#585D70"/>
+      <stop offset="55%" stop-color="#3E4354"/>
+      <stop offset="100%" stop-color="#2C303D"/>
+    </linearGradient>
+    <linearGradient id="streetShoeGrad" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#FFF9F0"/>
+      <stop offset="60%" stop-color="#EFE4D6"/>
+      <stop offset="100%" stop-color="#D7C6B4"/>
+    </linearGradient>
+
+    <!-- Outfit 05: Tha Pho Cafe Casual -->
+    <linearGradient id="matchaCardiganGrad" x1="18%" y1="0%" x2="82%" y2="100%">
+      <stop offset="0%" stop-color="#C9E8BB"/>
+      <stop offset="52%" stop-color="#98C988"/>
+      <stop offset="100%" stop-color="#75A668"/>
+    </linearGradient>
+    <linearGradient id="latteSkirtGrad" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#E5C7A8"/>
+      <stop offset="55%" stop-color="#C9A27E"/>
+      <stop offset="100%" stop-color="#A8805D"/>
+    </linearGradient>
+    <linearGradient id="loaferCaramelGrad" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#B87A54"/>
+      <stop offset="55%" stop-color="#8F5534"/>
+      <stop offset="100%" stop-color="#6B3B21"/>
+    </linearGradient>
+    <linearGradient id="toteCanvasGrad" x1="10%" y1="0%" x2="90%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF7"/>
+      <stop offset="65%" stop-color="#F5EADB"/>
+      <stop offset="100%" stop-color="#E3D2BE"/>
+    </linearGradient>
+
+    <filter id="softBlur2" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2.0"/>
+    </filter>
+  </defs>
+
+
+  <g id="outfit-05-torso">
+    <!-- High-waisted warm latte-beige A-line skirt -->
+    <path d="
+      M 222,355
+      Q 257,361 290,355
+      L 304,401
+      C 292,409 276,412 257,412
+      C 238,412 221,409 209,401 Z"
+      fill="url(#latteSkirtGrad)" stroke="#4D2F2A" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M 237,364 L 228,406" stroke="#9B724E" stroke-width="2" stroke-linecap="round" opacity="0.65"/>
+    <path d="M 258,365 L 259,409" stroke="#9B724E" stroke-width="2" stroke-linecap="round" opacity="0.65"/>
+    <path d="M 278,364 L 286,406" stroke="#9B724E" stroke-width="2" stroke-linecap="round" opacity="0.65"/>
+    <path d="M 244,368 L 240,404" stroke="#F5DFC6" stroke-width="2.4" stroke-linecap="round" opacity="0.48"/>
+    <path d="M 268,368 L 273,404" stroke="#F5DFC6" stroke-width="2.4" stroke-linecap="round" opacity="0.48"/>
+    <path d="M 222,353 Q 257,359 290,353 L 291,362 Q 257,368 221,362 Z"
+      fill="#B88E68" stroke="#4D2F2A" stroke-width="2.3" stroke-linejoin="round"/>
+    <circle cx="259" cy="360" r="3.2" fill="#7D4C2D" stroke="#4D2F2A" stroke-width="1.4"/>
+
+    <!-- Soft cream inner cafe blouse -->
+    <path d="
+      M 238,298
+      Q 257,306 274,298
+      L 276,363
+      Q 257,368 236,363 Z"
+      fill="#FFFBF2" stroke="#4D2F2A" stroke-width="2.3" stroke-linejoin="round"/>
+    <path d="M 244,303 Q 250,308 257,306 Q 264,308 270,303"
+      fill="none" stroke="#DECBB4" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- Pastel matcha cardigan front panels -->
+    <path d="
+      M 241,298
+      L 228,302
+      C 220,305 217,312 216,322
+      L 215,367
+      Q 234,372 251,369
+      L 251,324 L 241,298 Z"
+      fill="url(#matchaCardiganGrad)" stroke="#4D2F2A" stroke-width="3" stroke-linejoin="round"/>
+    <path d="
+      M 271,298
+      L 284,302
+      C 292,305 295,312 296,322
+      L 297,367
+      Q 280,372 265,369
+      L 265,324 L 271,298 Z"
+      fill="url(#matchaCardiganGrad)" stroke="#4D2F2A" stroke-width="3" stroke-linejoin="round"/>
+
+    <!-- Cream knit trim -->
+    <path d="M 241,300 L 250,325 L 250,367" fill="none" stroke="#FFF8EC" stroke-width="3.6" stroke-linecap="round"/>
+    <path d="M 271,300 L 266,325 L 266,367" fill="none" stroke="#FFF8EC" stroke-width="3.6" stroke-linecap="round"/>
+    <path d="M 217,365 Q 234,369 250,367" fill="none" stroke="#FFF8EC" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M 266,367 Q 281,369 295,365" fill="none" stroke="#FFF8EC" stroke-width="3.2" stroke-linecap="round"/>
+
+    <!-- Pockets & wooden cardigan buttons -->
+    <rect x="221" y="344" width="16" height="14" rx="3" fill="#82B574" stroke="#4D2F2A" stroke-width="1.8"/>
+    <rect x="276" y="344" width="16" height="14" rx="3" fill="#82B574" stroke="#4D2F2A" stroke-width="1.8"/>
+    <circle cx="249" cy="336" r="2.5" fill="#9A623C" stroke="#4D2F2A" stroke-width="1.3"/>
+    <circle cx="249" cy="351" r="2.5" fill="#9A623C" stroke="#4D2F2A" stroke-width="1.3"/>
+
+    <!-- Tha Pho canvas crossbody tote bag -->
+    <path d="M 232,301 C 251,322 273,347 297,372"
+      fill="none" stroke="#4D2F2A" stroke-width="8" stroke-linecap="round"/>
+    <path d="M 232,301 C 251,322 273,347 297,372"
+      fill="none" stroke="#F8ECDC" stroke-width="4.6" stroke-linecap="round"/>
+    <path d="M 233,302 C 251,322 273,347 296,371"
+      fill="none" stroke="#D9C3A8" stroke-width="1.2" stroke-dasharray="3 3" stroke-linecap="round"/>
+
+    <g transform="translate(304, 386) rotate(-7)">
+      <path d="M -14,-16 L 14,-16 L 17,15 C 17,19 13,21 0,21 C -13,21 -17,19 -17,15 Z"
+        fill="url(#toteCanvasGrad)" stroke="#4D2F2A" stroke-width="2.5" stroke-linejoin="round"/>
+      <line x1="-13" y1="-11" x2="13" y2="-11" stroke="#D8C2A8" stroke-width="1.5" stroke-dasharray="2.5 2"/>
+      <circle cx="0" cy="4" r="7" fill="#E8F2E2" stroke="#85B378" stroke-width="1.2"/>
+      <path d="M -3,7 C -4,2 0,-1 4,1 C 3,5 0,7 -3,7 Z" fill="#75A668" stroke="#4D2F2A" stroke-width="1"/>
+      <circle cx="4.5" cy="-1.5" r="1.4" fill="#F58220"/>
+    </g>
+  </g>
+
+</svg>

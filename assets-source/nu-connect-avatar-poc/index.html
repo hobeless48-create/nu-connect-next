@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NU CONNECT — Avatar Layering &amp; Alignment PoC</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23E86F1F'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23FFFFFF'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23182235'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <span class="brand-mark" aria-hidden="true">NU</span>
+        <div class="brand-copy">
+          <h1>NU CONNECT Avatar PoC</h1>
+          <p class="subtitle">ตรวจการซ้อนเลเยอร์ จุดยึด (256, 448) และการเคลื่อนไหวสไตล์ Chibi</p>
+        </div>
+      </div>
+      <div class="status-cluster" aria-live="polite">
+        <span id="status-badge" class="status-pill status-loading">กำลังโหลดแคตตาล็อก…</span>
+        <span id="telemetry-pill" class="meta-pill">512×512 · 0/0 เลเยอร์</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Loading & Error Feedback -->
+    <section id="alert-banner" class="alert-banner" role="alert" hidden>
+      <div class="alert-body">
+        <strong id="alert-title">ไม่สามารถโหลดไฟล์อวาตาร์ได้</strong>
+        <p id="alert-message"></p>
+      </div>
+      <button type="button" id="btn-retry" class="btn-secondary">ลองโหลดใหม่</button>
+    </section>
+
+    <div class="workbench-grid">
+      <!-- Primary Stage Column -->
+      <section class="stage-column" aria-label="เวทีแสดงผลอวาตาร์">
+        <div class="stage-toolbar">
+          <div class="toolbar-group" role="group" aria-label="เลือกพื้นหลังเวที">
+            <span class="toolbar-label">พื้นหลัง</span>
+            <div class="segmented" id="bg-switcher">
+              <button type="button" class="seg-btn is-active" data-bg="checker" aria-pressed="true">โปร่งใส</button>
+              <button type="button" class="seg-btn" data-bg="light" aria-pressed="false">สว่าง</button>
+              <button type="button" class="seg-btn" data-bg="dark" aria-pressed="false">มืด</button>
+              <button type="button" class="seg-btn" data-bg="campus" aria-pressed="false">สนามจำลอง</button>
+            </div>
+          </div>
+
+          <div class="toolbar-group quick-actions" role="group" aria-label="เครื่องมือทดสอบด่วน">
+            <button type="button" id="btn-flip" class="action-chip" aria-pressed="false">
+              <span class="chip-dot" aria-hidden="true"></span>
+              พลิกซ้าย-ขวา
+            </button>
+            <button type="button" id="btn-walk" class="action-chip" aria-pressed="false">
+              <span class="chip-dot" aria-hidden="true"></span>
+              Walk Bounce
+            </button>
+            <button type="button" id="btn-overlay" class="action-chip is-active" aria-pressed="true">
+              <span class="chip-dot" aria-hidden="true"></span>
+              เส้นจุดยึด QA
+            </button>
+          </div>
+        </div>
+
+        <div id="stage-shell" class="stage-shell bg-checker" data-compare="off">
+          <!-- Prototype backdrop & UI shown in campus mock mode -->
+          <div id="campus-mock-layer" class="campus-mock-layer" hidden aria-hidden="true">
+            <div class="campus-sky">
+              <div class="campus-cloud cloud-a"></div>
+              <div class="campus-cloud cloud-b"></div>
+            </div>
+            <div class="campus-arch"></div>
+            <div class="campus-ground"></div>
+          </div>
+          <div id="campus-mock-ui" class="campus-mock-ui" hidden aria-hidden="true">
+            <span class="prototype-badge">Prototype / ข้อมูลจำลอง</span>
+            <div class="mock-speech-bubble">เจอกันที่ลานสมเด็จฯ นะ! ✨</div>
+            <div class="mock-nametag">น้องมน. (ตัวอย่าง)</div>
+          </div>
+
+          <!-- Canvas Viewports -->
+          <div class="viewport-pair">
+            <figure class="viewport-card viewport-live">
+              <div class="canvas-frame">
+                <canvas id="avatar-canvas" width="512" height="512" aria-label="แคนวาสอวาตาร์ซ้อนเลเยอร์ 512 คูณ 512 พิกเซล"></canvas>
+                <img id="ref-overlay-img" class="ref-overlay-img" alt="ภาพอ้างอิงซ้อนโปร่งแสง" hidden>
+                <div id="loading-veil" class="loading-veil">
+                  <div class="spinner" aria-hidden="true"></div>
+                  <span id="loading-text">กำลังโหลดเลเยอร์…</span>
+                </div>
+              </div>
+              <figcaption class="viewport-caption">
+                <span>Live Canvas (ซ้อนเลเยอร์จริง)</span>
+                <span id="live-meta" class="mono-num">anchor (256, 448)</span>
+              </figcaption>
+            </figure>
+
+            <figure id="viewport-ref" class="viewport-card viewport-ref" hidden>
+              <div class="canvas-frame">
+                <img id="ref-side-img" class="ref-side-img" alt="ภาพอ้างอิงชุดอวาตาร์">
+                <svg id="ref-overlay-svg" class="ref-guide-svg" viewBox="0 0 512 512" aria-hidden="true" hidden>
+                  <rect x="0.5" y="0.5" width="511" height="511" fill="none" stroke="#0D9488" stroke-width="2" stroke-dasharray="6 4"/>
+                  <line x1="256" y1="0" x2="256" y2="512" stroke="#0D9488" stroke-width="1.5" stroke-dasharray="4 4"/>
+                  <line x1="0" y1="448" x2="512" y2="448" stroke="#0D9488" stroke-width="1.5" stroke-dasharray="4 4"/>
+                  <circle cx="256" cy="448" r="6" fill="none" stroke="#E86F1F" stroke-width="2.5"/>
+                  <circle cx="256" cy="448" r="2" fill="#E86F1F"/>
+                </svg>
+              </div>
+              <figcaption class="viewport-caption">
+                <span>ภาพอ้างอิง (<span id="ref-filename">preview_composite_01.png</span>)</span>
+                <span id="diff-readout" class="mono-num">รอตรวจเทียบ</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <!-- Stage Telemetry Strip -->
+        <div class="telemetry-strip" aria-label="ค่าสถานะการเรนเดอร์">
+          <div class="telemetry-item">
+            <span class="t-label">แกน Anchor</span>
+            <strong id="t-anchor" class="mono-num">(256, 448) / (0.5, 0.875)</strong>
+          </div>
+          <div class="telemetry-item">
+            <span class="t-label">ทิศทาง Flip</span>
+            <strong id="t-flip" class="mono-num">ปกติ (scaleX 1)</strong>
+          </div>
+          <div class="telemetry-item">
+            <span class="t-label">Walk Bounce</span>
+            <strong id="t-bounce" class="mono-num">ปิด (dy 0.0px · เงา 1.00×)</strong>
+          </div>
+          <div class="telemetry-item">
+            <span class="t-label">เทียบภาพอ้างอิง</span>
+            <strong id="t-parity" class="mono-num">—</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- Inspector Controls Column -->
+      <aside class="inspector-column" aria-label="แผงควบคุมการทดสอบเลเยอร์">
+        <!-- Section 1: Presets -->
+        <section class="panel-block">
+          <div class="block-head">
+            <h2>ชุดต้นแบบ (Presets)</h2>
+            <button type="button" id="btn-reset" class="text-btn">คืนค่าชุดนี้</button>
+          </div>
+          <div id="preset-list" class="preset-grid" role="group" aria-label="เลือกชุดต้นแบบ"></div>
+        </section>
+
+        <!-- Section 2: Reference Compare & QA -->
+        <section class="panel-block">
+          <div class="block-head">
+            <h2>เทียบภาพอ้างอิง &amp; QA</h2>
+          </div>
+          <div class="compare-controls">
+            <div class="segmented segmented-full" id="compare-switcher" role="group" aria-label="โหมดเทียบภาพอ้างอิง">
+              <button type="button" class="seg-btn is-active" data-compare="off" aria-pressed="true">ปิด</button>
+              <button type="button" class="seg-btn" data-compare="side-by-side" aria-pressed="false">เทียบคู่</button>
+              <button type="button" class="seg-btn" data-compare="overlay" aria-pressed="false">ซ้อนโปร่งแสง</button>
+            </div>
+            <div id="opacity-row" class="slider-row" hidden>
+              <label for="compare-opacity">ความโปร่งใสภาพอ้างอิง</label>
+              <input id="compare-opacity" type="range" min="0" max="100" value="45">
+              <span id="opacity-value" class="mono-num">45%</span>
+            </div>
+            <p id="compare-note" class="helper-note" hidden></p>
+          </div>
+        </section>
+
+        <!-- Section 3: Individual Layer Toggles -->
+        <section class="panel-block">
+          <div class="block-head">
+            <h2>รายการเลเยอร์ตามลำดับ zIndex</h2>
+            <div class="layer-bulk">
+              <button type="button" id="btn-show-all" class="text-btn">เปิดทั้งหมด</button>
+              <button type="button" id="btn-hide-all" class="text-btn">ปิดทั้งหมด</button>
+            </div>
+          </div>
+          <p class="block-hint">วาดจากล่างขึ้นบน (z10 เงาใต้เท้า → z70 ไอเทมบนหัว) เปิดหรือปิดรายเลเยอร์ได้อิสระ</p>
+          <div id="outfit-overlap-note" class="inline-notice" hidden>
+            กำลังเปิดชุดมากกว่า 1 ชุดพร้อมกัน (z40) เพื่อตรวจการซ้อนทับ
+          </div>
+          <ul id="layer-list" class="layer-list" aria-label="รายการเลเยอร์อวาตาร์"></ul>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p id="catalog-footer">NU CONNECT Avatar Layering PoC · ข้อมูลจาก <code>assets/avatar/avatar-catalog.json</code></p>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

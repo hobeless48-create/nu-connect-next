@@ -1,0 +1,269 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+
+  <defs>
+    <!-- Skin tone for held-object fingers matching body_base -->
+    <linearGradient id="skinHandGrad" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#FFF2E8"/>
+      <stop offset="60%" stop-color="#FFE1CE"/>
+      <stop offset="100%" stop-color="#F4C3AC"/>
+    </linearGradient>
+
+    <!-- Cheek blush gradients matching face_01 -->
+    <radialGradient id="blushGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FF789A" stop-opacity="0.62"/>
+      <stop offset="52%" stop-color="#FF9DB6" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#FFB9CA" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="blushSoftGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FF8DA8" stop-opacity="0.38"/>
+      <stop offset="60%" stop-color="#FFB0C2" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#FFB9CA" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Eye iris gradients matching face_01 -->
+    <linearGradient id="irisGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#311815"/>
+      <stop offset="38%" stop-color="#613326"/>
+      <stop offset="72%" stop-color="#BC6F44"/>
+      <stop offset="100%" stop-color="#F7BF72"/>
+    </linearGradient>
+    <linearGradient id="irisFocusedGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#291412"/>
+      <stop offset="44%" stop-color="#572D24"/>
+      <stop offset="78%" stop-color="#A6603E"/>
+      <stop offset="100%" stop-color="#E6A65F"/>
+    </linearGradient>
+    <radialGradient id="irisLowerGlow" cx="50%" cy="76%" r="50%">
+      <stop offset="0%" stop-color="#FFF0BC" stop-opacity="0.95"/>
+      <stop offset="60%" stop-color="#F6B05E" stop-opacity="0.52"/>
+      <stop offset="100%" stop-color="#F6B05E" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- NU Signature Orange & Gold -->
+    <linearGradient id="nuOrangeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFB854"/>
+      <stop offset="52%" stop-color="#F58220"/>
+      <stop offset="100%" stop-color="#D25D0D"/>
+    </linearGradient>
+    <linearGradient id="goldPinGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF4B8"/>
+      <stop offset="50%" stop-color="#F8BC36"/>
+      <stop offset="100%" stop-color="#C87A14"/>
+    </linearGradient>
+
+    <!-- Outfit 03: Medical & Health Coat -->
+    <linearGradient id="labCoatGrad" x1="18%" y1="0%" x2="82%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="62%" stop-color="#F5F8FC"/>
+      <stop offset="100%" stop-color="#DCE5F0"/>
+    </linearGradient>
+    <linearGradient id="scrubMintGrad" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#9BE5D4"/>
+      <stop offset="55%" stop-color="#65C4B1"/>
+      <stop offset="100%" stop-color="#48A291"/>
+    </linearGradient>
+    <linearGradient id="medPantsGrad" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#4A5C75"/>
+      <stop offset="55%" stop-color="#344257"/>
+      <stop offset="100%" stop-color="#253042"/>
+    </linearGradient>
+    <linearGradient id="medShoeGrad" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="68%" stop-color="#EEF5F7"/>
+      <stop offset="100%" stop-color="#D1E4E6"/>
+    </linearGradient>
+    <linearGradient id="metalSilverGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="48%" stop-color="#C8D4E0"/>
+      <stop offset="100%" stop-color="#8797A8"/>
+    </linearGradient>
+
+    <!-- Outfit 04: NU Street Hoodie -->
+    <linearGradient id="hoodieOrangeGrad" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#FFA94D"/>
+      <stop offset="48%" stop-color="#F58220"/>
+      <stop offset="100%" stop-color="#CE580D"/>
+    </linearGradient>
+    <linearGradient id="hoodieCreamGrad" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF8"/>
+      <stop offset="65%" stop-color="#F8EDE0"/>
+      <stop offset="100%" stop-color="#E5D3BE"/>
+    </linearGradient>
+    <linearGradient id="joggerGrad" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#585D70"/>
+      <stop offset="55%" stop-color="#3E4354"/>
+      <stop offset="100%" stop-color="#2C303D"/>
+    </linearGradient>
+    <linearGradient id="streetShoeGrad" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#FFF9F0"/>
+      <stop offset="60%" stop-color="#EFE4D6"/>
+      <stop offset="100%" stop-color="#D7C6B4"/>
+    </linearGradient>
+
+    <!-- Outfit 05: Tha Pho Cafe Casual -->
+    <linearGradient id="matchaCardiganGrad" x1="18%" y1="0%" x2="82%" y2="100%">
+      <stop offset="0%" stop-color="#C9E8BB"/>
+      <stop offset="52%" stop-color="#98C988"/>
+      <stop offset="100%" stop-color="#75A668"/>
+    </linearGradient>
+    <linearGradient id="latteSkirtGrad" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#E5C7A8"/>
+      <stop offset="55%" stop-color="#C9A27E"/>
+      <stop offset="100%" stop-color="#A8805D"/>
+    </linearGradient>
+    <linearGradient id="loaferCaramelGrad" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#B87A54"/>
+      <stop offset="55%" stop-color="#8F5534"/>
+      <stop offset="100%" stop-color="#6B3B21"/>
+    </linearGradient>
+    <linearGradient id="toteCanvasGrad" x1="10%" y1="0%" x2="90%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF7"/>
+      <stop offset="65%" stop-color="#F5EADB"/>
+      <stop offset="100%" stop-color="#E3D2BE"/>
+    </linearGradient>
+
+    <!-- Hair 02: Soft Espresso-Black Bob -->
+    <linearGradient id="hairBobMainGrad" x1="30%" y1="0%" x2="70%" y2="100%">
+      <stop offset="0%" stop-color="#53424A"/>
+      <stop offset="38%" stop-color="#3A2C33"/>
+      <stop offset="82%" stop-color="#271D23"/>
+      <stop offset="100%" stop-color="#1E161B"/>
+    </linearGradient>
+    <linearGradient id="hairBobBackGrad" x1="40%" y1="0%" x2="60%" y2="100%">
+      <stop offset="0%" stop-color="#35282F"/>
+      <stop offset="55%" stop-color="#2B2026"/>
+      <stop offset="100%" stop-color="#1B1318"/>
+    </linearGradient>
+    <linearGradient id="hairBobShineGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F7E4EE" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#B090A1" stop-opacity="0.14"/>
+    </linearGradient>
+
+    <!-- Hair 03: Sporty Short Dark Brown -->
+    <linearGradient id="hairShortMainGrad" x1="30%" y1="0%" x2="70%" y2="100%">
+      <stop offset="0%" stop-color="#765140"/>
+      <stop offset="40%" stop-color="#55362A"/>
+      <stop offset="84%" stop-color="#3F251C"/>
+      <stop offset="100%" stop-color="#321C15"/>
+    </linearGradient>
+    <linearGradient id="hairShortBackGrad" x1="40%" y1="0%" x2="60%" y2="100%">
+      <stop offset="0%" stop-color="#4A2E24"/>
+      <stop offset="100%" stop-color="#321D16"/>
+    </linearGradient>
+    <linearGradient id="hairShortShineGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFE6D4" stop-opacity="0.68"/>
+      <stop offset="100%" stop-color="#C79277" stop-opacity="0.14"/>
+    </linearGradient>
+
+    <!-- Hair 04: Warm Caramel High Ponytail -->
+    <linearGradient id="hairCaramelMainGrad" x1="28%" y1="0%" x2="72%" y2="100%">
+      <stop offset="0%" stop-color="#E5A260"/>
+      <stop offset="40%" stop-color="#C47B3D"/>
+      <stop offset="84%" stop-color="#9E5B29"/>
+      <stop offset="100%" stop-color="#84481E"/>
+    </linearGradient>
+    <linearGradient id="hairCaramelTailGrad" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#D8914E"/>
+      <stop offset="50%" stop-color="#B56C32"/>
+      <stop offset="100%" stop-color="#894B20"/>
+    </linearGradient>
+    <linearGradient id="hairCaramelShineGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF7DC" stop-opacity="0.82"/>
+      <stop offset="100%" stop-color="#F2C07E" stop-opacity="0.16"/>
+    </linearGradient>
+
+    <!-- Accessory 02: Study Glasses -->
+    <linearGradient id="glassesFrameGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9A6042"/>
+      <stop offset="50%" stop-color="#6E3E29"/>
+      <stop offset="100%" stop-color="#4F2B1D"/>
+    </linearGradient>
+
+    <!-- Accessory 03: Pastel Orange-Cream Headphones -->
+    <linearGradient id="hpBandGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFC06B"/>
+      <stop offset="50%" stop-color="#F58220"/>
+      <stop offset="100%" stop-color="#D66010"/>
+    </linearGradient>
+    <linearGradient id="hpCreamGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="65%" stop-color="#F8ECDD"/>
+      <stop offset="100%" stop-color="#E3CEB8"/>
+    </linearGradient>
+
+    <!-- Accessory 04: Tha Pho Iced Thai Tea Cup -->
+    <linearGradient id="thaiTeaGrad" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#FF9B42"/>
+      <stop offset="45%" stop-color="#EA6E1D"/>
+      <stop offset="100%" stop-color="#C4480E"/>
+    </linearGradient>
+    <linearGradient id="kraftSleeveGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E8C399"/>
+      <stop offset="60%" stop-color="#D4A473"/>
+      <stop offset="100%" stop-color="#B88555"/>
+    </linearGradient>
+
+    <filter id="softBlur2" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2.0"/>
+    </filter>
+    <filter id="softBlur4" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4.0"/>
+    </filter>
+  </defs>
+
+
+  <g id="layer-hair-front-02-bob">
+    <!-- Rounded cute bob crown + airy see-through Korean bangs + cheek-hugging C-curl side locks -->
+    <path d="
+      M 255,114
+      C 312,114 350,148 352,204
+      C 354,234 353,268 342,288
+      C 334,300 321,303 314,297
+      C 324,284 329,264 328,236
+      C 327,218 324,204 318,194
+      C 314,206 308,213 300,215
+      C 301,203 298,192 293,184
+      C 286,202 278,212 267,215
+      C 269,202 267,190 262,182
+      C 254,201 244,212 232,215
+      C 235,202 233,191 228,184
+      C 219,201 208,211 197,214
+      C 198,204 196,196 193,190
+      C 188,203 185,219 184,237
+      C 183,264 188,284 198,297
+      C 191,303 177,300 169,287
+      C 158,267 157,233 159,204
+      C 161,148 199,114 255,114 Z"
+      fill="url(#hairBobMainGrad)" stroke="#2B1E24" stroke-width="3.3"
+      stroke-linejoin="round" stroke-linecap="round"/>
+
+    <!-- Glossy LINE PLAY angel-ring highlight band -->
+    <path d="
+      M 186,169
+      C 202,152 225,144 255,144
+      C 286,144 309,152 325,169
+      C 314,165 303,167 293,161
+      C 281,155 269,163 255,160
+      C 242,157 229,165 217,161
+      C 207,157 196,165 186,169 Z"
+      fill="url(#hairBobShineGrad)"/>
+    <ellipse cx="220" cy="155" rx="11" ry="3.6" fill="#FFF2F8" opacity="0.65" transform="rotate(-14 220 155)"/>
+    <ellipse cx="290" cy="155" rx="10" ry="3.4" fill="#FFF2F8" opacity="0.60" transform="rotate(14 290 155)"/>
+
+    <!-- Fine wispy hair strands -->
+    <path d="M 224,173 C 219,187 213,199 207,208" fill="none" stroke="#1E141A" stroke-width="1.6" stroke-linecap="round" opacity="0.55"/>
+    <path d="M 258,171 C 254,186 248,198 242,208" fill="none" stroke="#1E141A" stroke-width="1.6" stroke-linecap="round" opacity="0.55"/>
+    <path d="M 289,174 C 286,187 281,199 275,208" fill="none" stroke="#1E141A" stroke-width="1.6" stroke-linecap="round" opacity="0.55"/>
+
+    <!-- Cute subtle bob curve sheen on both side locks -->
+    <path d="M 173,234 C 171,254 175,274 185,288" fill="none" stroke="#856C7A" stroke-width="2.4" stroke-linecap="round" opacity="0.55"/>
+    <path d="M 339,234 C 341,254 337,274 327,288" fill="none" stroke="#856C7A" stroke-width="2.4" stroke-linecap="round" opacity="0.52"/>
+
+    <!-- Tiny adorable pastel cream-orange side hairpins on viewer's left temple -->
+    <g transform="translate(192, 190) rotate(-18)">
+      <rect x="-8" y="-3" width="16" height="4.2" rx="2.1" fill="#FFB057" stroke="#4D2F2A" stroke-width="1.4"/>
+      <rect x="-6" y="3.2" width="14" height="3.8" rx="1.9" fill="#FFF4E6" stroke="#4D2F2A" stroke-width="1.3"/>
+    </g>
+  </g>
+
+</svg>

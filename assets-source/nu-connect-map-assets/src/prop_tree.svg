@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="240" viewBox="0 0 200 240">
+  <defs>
+    <radialGradient id="tShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#3E5C45" stop-opacity="0.34"/>
+      <stop offset="68%" stop-color="#4A6852" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#4A6852" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="trunkGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#BA825B"/>
+      <stop offset="38%" stop-color="#9B6443"/>
+      <stop offset="100%" stop-color="#764830"/>
+    </linearGradient>
+    <radialGradient id="leafMain" cx="38%" cy="30%" r="68%">
+      <stop offset="0%" stop-color="#C9F29B"/>
+      <stop offset="48%" stop-color="#87CF70"/>
+      <stop offset="100%" stop-color="#58A457"/>
+    </radialGradient>
+    <radialGradient id="leafDeep" cx="50%" cy="45%" r="58%">
+      <stop offset="0%" stop-color="#78C268"/>
+      <stop offset="100%" stop-color="#4C8F51"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Ground shadow centered at anchor (100, 204) -->
+  <ellipse cx="100" cy="208" rx="64" ry="23" fill="url(#tShadow)"/>
+
+  <!-- Warm Caramel-Cocoa Trunk with Root Flares -->
+  <path d="M 88 128 Q 90 168 78 202 Q 86 210 100 209 Q 114 210 122 202 Q 110 168 112 128 Z"
+        fill="url(#trunkGrad)" stroke="#52342C" stroke-width="2.6" stroke-linejoin="round"/>
+  <!-- Trunk highlight & cute bark knot -->
+  <path d="M 93 136 Q 94 168 86 198" fill="none" stroke="#D8A379" stroke-width="3.4" stroke-linecap="round" opacity="0.62"/>
+  <ellipse cx="104" cy="172" rx="3.2" ry="5" fill="#633A26" opacity="0.55"/>
+
+  <!-- Cute Grass Tufts & Daisies around Roots -->
+  <path d="M 74 205 Q 70 194 64 192 M 76 205 Q 76 194 79 191 M 124 205 Q 128 195 134 193 M 122 205 Q 122 195 119 192"
+        fill="none" stroke="#3D6A46" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="82.0" cy="201.9" r="3.3" fill="#FFFDF5"/>
+<circle cx="85.0" cy="204.0" r="3.3" fill="#FFFDF5"/>
+<circle cx="83.8" cy="207.5" r="3.3" fill="#FFFDF5"/>
+<circle cx="80.2" cy="207.5" r="3.3" fill="#FFFDF5"/>
+<circle cx="79.0" cy="204.0" r="3.3" fill="#FFFDF5"/>
+<circle cx="82.0" cy="205.0" r="2.2" fill="#FFE066"/>
+  <circle cx="120.0" cy="201.1" r="3.0" fill="#FFB3C6"/>
+<circle cx="122.7" cy="203.1" r="3.0" fill="#FFB3C6"/>
+<circle cx="121.7" cy="206.3" r="3.0" fill="#FFB3C6"/>
+<circle cx="118.3" cy="206.3" r="3.0" fill="#FFB3C6"/>
+<circle cx="117.3" cy="203.1" r="3.0" fill="#FFB3C6"/>
+<circle cx="120.0" cy="204.0" r="2.0" fill="#FFE066"/>
+
+  <!-- Fluffy Unified Scalloped LINE PLAY Canopy (no harsh inner circle seams) -->
+  <!-- Unified silhouette path with lush cloud lobes -->
+  <path d="M 48 144
+           C 22 140, 14 114, 24 94
+           C 16 74, 30 50, 54 48
+           C 62 24, 86 14, 106 18
+           C 128 16, 148 30, 154 50
+           C 178 54, 186 78, 176 98
+           C 184 118, 172 142, 146 144
+           C 132 156, 114 158, 100 152
+           C 86 158, 66 156, 48 144 Z"
+        fill="url(#leafMain)" stroke="#3D6A46" stroke-width="2.8" stroke-linejoin="round"/>
+
+  <!-- Soft cel-shaded deeper green lower canopy volume -->
+  <path d="M 30 112
+           Q 44 134 68 128
+           Q 86 140 104 132
+           Q 124 140 142 128
+           Q 164 134 172 110
+           C 178 126, 168 142, 146 143
+           C 132 154, 114 156, 100 150
+           C 86 156, 66 154, 48 143
+           C 28 140, 22 124, 30 112 Z"
+        fill="url(#leafDeep)" opacity="0.62"/>
+
+  <!-- Sunlit Lime-Cream Top-Left Highlights -->
+  <ellipse cx="82" cy="44" rx="26" ry="15" fill="#E4FBAC" opacity="0.66" transform="rotate(-14 82 44)"/>
+  <ellipse cx="48" cy="80" rx="18" ry="11" fill="#E0FAAB" opacity="0.54" transform="rotate(-22 48 80)"/>
+  <ellipse cx="122" cy="52" rx="16" ry="9" fill="#E4FBAC" opacity="0.50" transform="rotate(14 122 52)"/>
+
+  <!-- Hand-crafted scalloped interior leaf-cluster accents -->
+  <path d="M 46 116 Q 62 126 78 118 M 86 122 Q 102 132 118 122 M 126 116 Q 142 124 156 114"
+        fill="none" stroke="#45884B" stroke-width="2.4" stroke-linecap="round" opacity="0.55"/>
+  <path d="M 62 82 Q 78 90 92 82 M 112 80 Q 128 88 142 80"
+        fill="none" stroke="#5AA758" stroke-width="2.2" stroke-linecap="round" opacity="0.52"/>
+
+  <!-- Cute NU Orange-Peach Campus Blossoms on Canopy -->
+  <circle cx="64.0" cy="68.3" r="3.9" fill="#FFB86B"/>
+<circle cx="67.5" cy="70.9" r="3.9" fill="#FFB86B"/>
+<circle cx="66.2" cy="75.0" r="3.9" fill="#FFB86B"/>
+<circle cx="61.8" cy="75.0" r="3.9" fill="#FFB86B"/>
+<circle cx="60.5" cy="70.9" r="3.9" fill="#FFB86B"/>
+<circle cx="64.0" cy="72.0" r="2.6" fill="#FFF5B8"/>
+  <circle cx="132.0" cy="64.5" r="3.7" fill="#FFA8B8"/>
+<circle cx="135.3" cy="66.9" r="3.7" fill="#FFA8B8"/>
+<circle cx="134.1" cy="70.8" r="3.7" fill="#FFA8B8"/>
+<circle cx="129.9" cy="70.8" r="3.7" fill="#FFA8B8"/>
+<circle cx="128.7" cy="66.9" r="3.7" fill="#FFA8B8"/>
+<circle cx="132.0" cy="68.0" r="2.5" fill="#FFF5B8"/>
+  <circle cx="102.0" cy="42.6" r="3.5" fill="#FFD479"/>
+<circle cx="105.2" cy="45.0" r="3.5" fill="#FFD479"/>
+<circle cx="104.0" cy="48.7" r="3.5" fill="#FFD479"/>
+<circle cx="100.0" cy="48.7" r="3.5" fill="#FFD479"/>
+<circle cx="98.8" cy="45.0" r="3.5" fill="#FFD479"/>
+<circle cx="102.0" cy="46.0" r="2.4" fill="#FFFDF5"/>
+  <circle cx="84.0" cy="104.6" r="3.6" fill="#FFB86B"/>
+<circle cx="87.3" cy="106.9" r="3.6" fill="#FFB86B"/>
+<circle cx="86.0" cy="110.8" r="3.6" fill="#FFB86B"/>
+<circle cx="82.0" cy="110.8" r="3.6" fill="#FFB86B"/>
+<circle cx="80.7" cy="106.9" r="3.6" fill="#FFB86B"/>
+<circle cx="84.0" cy="108.0" r="2.4" fill="#FFF5B8"/>
+  <circle cx="138.0" cy="100.6" r="3.5" fill="#FFFDF2"/>
+<circle cx="141.2" cy="103.0" r="3.5" fill="#FFFDF2"/>
+<circle cx="140.0" cy="106.7" r="3.5" fill="#FFFDF2"/>
+<circle cx="136.0" cy="106.7" r="3.5" fill="#FFFDF2"/>
+<circle cx="134.8" cy="103.0" r="3.5" fill="#FFFDF2"/>
+<circle cx="138.0" cy="104.0" r="2.4" fill="#FFD56B"/>
+
+  <!-- Subtle Sparkles -->
+  <path d="M 56.0 30.5 L 57.5 34.5 L 61.5 36.0 L 57.5 37.5 L 56.0 41.5 L 54.5 37.5 L 50.5 36.0 L 54.5 34.5 Z" fill="#FFFDF5" opacity="0.88"/>
+  <path d="M 154.0 43.0 L 155.4 46.6 L 159.0 48.0 L 155.4 49.4 L 154.0 53.0 L 152.6 49.4 L 149.0 48.0 L 152.6 46.6 Z" fill="#FFFDF5" opacity="0.85"/>
+</svg>

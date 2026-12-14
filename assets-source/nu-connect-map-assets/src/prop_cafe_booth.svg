@@ -1,0 +1,197 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="250" viewBox="0 0 280 250">
+  <defs>
+    <radialGradient id="cShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#4A3654" stop-opacity="0.34"/>
+      <stop offset="68%" stop-color="#5E4969" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#5E4969" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="boothBody" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDF7"/>
+      <stop offset="62%" stop-color="#F9E9D4"/>
+      <stop offset="100%" stop-color="#E7CEB0"/>
+    </linearGradient>
+    <linearGradient id="counterWood" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F6CC94"/>
+      <stop offset="100%" stop-color="#D49254"/>
+    </linearGradient>
+    <linearGradient id="signGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFB954"/>
+      <stop offset="100%" stop-color="#F2761D"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Ground shadow centered at anchor (140, 205) -->
+  <ellipse cx="140" cy="211" rx="112" ry="38" fill="url(#cShadow)"/>
+
+  <!-- Back Kiosk Posts -->
+  <rect x="64" y="88" width="12" height="62" rx="3" fill="#FFF7EA" stroke="#52342C" stroke-width="2.2"/>
+  <rect x="204" y="88" width="12" height="62" rx="3" fill="#FFF7EA" stroke="#52342C" stroke-width="2.2"/>
+
+  <!-- Cute Mini Bunting Flags under Awning -->
+  <path d="M 74 104 Q 140 116 206 104" fill="none" stroke="#7D5548" stroke-width="1.4"/>
+  <polygon points="88,107 98,108 93,118" fill="#FFB347" stroke="#52342C" stroke-width="1.2"/>
+  <polygon points="112,110 122,111 117,121" fill="#8CD6B4" stroke="#52342C" stroke-width="1.2"/>
+  <polygon points="135,111 145,111 140,121" fill="#FF97B3" stroke="#52342C" stroke-width="1.2"/>
+  <polygon points="158,111 168,110 163,121" fill="#FFE074" stroke="#52342C" stroke-width="1.2"/>
+  <polygon points="182,108 192,107 187,118" fill="#7CC6FE" stroke="#52342C" stroke-width="1.2"/>
+
+  <!-- Countertop Items (back to front) -->
+  <!-- Pastel Mint Espresso Machine (left) -->
+  <g transform="translate(88, 126)">
+    <rect x="-14" y="-12" width="28" height="24" rx="5" fill="#9EE2C8" stroke="#52342C" stroke-width="2"/>
+    <rect x="-10" y="-8" width="20" height="8" rx="2.5" fill="#FFFDF8" stroke="#7D5548" stroke-width="1.3"/>
+    <circle cx="-4" cy="-4" r="2.2" fill="#F58220"/>
+    <circle cx="4" cy="-4" r="2.2" fill="#52342C"/>
+    <rect x="-6" y="4" width="12" height="6" rx="1.5" fill="#5E463C"/>
+  </g>
+
+  <!-- Glass Pastry Dome with Croissants & Cupcake (center-left) -->
+  <g transform="translate(132, 132)">
+    <ellipse cx="0" cy="4" rx="17" ry="6" fill="#E9C79B" stroke="#52342C" stroke-width="1.8"/>
+    <!-- Croissant + cupcake inside -->
+    <ellipse cx="-5" cy="1" rx="6" ry="3.8" fill="#F0A554" stroke="#52342C" stroke-width="1.3"/>
+    <path d="M 2 3 L 4 -2 L 10 -2 L 12 3 Z" fill="#FF97B3" stroke="#52342C" stroke-width="1.2"/>
+    <circle cx="7" cy="-3.5" r="3.8" fill="#FFF5E6" stroke="#52342C" stroke-width="1.2"/>
+    <circle cx="7" cy="-6.8" r="1.5" fill="#EF4444"/>
+    <!-- Glass dome -->
+    <path d="M -15 3 A 15 16 0 0 1 15 3 Z" fill="#DFF7FF" fill-opacity="0.46" stroke="#7D5548" stroke-width="1.6"/>
+    <path d="M -9 -6 Q -5 -11 0 -10" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
+    <circle cx="0" cy="-14" r="2.5" fill="#FFFDF8" stroke="#7D5548" stroke-width="1.4"/>
+  </g>
+
+  <!-- Two Iced Drinks (Thai Tea & Matcha) -->
+  <g transform="translate(160, 130)">
+    <path d="M -5 -4 L -4 8 L 4 8 L 5 -4 Z" fill="#F69B46" stroke="#52342C" stroke-width="1.5"/>
+    <path d="M -5 -4 A 5 4.5 0 0 1 5 -4 Z" fill="#FFFDF8" stroke="#52342C" stroke-width="1.4"/>
+    <line x1="1" y1="-8" x2="3" y2="-15" stroke="#FF6B8B" stroke-width="1.8" stroke-linecap="round"/>
+  </g>
+
+  <!-- Prominent QR Coupon Tabletop Standee (right) -->
+  <g>
+    <rect x="177" y="106" width="28" height="33" rx="4.5" fill="#FFFFFF" stroke="#52342C" stroke-width="2"/>
+    <rect x="178" y="107" width="26" height="6.5" rx="2" fill="#F58220"/>
+    <rect x="182.0" y="115.0" width="2.2" height="2.2" fill="#52342C"/>
+<rect x="184.6" y="115.0" width="2.2" height="2.2" fill="#52342C"/>
+<rect x="187.2" y="115.0" width="2.2" height="2.2" fill="#52342C"/>
+<rect x="182.0" y="117.6" width="2.2" height="2.2" fill="#52342C"/>
+<rect x="187.2" y="117.6" width="2.2" height="2.2" fill="#52342C"/>
+<rect x="182.0" y="120.2" width="2.2" height="2.2" fill="#52342C"/>
+<rect x="184.6" y="120.2" width="2.2" height="2.2" fill="#52342C"/>
+<rect x="187.2" y="120.2" width="2.2" height="2.2" fill="#52342C"/>
+<rect x="192.4" y="115.0" width="2.2" height="2.2" fill="#52342C"/>
+<rect x="195.0" y="115.0" width="2.2" height="2.2" fill="#52342C"/>
+<rect x="197.6" y="115.0" width="2.2" height="2.2" fill="#52342C"/>
+<rect x="192.4" y="117.6" width="2.2" height="2.2" fill="#52342C"/>
+<rect x="197.6" y="117.6" width="2.2" height="2.2" fill="#52342C"/>
+<rect x="192.4" y="120.2" width="2.2" height="2.2" fill="#52342C"/>
+<rect x="195.0" y="120.2" width="2.2" height="2.2" fill="#52342C"/>
+<rect x="197.6" y="120.2" width="2.2" height="2.2" fill="#52342C"/>
+<rect x="182.0" y="125.4" width="2.2" height="2.2" fill="#52342C"/>
+<rect x="184.6" y="125.4" width="2.2" height="2.2" fill="#52342C"/>
+<rect x="187.2" y="125.4" width="2.2" height="2.2" fill="#52342C"/>
+<rect x="182.0" y="128.0" width="2.2" height="2.2" fill="#52342C"/>
+<rect x="187.2" y="128.0" width="2.2" height="2.2" fill="#52342C"/>
+<rect x="182.0" y="130.6" width="2.2" height="2.2" fill="#52342C"/>
+<rect x="184.6" y="130.6" width="2.2" height="2.2" fill="#52342C"/>
+<rect x="187.2" y="130.6" width="2.2" height="2.2" fill="#52342C"/>
+<rect x="192.4" y="125.4" width="2.2" height="2.2" fill="#52342C"/>
+<rect x="197.6" y="125.4" width="2.2" height="2.2" fill="#52342C"/>
+<rect x="195.0" y="128.0" width="2.2" height="2.2" fill="#52342C"/>
+<rect x="192.4" y="130.6" width="2.2" height="2.2" fill="#52342C"/>
+<rect x="197.6" y="130.6" width="2.2" height="2.2" fill="#52342C"/>
+    <rect x="175" y="137" width="32" height="5" rx="2" fill="#D5965C" stroke="#52342C" stroke-width="1.6"/>
+  </g>
+
+  <!-- Main Kiosk Counter Base (x: 62..218, y: 142..214) -->
+  <rect x="64" y="146" width="152" height="66" rx="8" fill="url(#boothBody)" stroke="#52342C" stroke-width="2.6"/>
+  <!-- Vertical pastel wood beadboard paneling -->
+  <g stroke="#DEC3A4" stroke-width="1.8" opacity="0.8">
+    <line x1="84" y1="154" x2="84" y2="202"/>
+    <line x1="104" y1="154" x2="104" y2="202"/>
+    <line x1="124" y1="154" x2="124" y2="202"/>
+    <line x1="144" y1="154" x2="144" y2="202"/>
+    <line x1="164" y1="154" x2="164" y2="202"/>
+    <line x1="184" y1="154" x2="184" y2="202"/>
+    <line x1="204" y1="154" x2="204" y2="202"/>
+  </g>
+  <!-- Bottom cream baseboard -->
+  <rect x="62" y="202" width="156" height="12" rx="4" fill="#E5C8A8" stroke="#52342C" stroke-width="2.2"/>
+  <!-- Decorative center cafe emblem on counter front -->
+  <rect x="108" y="164" width="64" height="30" rx="10" fill="#FFFDF8" stroke="#E8B88A" stroke-width="2"/>
+  <text x="140" y="177" text-anchor="middle" font-family="sans-serif" font-size="9.5" font-weight="800" fill="#D45F12">COUPON</text>
+  <text x="140" y="188.5" text-anchor="middle" font-family="sans-serif" font-size="8.5" font-weight="700" fill="#7D5548">QR -20%</text>
+
+  <!-- Warm Honey-Wood Countertop Slab -->
+  <rect x="56" y="138" width="168" height="14" rx="6" fill="url(#counterWood)" stroke="#52342C" stroke-width="2.6"/>
+  <rect x="60" y="140" width="160" height="4.5" rx="2.2" fill="#FFE6BD" opacity="0.65"/>
+
+  <!-- Cute A-Frame Chalkboard Menu Stand (front-left) -->
+  <g transform="translate(52, 192)">
+    <path d="M -18 22 L -13 -14 L 17 -14 L 20 22 Z" fill="#D5965C" stroke="#52342C" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M -14 16 L -10 -10 L 13 -10 L 15 16 Z" fill="#3D4C4A" stroke="#52342C" stroke-width="1.4"/>
+    <!-- Cute coffee cup & % doodle -->
+    <rect x="-4" y="-5" width="10" height="8" rx="2" fill="#FFFDF8"/>
+    <path d="M 6 -3 Q 9 -3 9 0 Q 9 2 6 2" fill="none" stroke="#FFFDF8" stroke-width="1.4"/>
+    <text x="1.5" y="12.5" text-anchor="middle" font-family="sans-serif" font-size="6.8" font-weight="800" fill="#FFD56B">PROMO</text>
+  </g>
+
+  <!-- Scalloped Coral-Orange & Cream Striped Awning -->
+  <g>
+    <!-- Soft shadow under awning -->
+    <rect x="48" y="92" width="184" height="10" rx="5" fill="#4A3654" opacity="0.14"/>
+    
+        <path d="M 56 54 L 80 54 L 70 92 L 42 92 Z" fill="#FF8B5E" stroke="#52342C" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M 42 92 A 14.0 11 0 0 0 70 92 Z" fill="#E86C3F" stroke="#52342C" stroke-width="2"/>
+        
+
+        <path d="M 80 54 L 104 54 L 98 92 L 70 92 Z" fill="#FFF9EE" stroke="#52342C" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M 70 92 A 14.0 11 0 0 0 98 92 Z" fill="#F2DFC6" stroke="#52342C" stroke-width="2"/>
+        
+
+        <path d="M 104 54 L 128 54 L 126 92 L 98 92 Z" fill="#FF8B5E" stroke="#52342C" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M 98 92 A 14.0 11 0 0 0 126 92 Z" fill="#E86C3F" stroke="#52342C" stroke-width="2"/>
+        
+
+        <path d="M 128 54 L 152 54 L 154 92 L 126 92 Z" fill="#FFF9EE" stroke="#52342C" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M 126 92 A 14.0 11 0 0 0 154 92 Z" fill="#F2DFC6" stroke="#52342C" stroke-width="2"/>
+        
+
+        <path d="M 152 54 L 176 54 L 182 92 L 154 92 Z" fill="#FF8B5E" stroke="#52342C" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M 154 92 A 14.0 11 0 0 0 182 92 Z" fill="#E86C3F" stroke="#52342C" stroke-width="2"/>
+        
+
+        <path d="M 176 54 L 200 54 L 210 92 L 182 92 Z" fill="#FFF9EE" stroke="#52342C" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M 182 92 A 14.0 11 0 0 0 210 92 Z" fill="#F2DFC6" stroke="#52342C" stroke-width="2"/>
+        
+
+        <path d="M 200 54 L 224 54 L 238 92 L 210 92 Z" fill="#FF8B5E" stroke="#52342C" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M 210 92 A 14.0 11 0 0 0 238 92 Z" fill="#E86C3F" stroke="#52342C" stroke-width="2"/>
+        
+  </g>
+
+  <!-- Rounded Top Signboard: THA PHO CAFE -->
+  <g>
+    <rect x="74" y="16" width="132" height="40" rx="14" fill="url(#signGold)" stroke="#52342C" stroke-width="2.6"/>
+    <rect x="80" y="21" width="120" height="30" rx="10" fill="#FFFBF2" stroke="#F59B42" stroke-width="1.8"/>
+    <!-- Steaming coffee cup icon -->
+    <g transform="translate(97, 37)">
+      <path d="M -6 -4 L -5 5 A 5 3 0 0 0 5 5 L 6 -4 Z" fill="#F58220" stroke="#52342C" stroke-width="1.5"/>
+      <path d="M 6 -2 Q 9 -2 9 1 Q 9 3 6 3" fill="none" stroke="#52342C" stroke-width="1.5"/>
+      <path d="M -2 -7 Q -3 -10 -1 -11 M 2 -7 Q 1 -10 3 -11" fill="none" stroke="#E08B4B" stroke-width="1.3" stroke-linecap="round"/>
+    </g>
+    <text x="150" y="34.5" text-anchor="middle" font-family="sans-serif" font-size="11.5" font-weight="900" letter-spacing="0.6" fill="#52342C">THA PHO</text>
+    <text x="150" y="45.5" text-anchor="middle" font-family="sans-serif" font-size="8.5" font-weight="800" letter-spacing="1.4" fill="#E06716">CAFE</text>
+  </g>
+
+  <!-- Cute Dangling Pastel Coupon Ticket Tag on Right Awning Corner -->
+  <g transform="translate(226, 78) rotate(12)">
+    <rect x="-15" y="-10" width="30" height="20" rx="5" fill="#FFE074" stroke="#52342C" stroke-width="2"/>
+    <circle cx="-15" cy="0" r="3" fill="#FFFDF5"/>
+    <circle cx="15" cy="0" r="3" fill="#FFFDF5"/>
+    <text x="0" y="3.5" text-anchor="middle" font-family="sans-serif" font-size="9" font-weight="900" fill="#C44D0E">QR</text>
+  </g>
+
+  <!-- Sparkles -->
+  <path d="M 212.0 96.0 L 213.7 100.3 L 218.0 102.0 L 213.7 103.7 L 212.0 108.0 L 210.3 103.7 L 206.0 102.0 L 210.3 100.3 Z" fill="#FFF9C4" opacity="0.95"/>
+  <path d="M 66.0 20.5 L 67.5 24.5 L 71.5 26.0 L 67.5 27.5 L 66.0 31.5 L 64.5 27.5 L 60.5 26.0 L 64.5 24.5 Z" fill="#FFFDF5" opacity="0.90"/>
+</svg>

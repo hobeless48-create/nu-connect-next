@@ -1,0 +1,246 @@
+{
+  "name": "NU CONNECT Chibi Avatar Catalog v2",
+  "version": "2.0.0",
+  "style": "LINE PLAY-inspired HD 2.5D Chibi Paper-Doll (3/4 standing)",
+  "canvas": {
+    "width": 512,
+    "height": 512,
+    "format": "PNG-RGBA",
+    "cropped": false
+  },
+  "anchor": {
+    "x": 256,
+    "y": 448,
+    "normalizedX": 0.5,
+    "normalizedY": 0.875,
+    "description": "Center bottom of feet / center of ground floor shadow"
+  },
+  "layers": [
+    {
+      "id": "shadow",
+      "label": "เงาใต้เท้า (Ground Shadow)",
+      "category": "shadow",
+      "zIndex": 10,
+      "file": "shadow.png"
+    },
+    {
+      "id": "hair_back_01",
+      "label": "ผมด้านหลัง ทรงประบ่าลอนนุ่ม",
+      "category": "hair_back",
+      "zIndex": 20,
+      "file": "hair_back_01.png"
+    },
+    {
+      "id": "hair_back_02_bob",
+      "label": "ผมด้านหลัง ทรงบ๊อบสั้นน่ารัก (สีดำน้ำตาลนุ่ม)",
+      "category": "hair_back",
+      "zIndex": 20,
+      "file": "hair_back_02_bob.png"
+    },
+    {
+      "id": "hair_back_03_short",
+      "label": "ผมด้านหลัง ทรงสั้นสปอร์ต (สีน้ำตาลเข้ม)",
+      "category": "hair_back",
+      "zIndex": 20,
+      "file": "hair_back_03_short.png"
+    },
+    {
+      "id": "hair_back_04_ponytail",
+      "label": "ผมด้านหลัง ทรงมัดหางม้าสูง (สีคาราเมลอุ่น)",
+      "category": "hair_back",
+      "zIndex": 20,
+      "file": "hair_back_04_ponytail.png"
+    },
+    {
+      "id": "body_base",
+      "label": "ตัวละครฐาน Chibi 3/4",
+      "category": "body",
+      "zIndex": 30,
+      "file": "body_base.png"
+    },
+    {
+      "id": "outfit_01_nu_uniform",
+      "label": "ชุดนิสิต ม.นเรศวร (NU Uniform)",
+      "category": "outfit",
+      "zIndex": 40,
+      "file": "outfit_01_nu_uniform.png"
+    },
+    {
+      "id": "outfit_02_eng_workshop",
+      "label": "เสื้อช็อปคณะวิศวะ มน. (NU Eng Workshop)",
+      "category": "outfit",
+      "zIndex": 40,
+      "file": "outfit_02_eng_workshop.png"
+    },
+    {
+      "id": "outfit_03_med_coat",
+      "label": "เสื้อกาวน์แพทย์/วิทย์สุขภาพ มน. (NU Medical Coat)",
+      "category": "outfit",
+      "zIndex": 40,
+      "file": "outfit_03_med_coat.png"
+    },
+    {
+      "id": "outfit_04_nu_hoodie",
+      "label": "เสื้อฮู้ดดี้สตรีท มน. (NU Street Hoodie)",
+      "category": "outfit",
+      "zIndex": 40,
+      "file": "outfit_04_nu_hoodie.png"
+    },
+    {
+      "id": "outfit_05_cafe_casual",
+      "label": "ชุดลำลองสายคาเฟ่ท่าโพธิ์ (Tha Pho Cafe Casual)",
+      "category": "outfit",
+      "zIndex": 40,
+      "file": "outfit_05_cafe_casual.png"
+    },
+    {
+      "id": "face_01_happy",
+      "label": "ใบหน้ายิ้มสดใสประกายตา LINE PLAY",
+      "category": "face",
+      "zIndex": 50,
+      "file": "face_01_happy.png"
+    },
+    {
+      "id": "face_02_wink",
+      "label": "ใบหน้ายิ้มขี้เล่นขยิบตา (Playful Wink)",
+      "category": "face",
+      "zIndex": 50,
+      "file": "face_02_wink.png"
+    },
+    {
+      "id": "face_03_focused",
+      "label": "ใบหน้าตั้งใจติว/คูลๆ ยิ้มมุมปาก (Focused Cool)",
+      "category": "face",
+      "zIndex": 50,
+      "file": "face_03_focused.png"
+    },
+    {
+      "id": "hair_front_01",
+      "label": "ผมหน้าม้าและปอยข้างพร้อมเงาผม",
+      "category": "hair_front",
+      "zIndex": 60,
+      "file": "hair_front_01.png"
+    },
+    {
+      "id": "hair_front_02_bob",
+      "label": "ผมหน้าม้า ทรงบ๊อบสั้นน่ารัก + กิ๊บติดผม",
+      "category": "hair_front",
+      "zIndex": 60,
+      "file": "hair_front_02_bob.png"
+    },
+    {
+      "id": "hair_front_03_short",
+      "label": "ผมหน้า ทรงสั้นเท่สปอร์ต (ยูนิเซ็กซ์)",
+      "category": "hair_front",
+      "zIndex": 60,
+      "file": "hair_front_03_short.png"
+    },
+    {
+      "id": "hair_front_04_ponytail",
+      "label": "ผมหน้า ทรงมัดหางม้าสูงสดใส (สีคาราเมลอุ่น)",
+      "category": "hair_front",
+      "zIndex": 60,
+      "file": "hair_front_04_ponytail.png"
+    },
+    {
+      "id": "acc_01_nu_cap_or_cat",
+      "label": "ที่คาดผมหูแมวส้ม-ครีม มน. (NU Cat Ears)",
+      "category": "accessory",
+      "zIndex": 70,
+      "file": "acc_01_nu_cap_or_cat.png"
+    },
+    {
+      "id": "acc_02_glasses",
+      "label": "แว่นตากลมกรอบน้ำตาลอุ่นสายติว (Study Glasses)",
+      "category": "accessory",
+      "zIndex": 70,
+      "file": "acc_02_glasses.png"
+    },
+    {
+      "id": "acc_03_headphones",
+      "label": "หูฟังครอบหูพาสเทลส้ม-ครีม (NU Headphones)",
+      "category": "accessory",
+      "zIndex": 70,
+      "file": "acc_03_headphones.png"
+    },
+    {
+      "id": "acc_04_thai_tea_cup",
+      "label": "แก้วชาเย็นคาเฟ่ท่าโพธิ์พร้อมหลอด (Tha Pho Thai Tea)",
+      "category": "accessory",
+      "zIndex": 70,
+      "file": "acc_04_thai_tea_cup.png"
+    }
+  ],
+  "presets": [
+    {
+      "id": "preset_01_nu_uniform",
+      "label": "นิสิต มน. สายสดใส (NU Uniform)",
+      "preview": "preview_composite_01.png",
+      "layers": [
+        "shadow",
+        "hair_back_01",
+        "body_base",
+        "outfit_01_nu_uniform",
+        "face_01_happy",
+        "hair_front_01",
+        "acc_01_nu_cap_or_cat"
+      ]
+    },
+    {
+      "id": "preset_02_eng_workshop",
+      "label": "สายลุยเสื้อช็อปวิศวะ มน. (NU Eng Workshop)",
+      "preview": "preview_composite_02.png",
+      "layers": [
+        "shadow",
+        "hair_back_01",
+        "body_base",
+        "outfit_02_eng_workshop",
+        "face_01_happy",
+        "hair_front_01",
+        "acc_01_nu_cap_or_cat"
+      ]
+    },
+    {
+      "id": "preset_03_med_health",
+      "label": "สายวิทย์สุขภาพ/แพทย์ มน. (NU Med & Health)",
+      "preview": "preview_composite_03.png",
+      "layers": [
+        "shadow",
+        "hair_back_02_bob",
+        "body_base",
+        "outfit_03_med_coat",
+        "face_03_focused",
+        "hair_front_02_bob",
+        "acc_02_glasses"
+      ]
+    },
+    {
+      "id": "preset_04_nu_hoodie",
+      "label": "สายสตรีทฮู้ดดี้ มน. (NU Street Hoodie)",
+      "preview": "preview_composite_04.png",
+      "layers": [
+        "shadow",
+        "hair_back_03_short",
+        "body_base",
+        "outfit_04_nu_hoodie",
+        "face_02_wink",
+        "hair_front_03_short",
+        "acc_03_headphones"
+      ]
+    },
+    {
+      "id": "preset_05_cafe_casual",
+      "label": "สายคาเฟ่ท่าโพธิ์ชิลๆ (Tha Pho Cafe Casual)",
+      "preview": "preview_composite_05.png",
+      "layers": [
+        "shadow",
+        "hair_back_04_ponytail",
+        "body_base",
+        "outfit_05_cafe_casual",
+        "face_01_happy",
+        "hair_front_04_ponytail",
+        "acc_04_thai_tea_cup"
+      ]
+    }
+  ]
+}

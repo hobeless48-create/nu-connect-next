@@ -1,0 +1,119 @@
+{
+  "version": "1.0.0",
+  "canvas": {
+    "width": 512,
+    "height": 512
+  },
+  "anchor": {
+    "x": 256,
+    "y": 448
+  },
+  "bones": {
+    "root": {
+      "parent": null,
+      "x": 256,
+      "y": 448
+    },
+    "pelvis": {
+      "parent": "root",
+      "x": 256,
+      "y": 384
+    },
+    "leg_l": {
+      "parent": "pelvis",
+      "x": 238,
+      "y": 386
+    },
+    "leg_r": {
+      "parent": "pelvis",
+      "x": 274,
+      "y": 386
+    },
+    "torso": {
+      "parent": "pelvis",
+      "x": 256,
+      "y": 380
+    },
+    "arm_l": {
+      "parent": "torso",
+      "x": 224,
+      "y": 308
+    },
+    "arm_r": {
+      "parent": "torso",
+      "x": 288,
+      "y": 308
+    },
+    "head": {
+      "parent": "torso",
+      "x": 256,
+      "y": 296
+    },
+    "hair_back": {
+      "parent": "head",
+      "x": 256,
+      "y": 178
+    },
+    "hair_front": {
+      "parent": "head",
+      "x": 256,
+      "y": 170
+    }
+  },
+  "baseParts": {
+    "head": "rig_base_head.png",
+    "torso": "rig_base_torso.png",
+    "arm_l": "rig_base_arm_l.png",
+    "arm_r": "rig_base_arm_r.png",
+    "leg_l": "rig_base_leg_l.png",
+    "leg_r": "rig_base_leg_r.png"
+  },
+  "blinkFaces": {
+    "face_01_happy": "face_01_happy__blink.png",
+    "face_02_wink": "face_02_wink__blink.png",
+    "face_03_focused": "face_03_focused__blink.png"
+  },
+  "outfitParts": {
+    "outfit_01_nu_uniform": {
+      "torso": "outfit_01_nu_uniform__torso.png",
+      "arm_l": "outfit_01_nu_uniform__arm_l.png",
+      "arm_r": "outfit_01_nu_uniform__arm_r.png",
+      "leg_l": "outfit_01_nu_uniform__leg_l.png",
+      "leg_r": "outfit_01_nu_uniform__leg_r.png"
+    },
+    "outfit_02_eng_workshop": {
+      "torso": "outfit_02_eng_workshop__torso.png",
+      "arm_l": "outfit_02_eng_workshop__arm_l.png",
+      "arm_r": "outfit_02_eng_workshop__arm_r.png",
+      "leg_l": "outfit_02_eng_workshop__leg_l.png",
+      "leg_r": "outfit_02_eng_workshop__leg_r.png"
+    },
+    "outfit_03_med_coat": {
+      "torso": "outfit_03_med_coat__torso.png",
+      "arm_l": "outfit_03_med_coat__arm_l.png",
+      "arm_r": "outfit_03_med_coat__arm_r.png",
+      "leg_l": "outfit_03_med_coat__leg_l.png",
+      "leg_r": "outfit_03_med_coat__leg_r.png"
+    },
+    "outfit_04_nu_hoodie": {
+      "torso": "outfit_04_nu_hoodie__torso.png",
+      "arm_l": "outfit_04_nu_hoodie__arm_l.png",
+      "arm_r": "outfit_04_nu_hoodie__arm_r.png",
+      "leg_l": "outfit_04_nu_hoodie__leg_l.png",
+      "leg_r": "outfit_04_nu_hoodie__leg_r.png"
+    },
+    "outfit_05_cafe_casual": {
+      "torso": "outfit_05_cafe_casual__torso.png",
+      "arm_l": "outfit_05_cafe_casual__arm_l.png",
+      "arm_r": "outfit_05_cafe_casual__arm_r.png",
+      "leg_l": "outfit_05_cafe_casual__leg_l.png",
+      "leg_r": "outfit_05_cafe_casual__leg_r.png"
+    }
+  },
+  "accessoryBones": {
+    "acc_01_nu_cap_or_cat": "head",
+    "acc_02_glasses": "head",
+    "acc_03_headphones": "head",
+    "acc_04_thai_tea_cup": "arm_l"
+  }
+}

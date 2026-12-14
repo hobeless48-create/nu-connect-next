@@ -1,0 +1,268 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+
+  <defs>
+    <!-- Soft ground shadow gradient -->
+    <radialGradient id="shadowGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#4A3654" stop-opacity="0.34"/>
+      <stop offset="56%" stop-color="#5E4969" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#5E4969" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Skin gradients (warm creamy peach) -->
+    <radialGradient id="skinFaceGrad" cx="44%" cy="36%" r="64%">
+      <stop offset="0%" stop-color="#FFF6EE"/>
+      <stop offset="64%" stop-color="#FFE4D3"/>
+      <stop offset="100%" stop-color="#F6C8B2"/>
+    </radialGradient>
+    <linearGradient id="skinBodyGrad" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#FFF2E8"/>
+      <stop offset="58%" stop-color="#FFE1CE"/>
+      <stop offset="100%" stop-color="#F4C3AC"/>
+    </linearGradient>
+    <linearGradient id="skinLegGrad" x1="25%" y1="0%" x2="75%" y2="100%">
+      <stop offset="0%" stop-color="#F4C5AF"/>
+      <stop offset="28%" stop-color="#FFE5D4"/>
+      <stop offset="100%" stop-color="#F4C3AC"/>
+    </linearGradient>
+
+    <!-- Cheek & knee blush -->
+    <radialGradient id="blushGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FF789A" stop-opacity="0.60"/>
+      <stop offset="52%" stop-color="#FF9DB6" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#FFB9CA" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bodyBlushGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFA0B7" stop-opacity="0.36"/>
+      <stop offset="100%" stop-color="#FFA0B7" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Hair gradients (Warm Milk-Chocolate Chestnut with rosy-caramel warmth) -->
+    <linearGradient id="hairMainGrad" x1="30%" y1="0%" x2="70%" y2="100%">
+      <stop offset="0%" stop-color="#915C47"/>
+      <stop offset="40%" stop-color="#724334"/>
+      <stop offset="85%" stop-color="#583126"/>
+      <stop offset="100%" stop-color="#4A271E"/>
+    </linearGradient>
+    <linearGradient id="hairBackGrad" x1="40%" y1="0%" x2="60%" y2="100%">
+      <stop offset="0%" stop-color="#60362B"/>
+      <stop offset="52%" stop-color="#704234"/>
+      <stop offset="100%" stop-color="#4B2820"/>
+    </linearGradient>
+    <linearGradient id="hairBackLight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#A66D55" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#704234" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="hairShineGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFEDE0" stop-opacity="0.78"/>
+      <stop offset="100%" stop-color="#E7AC8D" stop-opacity="0.16"/>
+    </linearGradient>
+
+    <!-- Eye iris gradient (Jewel-like Caramel-Cocoa LINE PLAY eyes) -->
+    <linearGradient id="irisGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#311815"/>
+      <stop offset="38%" stop-color="#613326"/>
+      <stop offset="72%" stop-color="#BC6F44"/>
+      <stop offset="100%" stop-color="#F7BF72"/>
+    </linearGradient>
+    <radialGradient id="irisLowerGlow" cx="50%" cy="76%" r="50%">
+      <stop offset="0%" stop-color="#FFF0BC" stop-opacity="0.95"/>
+      <stop offset="60%" stop-color="#F6B05E" stop-opacity="0.52"/>
+      <stop offset="100%" stop-color="#F6B05E" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Outfit 1: NU Student Uniform (warm pastel shadows, never cold grey) -->
+    <linearGradient id="shirtWhiteGrad" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="66%" stop-color="#F8F7FC"/>
+      <stop offset="100%" stop-color="#E3E3F0"/>
+    </linearGradient>
+    <linearGradient id="skirtNavyGrad" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#3D4A6B"/>
+      <stop offset="55%" stop-color="#2A334D"/>
+      <stop offset="100%" stop-color="#1E253A"/>
+    </linearGradient>
+    <linearGradient id="nuOrangeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFB854"/>
+      <stop offset="52%" stop-color="#F58220"/>
+      <stop offset="100%" stop-color="#D25D0D"/>
+    </linearGradient>
+    <linearGradient id="goldPinGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF4B8"/>
+      <stop offset="50%" stop-color="#F8BC36"/>
+      <stop offset="100%" stop-color="#C87A14"/>
+    </linearGradient>
+    <linearGradient id="shoeDarkGrad" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#533B3D"/>
+      <stop offset="52%" stop-color="#332225"/>
+      <stop offset="100%" stop-color="#201417"/>
+    </linearGradient>
+
+    <!-- Outfit 2: NU Engineering Workshop -->
+    <linearGradient id="workshopGrad" x1="18%" y1="0%" x2="82%" y2="100%">
+      <stop offset="0%" stop-color="#A63248"/>
+      <stop offset="52%" stop-color="#802034"/>
+      <stop offset="100%" stop-color="#5A1322"/>
+    </linearGradient>
+    <linearGradient id="denimGrad" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#6687B2"/>
+      <stop offset="55%" stop-color="#4B6890"/>
+      <stop offset="100%" stop-color="#364D6E"/>
+    </linearGradient>
+    <linearGradient id="sneakerOrangeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFA94D"/>
+      <stop offset="55%" stop-color="#F2781C"/>
+      <stop offset="100%" stop-color="#C95409"/>
+    </linearGradient>
+
+    <!-- Accessory: NU Cat-Ear Headband -->
+    <linearGradient id="catEarOuterGrad" x1="30%" y1="0%" x2="70%" y2="100%">
+      <stop offset="0%" stop-color="#FFAC54"/>
+      <stop offset="55%" stop-color="#F58220"/>
+      <stop offset="100%" stop-color="#D25D10"/>
+    </linearGradient>
+    <linearGradient id="catEarInnerGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#FFF4EA"/>
+      <stop offset="60%" stop-color="#FFD6BF"/>
+      <stop offset="100%" stop-color="#F6A893"/>
+    </linearGradient>
+
+    <filter id="softBlur2" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2.0"/>
+    </filter>
+    <filter id="softBlur4" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4.0"/>
+    </filter>
+  </defs>
+
+
+  <g id="layer-outfit-02-eng-workshop">
+    <!-- === CHUNKY NU CAMPUS SNEAKERS (3/4 stance, soles resting precisely on y=448) === -->
+    <!-- Left sneaker -->
+    <path d="
+      M 221,426
+      L 249,426
+      C 252,432 253,440 251,445
+      C 247,448 222,448 217,445
+      C 215,440 218,432 221,426 Z"
+      fill="url(#sneakerOrangeGrad)" stroke="#4D2F2A" stroke-width="2.8" stroke-linejoin="round"/>
+    <!-- Left sneaker chunky white sole + toe cap -->
+    <path d="M 217,442 Q 234,445 251,442 L 250,446 C 245,448 223,448 218,446 Z"
+      fill="#FFFFFF" stroke="#4D2F2A" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M 239,439 C 242,434 248,434 250,439" fill="#FFF8F0" stroke="#4D2F2A" stroke-width="1.6"/>
+    <!-- White sneaker laces -->
+    <line x1="230" y1="431" x2="241" y2="431" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+    <line x1="231" y1="435" x2="242" y2="435" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+
+    <!-- Right sneaker (angled slightly right in 3/4) -->
+    <path d="
+      M 264,426
+      L 292,426
+      C 295,432 300,440 298,445
+      C 293,448 267,448 264,445
+      C 262,440 262,432 264,426 Z"
+      fill="url(#sneakerOrangeGrad)" stroke="#4D2F2A" stroke-width="2.8" stroke-linejoin="round"/>
+    <path d="M 264,442 Q 281,445 298,442 L 297,446 C 292,448 269,448 265,446 Z"
+      fill="#FFFFFF" stroke="#4D2F2A" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M 285,439 C 288,434 294,434 297,439" fill="#FFF8F0" stroke="#4D2F2A" stroke-width="1.6"/>
+    <line x1="274" y1="431" x2="285" y2="431" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+    <line x1="275" y1="435" x2="286" y2="435" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+
+    <!-- === RELAXED DENIM JEANS WITH ROLLED CUFFS === -->
+    <path d="
+      M 220,362
+      L 292,362
+      C 295,382 295,408 293,428
+      L 263,428
+      C 262,412 260,398 257,390
+      C 253,398 251,412 249,428
+      L 219,428
+      C 217,408 217,382 220,362 Z"
+      fill="url(#denimGrad)" stroke="#4D2F2A" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Denim seam & soft highlight -->
+    <path d="M 257,368 L 257,389" stroke="#2D405C" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M 228,378 Q 230,400 228,419" stroke="#85A6D1" stroke-width="2.8" stroke-linecap="round" opacity="0.48"/>
+    <path d="M 284,378 Q 282,400 284,419" stroke="#85A6D1" stroke-width="2.8" stroke-linecap="round" opacity="0.48"/>
+    <!-- Rolled denim cuffs -->
+    <rect x="218" y="420" width="32" height="9" rx="3" fill="#8EADCE" stroke="#4D2F2A" stroke-width="2.4"/>
+    <rect x="262" y="420" width="32" height="9" rx="3" fill="#8EADCE" stroke="#4D2F2A" stroke-width="2.4"/>
+
+    <!-- === ENGINEERING WORKSHOP SHIRT (เสื้อช็อปเลือดหมู-ตัดส้ม มน.) === -->
+    <!-- Left 3/4 rolled workshop sleeve (placed behind front panel for clean shoulder seam) -->
+    <path d="
+      M 228,302
+      C 209,308 197,327 195,353
+      Q 208,358 222,354
+      L 228,322 Z"
+      fill="url(#workshopGrad)" stroke="#4D2F2A" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M 195,347 Q 208,352 222,348 L 222,355 Q 208,359 195,354 Z"
+      fill="#F58220" stroke="#4D2F2A" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M 205,320 Q 201,332 201,343" fill="none" stroke="#C75469" stroke-width="2.2" stroke-linecap="round" opacity="0.45"/>
+
+    <!-- Right 3/4 rolled workshop sleeve -->
+    <path d="
+      M 284,302
+      C 302,308 313,327 315,353
+      Q 303,358 289,354
+      L 283,322 Z"
+      fill="url(#workshopGrad)" stroke="#4D2F2A" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M 289,348 Q 302,352 315,347 L 315,354 Q 302,359 289,355 Z"
+      fill="#F58220" stroke="#4D2F2A" stroke-width="2.2" stroke-linejoin="round"/>
+
+    <!-- Inner cream-white campus tee visible at V-neck & center gap -->
+    <path d="
+      M 241,299 Q 257,308 271,299
+      L 272,374 L 240,374 Z"
+      fill="#FFF9F2" stroke="#4D2F2A" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M 244,305 Q 257,312 269,305" fill="none" stroke="#E5D5C6" stroke-width="2"/>
+
+    <!-- Main maroon workshop jacket body (gently flared Chibi cut, 3/4 centerline x=259) -->
+    <!-- Left front panel -->
+    <path d="
+      M 242,298
+      L 228,302
+      C 220,305 217,312 216,322
+      L 214,373
+      Q 234,378 255,376
+      L 255,321 L 242,298 Z"
+      fill="url(#workshopGrad)" stroke="#4D2F2A" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Right front panel -->
+    <path d="
+      M 271,298
+      L 284,302
+      C 292,305 295,312 296,322
+      L 297,373
+      Q 279,378 263,376
+      L 263,321 L 271,298 Z"
+      fill="url(#workshopGrad)" stroke="#4D2F2A" stroke-width="3" stroke-linejoin="round"/>
+
+    <!-- NU Orange-Gold piping stripes along front placket -->
+    <line x1="250.5" y1="322" x2="250.5" y2="373" stroke="#FFA83E" stroke-width="2.6" stroke-linecap="round"/>
+    <line x1="267.5" y1="322" x2="267.5" y2="373" stroke="#FFA83E" stroke-width="2.6" stroke-linecap="round"/>
+
+    <!-- Structured workshop shirt collar lapels -->
+    <path d="M 242,298 L 232,309 L 247,321 L 254,317 Z"
+      fill="#96283E" stroke="#4D2F2A" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M 271,298 L 281,309 L 269,321 L 263,317 Z"
+      fill="#96283E" stroke="#4D2F2A" stroke-width="2.4" stroke-linejoin="round"/>
+
+    <!-- Utility chest pockets + golden pen + NU orange-gold faculty patch -->
+    <rect x="223" y="331" width="19" height="17" rx="3"
+      fill="#6B192A" stroke="#4D2F2A" stroke-width="2"/>
+    <line x1="223" y1="336" x2="242" y2="336" stroke="#4D2F2A" stroke-width="1.8"/>
+    <!-- Golden drafting pen tucked in pocket -->
+    <line x1="228" y1="326" x2="228" y2="336" stroke="#FFC94A" stroke-width="2.5" stroke-linecap="round"/>
+
+    <rect x="273" y="331" width="18" height="17" rx="3"
+      fill="#6B192A" stroke="#4D2F2A" stroke-width="2"/>
+    <line x1="273" y1="336" x2="291" y2="336" stroke="#4D2F2A" stroke-width="1.8"/>
+    <!-- NU Orange-Gold embroidered faculty patch -->
+    <rect x="273" y="320" width="18" height="7.5" rx="2.5"
+      fill="url(#nuOrangeGrad)" stroke="#4D2F2A" stroke-width="1.5"/>
+    <line x1="276" y1="323.8" x2="288" y2="323.8" stroke="#FFF4CF" stroke-width="1.7" stroke-linecap="round"/>
+
+    <!-- Bottom jacket hem shadow -->
+    <path d="M 216,368 Q 235,372 253,370" fill="none" stroke="#4D0F1C" stroke-width="2"/>
+    <path d="M 265,370 Q 281,372 296,368" fill="none" stroke="#4D0F1C" stroke-width="2"/>
+  </g>
+
+</svg>
