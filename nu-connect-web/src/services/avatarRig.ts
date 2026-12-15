@@ -1,3 +1,5 @@
+import { LruCache } from './lruCache';
+import type { LoadedRigBundle } from './rigLoader';
 import type {
   AvatarConfig,
   AvatarLayerSpec,
@@ -5,14 +7,13 @@ import type {
   RigBoneName,
   RigBoneSpec,
   RigClipName,
-  RigManifest,
 } from '../types';
 import {
   getSortedEnabledLayers,
   type LoadedAvatarBundle,
 } from './avatarLoader';
 
-const RIG_BASE = './assets/avatar/rig/';
+export { getCachedAvatarRigBundle, loadAvatarRigBundle, type LoadedRigBundle } from './rigLoader';
 
 export const DEFAULT_RIG_BONES: Record<RigBoneName, RigBoneSpec> = {
   root: { parent: null, x: 256, y: 448 },
@@ -39,13 +40,6 @@ const BONE_ORDER: RigBoneName[] = [
   'hair_back',
   'hair_front',
 ];
-
-export interface LoadedRigBundle {
-  loaded: boolean;
-  manifest: RigManifest | null;
-  images: Map<string, HTMLImageElement>;
-  blinkImages: Map<string, HTMLImageElement>;
-}
 
 export interface BoneLocalTransform {
   dx: number;
@@ -83,136 +77,6 @@ export interface RigDrawOptions {
   showBones?: boolean;
   loopOneShot?: boolean;
   qualityScale?: number;
-}
-
-let cachedRigBundle: LoadedRigBundle | null = null;
-let pendingRigPromise: Promise<LoadedRigBundle> | null = null;
-
-function loadImage(url: string): Promise<HTMLImageElement> {
-  return new Promise((resolve, reject) => {
-    const load = (useCors: boolean) => {
-      const img = new Image();
-      img.decoding = 'async';
-      if (useCors) {
-        img.crossOrigin = 'anonymous';
-      }
-      img.onload = () => resolve(img);
-      img.onerror = () => {
-        if (useCors) {
-          load(false);
-        } else {
-          reject(new Error(`Failed to load rig asset: ${url}`));
-        }
-      };
-      img.src = url;
-    };
-    load(true);
-  });
-}
-
-export function getCachedAvatarRigBundle(): LoadedRigBundle | null {
-  return cachedRigBundle;
-}
-
-export async function loadAvatarRigBundle(): Promise<LoadedRigBundle> {
-  if (cachedRigBundle) return cachedRigBundle;
-  if (pendingRigPromise) return pendingRigPromise;
-
-  pendingRigPromise = (async () => {
-    const emptyBundle: LoadedRigBundle = {
-      loaded: false,
-      manifest: null,
-      images: new Map(),
-      blinkImages: new Map(),
-    };
-
-    try {
-      const res = await fetch(`${RIG_BASE}rig-manifest.json`, { cache: 'no-cache' });
-      if (!res.ok) {
-        cachedRigBundle = emptyBundle;
-        return emptyBundle;
-      }
-
-      const manifest = (await res.json()) as RigManifest;
-      if (!manifest || !manifest.bones || !manifest.baseParts) {
-        cachedRigBundle = emptyBundle;
-        return emptyBundle;
-      }
-
-      const images = new Map<string, HTMLImageElement>();
-      const blinkImages = new Map<string, HTMLImageElement>();
-      const uniqueFiles = new Set<string>();
-
-      Object.values(manifest.baseParts).forEach((f) => uniqueFiles.add(f));
-      Object.values(manifest.outfitParts ?? {}).forEach((parts) => {
-        Object.values(parts).forEach((f) => uniqueFiles.add(f));
-      });
-
-      const fileImageCache = new Map<string, HTMLImageElement>();
-      await Promise.all(
-        Array.from(uniqueFiles).map(async (file) => {
-          try {
-            const img = await loadImage(`${RIG_BASE}${file}`);
-            fileImageCache.set(file, img);
-          } catch {
-            // Optional/missing part handled below
-          }
-        })
-      );
-
-      for (const [key, file] of Object.entries(manifest.baseParts)) {
-        const img = fileImageCache.get(file);
-        if (img) images.set(`base:${key}`, img);
-      }
-
-      for (const [outfitId, parts] of Object.entries(manifest.outfitParts ?? {})) {
-        for (const [partName, file] of Object.entries(parts)) {
-          const img = fileImageCache.get(file);
-          if (img) images.set(`outfit:${outfitId}:${partName}`, img);
-        }
-      }
-
-      await Promise.all(
-        Object.entries(manifest.blinkFaces ?? {}).map(async ([faceId, file]) => {
-          try {
-            const img = await loadImage(`${RIG_BASE}${file}`);
-            blinkImages.set(faceId, img);
-          } catch {
-            // Ignore missing optional blink image
-          }
-        })
-      );
-
-      const essentialOk = Object.keys(manifest.baseParts).every((part) =>
-        images.has(`base:${part}`)
-      );
-
-      cachedRigBundle = {
-        loaded: essentialOk,
-        manifest,
-        images,
-        blinkImages,
-      };
-      return cachedRigBundle;
-    } catch {
-      cachedRigBundle = emptyBundle;
-      return emptyBundle;
-    }
-  })();
-
-  try {
-    return await pendingRigPromise;
-  } catch {
-    pendingRigPromise = null;
-    const fallback: LoadedRigBundle = {
-      loaded: false,
-      manifest: null,
-      images: new Map(),
-      blinkImages: new Map(),
-    };
-    cachedRigBundle = fallback;
-    return fallback;
-  }
 }
 
 function createZeroLocalPose(): Record<RigBoneName, BoneLocalTransform> {
@@ -440,7 +304,7 @@ interface TrimmedSprite {
   srcH: number;
 }
 
-const trimmedSpriteCache = new Map<string, TrimmedSprite | null>();
+const trimmedSpriteCache = new LruCache<string, TrimmedSprite | null>(192);
 let scratchCanvas: HTMLCanvasElement | null = null;
 let canReadCanvasPixels = true;
 
@@ -505,7 +369,7 @@ function trimScratchToSprite(
   for (let y = 0; y < height; y += 1) {
     const rowOffset = y * width * 4;
     for (let x = 0; x < width; x += 1) {
-      if (data[rowOffset + x * 4 + 3] > 2) {
+      if ((data[rowOffset + x * 4 + 3] ?? 0) > 2) {
         if (x < minX) minX = x;
         if (x > maxX) maxX = x;
         if (y < minY) minY = y;

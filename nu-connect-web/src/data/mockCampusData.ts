@@ -6,24 +6,52 @@ import type {
   MatchGoal,
   NpcStudent,
   PlayerProfile,
+  RoomId,
 } from '../types';
 
 export const PROTOTYPE_DATA_BADGE = 'Prototype / ข้อมูลจำลอง';
 
-export const DEFAULT_PLAYER_AVATAR: AvatarConfig = {
-  presetId: 'preset_01_nu_uniform',
-  enabledLayerIds: [
-    'shadow',
-    'hair_back_01',
-    'body_base',
-    'outfit_01_nu_uniform',
-    'face_01_happy',
-    'hair_front_01',
-    'acc_01_nu_cap_or_cat',
-  ],
-  flipped: false,
-  walkBounce: false,
-};
+type NonEmpty<T> = [T, ...T[]];
+
+// These two starter outfits must also work before the runtime catalog loads.
+const starters = {
+  uniform: { id: 'preset_01_nu_uniform', outfit: 'outfit_01_nu_uniform' },
+  workshop: { id: 'preset_02_eng_workshop', outfit: 'outfit_02_eng_workshop' },
+} as const;
+
+function avatarLayers({
+  hair, outfit, face, accessory,
+}: {
+  hair: string;
+  outfit: string;
+  face: string;
+  accessory?: string;
+}): string[] {
+  return [
+    'shadow', `hair_back_${hair}`, 'body_base', outfit, face, `hair_front_${hair}`,
+    ...(accessory ? [accessory] : []),
+  ];
+}
+
+function starterAvatar(
+  key: keyof typeof starters,
+  { flipped = false, cap = true } = {}
+): AvatarConfig {
+  const { id, outfit } = starters[key];
+  return {
+    presetId: id,
+    enabledLayerIds: avatarLayers({
+      hair: '01',
+      outfit,
+      face: 'face_01_happy',
+      accessory: cap ? 'acc_01_nu_cap_or_cat' : undefined,
+    }),
+    flipped,
+    walkBounce: false,
+  };
+}
+
+export const DEFAULT_PLAYER_AVATAR = starterAvatar('uniform');
 
 export const DEFAULT_PLAYER_PROFILE: PlayerProfile = {
   nickname: 'ต้นข้าว',
@@ -34,7 +62,7 @@ export const DEFAULT_PLAYER_PROFILE: PlayerProfile = {
   verifiedDemoEmail: 'tonkhao68@nu.ac.th',
 };
 
-export const FACULTY_OPTIONS: string[] = [
+export const FACULTY_OPTIONS: NonEmpty<string> = [
   'ทุกคณะ (เปิดกว้าง)',
   'คณะวิศวกรรมศาสตร์',
   'คณะวิทยาศาสตร์',
@@ -45,9 +73,7 @@ export const FACULTY_OPTIONS: string[] = [
   'คณะสถาปัตยกรรมศาสตร์ ศิลปะและการออกแบบ',
 ];
 
-export const STUDENT_FACULTIES: string[] = FACULTY_OPTIONS.filter(
-  (f) => f !== 'ทุกคณะ (เปิดกว้าง)'
-);
+export const STUDENT_FACULTIES = FACULTY_OPTIONS.slice(1);
 
 export const YEAR_OPTIONS: string[] = [
   'ปี 1',
@@ -68,7 +94,7 @@ export const HOBBY_TAGS: string[] = [
   'กีฬา / วิ่งรอบ ม.',
 ];
 
-export const MATCH_GOALS: MatchGoal[] = [
+export const MATCH_GOALS: NonEmpty<MatchGoal> = [
   {
     id: 'study',
     title: 'หาเพื่อนติวหนังสือ',
@@ -107,7 +133,7 @@ export const MATCH_GOALS: MatchGoal[] = [
   },
 ];
 
-export const CAMPUS_ROOMS: CampusRoom[] = [
+export const CAMPUS_ROOMS: NonEmpty<CampusRoom> = [
   {
     id: 'nu_plaza',
     name: 'ลานน้ำพุ NU Plaza',
@@ -145,7 +171,11 @@ export const CAMPUS_ROOMS: CampusRoom[] = [
   },
 ];
 
-export const MOCK_NPCS: NpcStudent[] = [
+export const roomById: ReadonlyMap<RoomId, CampusRoom> = new Map(
+  CAMPUS_ROOMS.map(room => [room.id, room])
+);
+
+export const MOCK_NPCS: NonEmpty<NpcStudent> = [
   {
     id: 'npc_pim',
     name: 'พิมรดา (ตัวอย่าง)',
@@ -155,29 +185,13 @@ export const MOCK_NPCS: NpcStudent[] = [
     hobbies: ['ถ่ายรูป / คอนเทนต์', 'คาเฟ่ฮอปปิ้ง', 'ฟังเพลงอินดี้'],
     goal: 'cafe',
     position: { x: 695, y: 615 },
-    avatar: {
-      presetId: 'preset_01_nu_uniform',
-      enabledLayerIds: [
-        'shadow',
-        'hair_back_01',
-        'body_base',
-        'outfit_01_nu_uniform',
-        'face_01_happy',
-        'hair_front_01',
-        'acc_01_nu_cap_or_cat',
-      ],
-      flipped: false,
-      walkBounce: false,
-    },
-    preferredLayers: [
-      'shadow',
-      'hair_back_02_bob',
-      'body_base',
-      'outfit_05_cafe_casual',
-      'face_02_wink',
-      'hair_front_02_bob',
-      'acc_04_thai_tea_cup',
-    ],
+    avatar: starterAvatar('uniform'),
+    preferredLayers: avatarLayers({
+      hair: '02_bob',
+      outfit: 'outfit_05_cafe_casual',
+      face: 'face_02_wink',
+      accessory: 'acc_04_thai_tea_cup',
+    }),
     speechLines: [
       'เจอกันที่ลานน้ำพุ มน. นะ!',
       'เย็นนี้ใครแวะคาเฟ่ท่าโพธิ์บ้าง?',
@@ -198,28 +212,13 @@ export const MOCK_NPCS: NpcStudent[] = [
     hobbies: ['บอร์ดเกม / UNO', 'หมากรุกสากล', 'ติวเขียนโค้ด'],
     goal: 'uno',
     position: { x: 515, y: 760 },
-    avatar: {
-      presetId: 'preset_02_eng_workshop',
-      enabledLayerIds: [
-        'shadow',
-        'hair_back_01',
-        'body_base',
-        'outfit_02_eng_workshop',
-        'face_01_happy',
-        'hair_front_01',
-      ],
-      flipped: true,
-      walkBounce: false,
-    },
-    preferredLayers: [
-      'shadow',
-      'hair_back_03_short',
-      'body_base',
-      'outfit_02_eng_workshop',
-      'face_03_focused',
-      'hair_front_03_short',
-      'acc_02_glasses',
-    ],
+    avatar: starterAvatar('workshop', { flipped: true, cap: false }),
+    preferredLayers: avatarLayers({
+      hair: '03_short',
+      outfit: starters.workshop.outfit,
+      face: 'face_03_focused',
+      accessory: 'acc_02_glasses',
+    }),
     speechLines: [
       'โต๊ะ UNO ขาดอีก 1 คน มากดแจมได้เลย!',
       'หรือใครอยากดวลหมากรุก 8×8 ก็ทักมานะ',
@@ -240,28 +239,13 @@ export const MOCK_NPCS: NpcStudent[] = [
     hobbies: ['อ่านหนังสือหอสมุด', 'ติวเขียนโค้ด', 'หมากรุกสากล'],
     goal: 'study',
     position: { x: 1030, y: 585 },
-    avatar: {
-      presetId: 'preset_01_nu_uniform',
-      enabledLayerIds: [
-        'shadow',
-        'hair_back_01',
-        'body_base',
-        'outfit_01_nu_uniform',
-        'face_01_happy',
-        'hair_front_01',
-      ],
-      flipped: false,
-      walkBounce: false,
-    },
-    preferredLayers: [
-      'shadow',
-      'hair_back_04_ponytail',
-      'body_base',
-      'outfit_03_med_coat',
-      'face_03_focused',
-      'hair_front_04_ponytail',
-      'acc_02_glasses',
-    ],
+    avatar: starterAvatar('uniform', { cap: false }),
+    preferredLayers: avatarLayers({
+      hair: '04_ponytail',
+      outfit: 'outfit_03_med_coat',
+      face: 'face_03_focused',
+      accessory: 'acc_02_glasses',
+    }),
     speechLines: [
       'กำลังติว Cal กับ Algo ที่ซุ้ม มน. จ้า',
       'ใครมีชีทสรุปแวะมานั่งด้วยกันได้นะ',
@@ -282,29 +266,13 @@ export const MOCK_NPCS: NpcStudent[] = [
     hobbies: ['คาเฟ่ฮอปปิ้ง', 'ฟังเพลงอินดี้', 'กีฬา / วิ่งรอบ ม.'],
     goal: 'cafe',
     position: { x: 1025, y: 825 },
-    avatar: {
-      presetId: 'preset_01_nu_uniform',
-      enabledLayerIds: [
-        'shadow',
-        'hair_back_01',
-        'body_base',
-        'outfit_01_nu_uniform',
-        'face_01_happy',
-        'hair_front_01',
-        'acc_01_nu_cap_or_cat',
-      ],
-      flipped: true,
-      walkBounce: false,
-    },
-    preferredLayers: [
-      'shadow',
-      'hair_back_01',
-      'body_base',
-      'outfit_04_nu_hoodie',
-      'face_01_happy',
-      'hair_front_01',
-      'acc_03_headphones',
-    ],
+    avatar: starterAvatar('uniform', { flipped: true }),
+    preferredLayers: avatarLayers({
+      hair: '01',
+      outfit: 'outfit_04_nu_hoodie',
+      face: 'face_01_happy',
+      accessory: 'acc_03_headphones',
+    }),
     speechLines: [
       'บูธท่าโพธิ์มีคูปองลด 20% ด้วย!',
       'รับคูปองแล้วชวนกันไปนั่งทำงานร้านใกล้ ม.',
@@ -325,29 +293,13 @@ export const MOCK_NPCS: NpcStudent[] = [
     hobbies: ['บอร์ดเกม / UNO', 'หมากรุกสากล', 'กีฬา / วิ่งรอบ ม.'],
     goal: 'chess',
     position: { x: 350, y: 495 },
-    avatar: {
-      presetId: 'preset_02_eng_workshop',
-      enabledLayerIds: [
-        'shadow',
-        'hair_back_01',
-        'body_base',
-        'outfit_02_eng_workshop',
-        'face_01_happy',
-        'hair_front_01',
-        'acc_01_nu_cap_or_cat',
-      ],
-      flipped: false,
-      walkBounce: false,
-    },
-    preferredLayers: [
-      'shadow',
-      'hair_back_03_short',
-      'body_base',
-      'outfit_04_nu_hoodie',
-      'face_02_wink',
-      'hair_front_03_short',
-      'acc_03_headphones',
-    ],
+    avatar: starterAvatar('workshop'),
+    preferredLayers: avatarLayers({
+      hair: '03_short',
+      outfit: 'outfit_04_nu_hoodie',
+      face: 'face_02_wink',
+      accessory: 'acc_03_headphones',
+    }),
     speechLines: [
       'พักแล็บมาเดินเล่นลาน NU Plaza',
       'เย็นนี้วิ่งรอบอ่างเก็บน้ำ มน. หรือเล่นหมากรุกดี?',
@@ -361,7 +313,7 @@ export const MOCK_NPCS: NpcStudent[] = [
   },
 ];
 
-export const MOCK_CAFE_COUPONS: CafeCoupon[] = [
+export const MOCK_CAFE_COUPONS: NonEmpty<CafeCoupon> = [
   {
     id: 'coupon_craft_roastery',
     cafeName: 'Craft & Campus Roastery (จำลอง)',

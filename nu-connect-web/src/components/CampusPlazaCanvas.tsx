@@ -1,3 +1,5 @@
+import { computeCameraTarget } from '../utils/camera';
+import { LruCache } from '../services/lruCache';
 import React, { useCallback, useEffect, useRef } from 'react';
 import type {
   AvatarConfig,
@@ -87,8 +89,8 @@ interface CachedBubbleLayout {
 
 const BUBBLE_FONT = '600 13px "Prompt", "IBM Plex Sans Thai", system-ui, sans-serif';
 const NAME_FONT = '700 12px "Prompt", "IBM Plex Sans Thai", system-ui, sans-serif';
-const bubbleLayoutCache = new Map<string, CachedBubbleLayout>();
-const namePillWidthCache = new Map<string, number>();
+const bubbleLayoutCache = new LruCache<string, CachedBubbleLayout>(256);
+const namePillWidthCache = new LruCache<string, number>(128);
 
 function getBubbleLayout(ctx: CanvasRenderingContext2D, text: string): CachedBubbleLayout {
   const cached = bubbleLayoutCache.get(text);
@@ -683,6 +685,7 @@ export const CampusPlazaCanvas: React.FC<CampusPlazaCanvasProps> = React.memo(({
           const activeLines = roomLines && roomLines.length > 0 ? roomLines : npc.speechLines;
           if (activeLines.length > 0) {
             const line = activeLines[linePhase % activeLines.length];
+            if (line === undefined) continue;
             drawRoundedSpeechBubble(ctx, npc.position.x, npc.position.y - 134, line, '#4A3129');
           }
         }
@@ -727,7 +730,7 @@ export const CampusPlazaCanvas: React.FC<CampusPlazaCanvasProps> = React.memo(({
         if (npc) {
           const npcHasBubble =
             !mutedSet.has(npc.id) &&
-            (Boolean(npcOverrides[npc.id] && npcOverrides[npc.id].expiresAt > nowMs) ||
+            ((npcOverrides[npc.id]?.expiresAt ?? 0) > nowMs ||
               npc.speechLines.length > 0);
           drawFloatingReaction(
             ctx,
@@ -747,28 +750,8 @@ export const CampusPlazaCanvas: React.FC<CampusPlazaCanvasProps> = React.memo(({
 
   const updateCameraImmediate = useCallback(() => {
     const config = latestPropsRef.current.mapBundle.config;
-    const worldW = config.world.width;
-    const worldH = config.world.height;
-    const { width: viewW, height: viewH } = viewportRef.current;
-    const zoom =
-      viewW < 640
-        ? Math.max(0.74, viewH / worldH)
-        : Math.max(viewW / worldW, viewH / worldH, 0.84);
-    const visibleW = viewW / zoom;
-    const visibleH = viewH / zoom;
-
-    let targetCamX = posRef.current.x - visibleW / 2;
-    let targetCamY = posRef.current.y - visibleH / 2;
-    targetCamX =
-      visibleW >= worldW
-        ? (worldW - visibleW) / 2
-        : Math.max(0, Math.min(worldW - visibleW, targetCamX));
-    targetCamY =
-      visibleH >= worldH
-        ? (worldH - visibleH) / 2
-        : Math.max(0, Math.min(worldH - visibleH, targetCamY));
-
-    cameraRef.current = { x: targetCamX, y: targetCamY, zoom, initialized: true };
+    const target = computeCameraTarget(config.world, viewportRef.current, posRef.current);
+    cameraRef.current = { ...target, initialized: true };
   }, []);
 
   // Track container dimensions via ResizeObserver instead of querying getBoundingClientRect every frame
@@ -920,8 +903,6 @@ export const CampusPlazaCanvas: React.FC<CampusPlazaCanvasProps> = React.memo(({
       } = latestPropsRef.current;
 
       const config = mb.config;
-      const worldW = config.world.width;
-      const worldH = config.world.height;
 
       // 1. Movement input
       let vx = dpadVectorRef.current.x;
@@ -1028,26 +1009,9 @@ export const CampusPlazaCanvas: React.FC<CampusPlazaCanvasProps> = React.memo(({
       }
 
       // 2. Smooth Camera Follow
-      const { width: viewW, height: viewH } = viewportRef.current;
-      const zoom =
-        viewW < 640
-          ? Math.max(0.74, viewH / worldH)
-          : Math.max(viewW / worldW, viewH / worldH, 0.84);
-      const visibleW = viewW / zoom;
-      const visibleH = viewH / zoom;
-
-      let targetCamX = posRef.current.x - visibleW / 2;
-      let targetCamY = posRef.current.y - visibleH / 2;
-
-      targetCamX =
-        visibleW >= worldW
-          ? (worldW - visibleW) / 2
-          : Math.max(0, Math.min(worldW - visibleW, targetCamX));
-      targetCamY =
-        visibleH >= worldH
-          ? (worldH - visibleH) / 2
-          : Math.max(0, Math.min(worldH - visibleH, targetCamY));
-
+      const { x: targetCamX, y: targetCamY, zoom } = computeCameraTarget(
+        config.world, viewportRef.current, posRef.current
+      );
       const cam = cameraRef.current;
       if (!cam.initialized) {
         cam.x = targetCamX;

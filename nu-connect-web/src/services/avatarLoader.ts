@@ -1,3 +1,5 @@
+import { LruCache } from './lruCache';
+import { loadImage } from './imageLoader';
 import type { AvatarCatalog, AvatarConfig, AvatarLayerSpec } from '../types';
 
 const AVATAR_BASE = './assets/avatar/';
@@ -28,28 +30,6 @@ export interface HairStylePair {
 
 let cachedBundle: LoadedAvatarBundle | null = null;
 let pendingPromise: Promise<LoadedAvatarBundle> | null = null;
-
-function loadImage(url: string): Promise<HTMLImageElement> {
-  return new Promise((resolve, reject) => {
-    const load = (useCors: boolean) => {
-      const img = new Image();
-      img.decoding = 'async';
-      if (useCors) {
-        img.crossOrigin = 'anonymous';
-      }
-      img.onload = () => resolve(img);
-      img.onerror = () => {
-        if (useCors) {
-          load(false);
-        } else {
-          reject(new Error(`Failed to load avatar image: ${url}`));
-        }
-      };
-      img.src = url;
-    };
-    load(true);
-  });
-}
 
 export function getCachedAvatarBundle(): LoadedAvatarBundle | null {
   return cachedBundle;
@@ -166,7 +146,7 @@ export function extractHairStylePairs(catalog: AvatarCatalog): HairStylePair[] {
     .map(([suffix, entry]) => {
       const rawLabel =
         entry.frontLayer?.label || entry.backLayer?.label || `ทรงผม ${suffix}`;
-      const cleanLabel = rawLabel.split(' (')[0];
+      const cleanLabel = rawLabel.split(' (')[0] ?? rawLabel;
       const layerIds: string[] = [];
       if (entry.backLayer) layerIds.push(entry.backLayer.id);
       if (entry.frontLayer) layerIds.push(entry.frontLayer.id);
@@ -209,8 +189,8 @@ export function computeAvatarBounce(active: boolean, elapsedSec: number): Bounce
   };
 }
 
-const sortedLayerCache = new Map<string, AvatarLayerSpec[]>();
-const staticCompositeCache = new Map<string, HTMLCanvasElement>();
+const sortedLayerCache = new LruCache<string, AvatarLayerSpec[]>(256);
+const staticCompositeCache = new LruCache<string, HTMLCanvasElement>(16);
 
 export function getSortedEnabledLayers(
   catalog: AvatarCatalog,

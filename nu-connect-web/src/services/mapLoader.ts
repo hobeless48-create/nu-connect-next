@@ -1,81 +1,11 @@
+import { loadOptionalImages } from './imageLoader';
 import type { MapPropSpec, MapZonesConfig } from '../types';
 
 const MAP_BASE = './assets/map/';
 
-export const FALLBACK_MAP_ZONES: MapZonesConfig = {
-  world: { width: 1600, height: 1000 },
-  background: 'map_bg.png',
-  spawn: { x: 800, y: 640 },
-  walkBounds: { minX: 140, maxX: 1460, minY: 310, maxY: 910 },
-  props: [
-    {
-      id: 'nu_fountain',
-      file: 'prop_fountain.png',
-      width: 320,
-      height: 260,
-      x: 800,
-      y: 520,
-      anchor: { x: 0.5, y: 0.78 },
-      collision: { rx: 95, ry: 48 },
-      interaction: null,
-    },
-    {
-      id: 'uno_table',
-      file: 'prop_uno_table.png',
-      width: 260,
-      height: 210,
-      x: 420,
-      y: 650,
-      anchor: { x: 0.5, y: 0.78 },
-      collision: { rx: 78, ry: 40 },
-      interaction: { type: 'uno', label: 'เล่น UNO Party', radius: 145 },
-    },
-    {
-      id: 'study_gazebo',
-      file: 'prop_study_gazebo.png',
-      width: 300,
-      height: 260,
-      x: 1180,
-      y: 540,
-      anchor: { x: 0.5, y: 0.8 },
-      collision: { rx: 90, ry: 46 },
-      interaction: { type: 'quick_match', label: 'หาเพื่อนติว / Quick Match', radius: 160 },
-    },
-    {
-      id: 'cafe_booth',
-      file: 'prop_cafe_booth.png',
-      width: 280,
-      height: 250,
-      x: 1190,
-      y: 780,
-      anchor: { x: 0.5, y: 0.82 },
-      collision: { rx: 82, ry: 42 },
-      interaction: { type: 'cafe_coupon', label: 'รับคูปองคาเฟ่ท่าโพธิ์', radius: 155 },
-    },
-    {
-      id: 'tree_left',
-      file: 'prop_tree.png',
-      width: 200,
-      height: 240,
-      x: 240,
-      y: 440,
-      anchor: { x: 0.5, y: 0.85 },
-      collision: { rx: 40, ry: 22 },
-      interaction: null,
-    },
-    {
-      id: 'tree_right',
-      file: 'prop_tree.png',
-      width: 200,
-      height: 240,
-      x: 1380,
-      y: 440,
-      anchor: { x: 0.5, y: 0.85 },
-      collision: { rx: 40, ry: 22 },
-      interaction: null,
-    },
-  ],
-};
+// Vite embeds a copy of the published layout for offline fallback.
+declare const __MAP_ZONES__: MapZonesConfig;
+export const FALLBACK_MAP_ZONES = __MAP_ZONES__;
 
 export interface LoadedMapBundle {
   config: MapZonesConfig;
@@ -88,28 +18,6 @@ export interface LoadedMapBundle {
     propsTotal: number;
     usingFallback: boolean;
   };
-}
-
-function loadImage(url: string): Promise<HTMLImageElement> {
-  return new Promise((resolve, reject) => {
-    const load = (useCors: boolean) => {
-      const img = new Image();
-      img.decoding = 'async';
-      if (useCors) {
-        img.crossOrigin = 'anonymous';
-      }
-      img.onload = () => resolve(img);
-      img.onerror = () => {
-        if (useCors) {
-          load(false);
-        } else {
-          reject(new Error(`Failed to load map asset: ${url}`));
-        }
-      };
-      img.src = url;
-    };
-    load(true);
-  });
 }
 
 export async function loadMapBundle(): Promise<LoadedMapBundle> {
@@ -129,27 +37,11 @@ export async function loadMapBundle(): Promise<LoadedMapBundle> {
     config = FALLBACK_MAP_ZONES;
   }
 
-  let backgroundImage: HTMLImageElement | null = null;
-  try {
-    backgroundImage = await loadImage(`${MAP_BASE}${config.background}`);
-  } catch {
-    backgroundImage = null;
-  }
-
-  const uniqueFiles = Array.from(new Set(config.props.map((p) => p.file)));
-  const fileImageMap = new Map<string, HTMLImageElement>();
-
-  await Promise.all(
-    uniqueFiles.map(async (file) => {
-      try {
-        const img = await loadImage(`${MAP_BASE}${file}`);
-        fileImageMap.set(file, img);
-      } catch {
-        // Stylized 2.5D fallback will render for missing files
-      }
-    })
-  );
-
+  const fileImageMap = await loadOptionalImages(MAP_BASE, [
+    config.background,
+    ...config.props.map(prop => prop.file),
+  ]);
+  const backgroundImage = fileImageMap.get(config.background) ?? null;
   const propImages = new Map<string, HTMLImageElement>();
   for (const prop of config.props) {
     const img = fileImageMap.get(prop.file);
