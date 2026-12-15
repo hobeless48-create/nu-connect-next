@@ -86,20 +86,20 @@ export const ChessModal: React.FC<ChessModalProps> = ({
   const handleSquareClick = (row: number, col: number) => {
     if (!isHumanTurn || pendingPromotionMove) return;
 
-    const matchingMoves = legalMovesForSelected.filter(
+    const matchingMove = legalMovesForSelected.find(
       (m) => m.to.row === row && m.to.col === col
     );
 
-    if (matchingMoves.length > 0) {
-      if (matchingMoves.some((m) => m.promotion)) {
-        setPendingPromotionMove(matchingMoves[0]);
+    if (matchingMove) {
+      if (matchingMove.promotion) {
+        setPendingPromotionMove(matchingMove);
         return;
       }
-      executeHumanMove(matchingMoves[0]);
+      executeHumanMove(matchingMove);
       return;
     }
 
-    const clickedPiece = chessState.board[row][col];
+    const clickedPiece = chessState.board[row]?.[col];
     if (clickedPiece && clickedPiece.color === 'w') {
       if (selectedSquare?.row === row && selectedSquare?.col === col) {
         setSelectedSquare(null);

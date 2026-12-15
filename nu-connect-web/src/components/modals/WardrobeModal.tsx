@@ -25,7 +25,7 @@ const RIG_PREVIEW_CLIPS: Array<{ clip: RigClipName; label: string }> = [
 ];
 
 function cleanLabel(label: string): string {
-  return label.split(' (')[0];
+  return label.split(' (', 1)[0] ?? label;
 }
 
 export const WardrobeModal: React.FC<WardrobeModalProps> = ({

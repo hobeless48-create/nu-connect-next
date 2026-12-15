@@ -19,6 +19,14 @@ const PIECE_VALUES: Record<ChessPieceType, number> = {
 
 const FILES = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'];
 
+const KNIGHT_STEPS = [
+  [-2, -1], [-2, 1], [-1, -2], [-1, 2],
+  [1, -2], [1, 2], [2, -1], [2, 1],
+] as const;
+const ORTHOGONAL = [[-1, 0], [1, 0], [0, -1], [0, 1]] as const;
+const DIAGONAL = [[-1, -1], [-1, 1], [1, -1], [1, 1]] as const;
+const QUEEN_STEPS = [...ORTHOGONAL, ...DIAGONAL];
+
 function cloneBoard(board: Array<Array<ChessPiece | null>>): Array<Array<ChessPiece | null>> {
   return board.map((row) => row.map((cell) => (cell ? { ...cell } : null)));
 }
@@ -29,16 +37,14 @@ function inBounds(row: number, col: number): boolean {
 
 export function createInitialChessState(): ChessGameState {
   const backRank: ChessPieceType[] = ['R', 'N', 'B', 'Q', 'K', 'B', 'N', 'R'];
-  const board: Array<Array<ChessPiece | null>> = Array.from({ length: 8 }, () =>
-    Array<ChessPiece | null>(8).fill(null)
-  );
-
-  for (let c = 0; c < 8; c += 1) {
-    board[0][c] = { color: 'b', type: backRank[c] };
-    board[1][c] = { color: 'b', type: 'P' };
-    board[6][c] = { color: 'w', type: 'P' };
-    board[7][c] = { color: 'w', type: backRank[c] };
-  }
+  const emptyRow = () => Array<ChessPiece | null>(8).fill(null);
+  const board: ChessGameState['board'] = [
+    backRank.map(type => ({ color: 'b', type })),
+    backRank.map(() => ({ color: 'b', type: 'P' })),
+    emptyRow(), emptyRow(), emptyRow(), emptyRow(),
+    backRank.map(() => ({ color: 'w', type: 'P' })),
+    backRank.map(type => ({ color: 'w', type })),
+  ];
 
   return {
     board,
@@ -60,7 +66,7 @@ export function createInitialChessState(): ChessGameState {
 function findKing(board: Array<Array<ChessPiece | null>>, color: ChessColor): ChessSquare | null {
   for (let r = 0; r < 8; r += 1) {
     for (let c = 0; c < 8; c += 1) {
-      const p = board[r][c];
+      const p = board[r]?.[c];
       if (p && p.color === color && p.type === 'K') {
         return { row: r, col: c };
       }
@@ -81,21 +87,17 @@ export function isSquareAttacked(
     const pr = row + pawnDir;
     const pc = col + dc;
     if (inBounds(pr, pc)) {
-      const p = board[pr][pc];
+      const p = board[pr]?.[pc];
       if (p && p.color === byColor && p.type === 'P') return true;
     }
   }
 
   // Knight attacks
-  const knightSteps = [
-    [-2, -1], [-2, 1], [-1, -2], [-1, 2],
-    [1, -2], [1, 2], [2, -1], [2, 1],
-  ];
-  for (const [dr, dc] of knightSteps) {
+  for (const [dr, dc] of KNIGHT_STEPS) {
     const nr = row + dr;
     const nc = col + dc;
     if (inBounds(nr, nc)) {
-      const p = board[nr][nc];
+      const p = board[nr]?.[nc];
       if (p && p.color === byColor && p.type === 'N') return true;
     }
   }
@@ -107,19 +109,18 @@ export function isSquareAttacked(
       const kr = row + dr;
       const kc = col + dc;
       if (inBounds(kr, kc)) {
-        const p = board[kr][kc];
+        const p = board[kr]?.[kc];
         if (p && p.color === byColor && p.type === 'K') return true;
       }
     }
   }
 
   // Orthogonal rays (R / Q)
-  const orthoDirs = [[-1, 0], [1, 0], [0, -1], [0, 1]];
-  for (const [dr, dc] of orthoDirs) {
+  for (const [dr, dc] of ORTHOGONAL) {
     let r = row + dr;
     let c = col + dc;
     while (inBounds(r, c)) {
-      const p = board[r][c];
+      const p = board[r]?.[c];
       if (p) {
         if (p.color === byColor && (p.type === 'R' || p.type === 'Q')) return true;
         break;
@@ -130,12 +131,11 @@ export function isSquareAttacked(
   }
 
   // Diagonal rays (B / Q)
-  const diagDirs = [[-1, -1], [-1, 1], [1, -1], [1, 1]];
-  for (const [dr, dc] of diagDirs) {
+  for (const [dr, dc] of DIAGONAL) {
     let r = row + dr;
     let c = col + dc;
     while (inBounds(r, c)) {
-      const p = board[r][c];
+      const p = board[r]?.[c];
       if (p) {
         if (p.color === byColor && (p.type === 'B' || p.type === 'Q')) return true;
         break;
@@ -160,27 +160,20 @@ function applyRawMove(
   move: ChessMove
 ): Array<Array<ChessPiece | null>> {
   const next = cloneBoard(board);
-  const piece = next[move.from.row][move.from.col];
-  if (!piece) return next;
+  const from = next[move.from.row];
+  const to = next[move.to.row];
+  const piece = from?.[move.from.col];
+  if (!from || !to || !piece) return next;
 
-  next[move.from.row][move.from.col] = null;
-
-  if (move.isEnPassant) {
-    next[move.from.row][move.to.col] = null;
-  }
-
+  from[move.from.col] = null;
+  if (move.isEnPassant) from[move.to.col] = null;
   if (move.isCastle) {
-    const row = move.from.row;
-    if (move.isCastle === 'K') {
-      next[row][5] = next[row][7];
-      next[row][7] = null;
-    } else {
-      next[row][3] = next[row][0];
-      next[row][0] = null;
-    }
+    const kingSide = move.isCastle === 'K';
+    const rookCol = kingSide ? 7 : 0;
+    from[kingSide ? 5 : 3] = from[rookCol] ?? null;
+    from[rookCol] = null;
   }
-
-  next[move.to.row][move.to.col] = move.promotion
+  to[move.to.col] = move.promotion
     ? { color: piece.color, type: move.promotion }
     : piece;
 
@@ -192,7 +185,7 @@ function generatePseudoMovesForSquare(
   row: number,
   col: number
 ): ChessMove[] {
-  const piece = state.board[row][col];
+  const piece = state.board[row]?.[col];
   if (!piece || piece.color !== state.turn) return [];
 
   const moves: ChessMove[] = [];
@@ -206,7 +199,7 @@ function generatePseudoMovesForSquare(
 
     // 1 square forward
     const r1 = row + dir;
-    if (inBounds(r1, col) && !state.board[r1][col]) {
+    if (inBounds(r1, col) && !state.board[r1]?.[col]) {
       if (r1 === promoRow) {
         for (const promo of ['Q', 'R', 'B', 'N'] as const) {
           moves.push({ from, to: { row: r1, col }, promotion: promo });
@@ -215,7 +208,7 @@ function generatePseudoMovesForSquare(
         moves.push({ from, to: { row: r1, col } });
         // 2 squares forward
         const r2 = row + dir * 2;
-        if (row === startRow && inBounds(r2, col) && !state.board[r2][col]) {
+        if (row === startRow && inBounds(r2, col) && !state.board[r2]?.[col]) {
           moves.push({ from, to: { row: r2, col } });
         }
       }
@@ -225,7 +218,7 @@ function generatePseudoMovesForSquare(
     for (const dc of [-1, 1]) {
       const nc = col + dc;
       if (!inBounds(r1, nc)) continue;
-      const target = state.board[r1][nc];
+      const target = state.board[r1]?.[nc];
       if (target && target.color === enemy) {
         if (r1 === promoRow) {
           for (const promo of ['Q', 'R', 'B', 'N'] as const) {
@@ -246,15 +239,11 @@ function generatePseudoMovesForSquare(
   }
 
   if (piece.type === 'N') {
-    const steps = [
-      [-2, -1], [-2, 1], [-1, -2], [-1, 2],
-      [1, -2], [1, 2], [2, -1], [2, 1],
-    ];
-    for (const [dr, dc] of steps) {
+    for (const [dr, dc] of KNIGHT_STEPS) {
       const nr = row + dr;
       const nc = col + dc;
       if (!inBounds(nr, nc)) continue;
-      const target = state.board[nr][nc];
+      const target = state.board[nr]?.[nc];
       if (!target || target.color === enemy) {
         moves.push({ from, to: { row: nr, col: nc }, isCapture: Boolean(target) });
       }
@@ -269,7 +258,7 @@ function generatePseudoMovesForSquare(
         const nr = row + dr;
         const nc = col + dc;
         if (!inBounds(nr, nc)) continue;
-        const target = state.board[nr][nc];
+        const target = state.board[nr]?.[nc];
         if (!target || target.color === enemy) {
           moves.push({ from, to: { row: nr, col: nc }, isCapture: Boolean(target) });
         }
@@ -281,16 +270,16 @@ function generatePseudoMovesForSquare(
     if (row === homeRow && col === 4 && !isSquareAttacked(state.board, homeRow, 4, enemy)) {
       const canK = piece.color === 'w' ? state.castling.wK : state.castling.bK;
       const canQ = piece.color === 'w' ? state.castling.wQ : state.castling.bQ;
-      const rookK = state.board[homeRow][7];
-      const rookQ = state.board[homeRow][0];
+      const rookK = state.board[homeRow]?.[7];
+      const rookQ = state.board[homeRow]?.[0];
 
       if (
         canK &&
         rookK &&
         rookK.color === piece.color &&
         rookK.type === 'R' &&
-        !state.board[homeRow][5] &&
-        !state.board[homeRow][6] &&
+        !state.board[homeRow]?.[5] &&
+        !state.board[homeRow]?.[6] &&
         !isSquareAttacked(state.board, homeRow, 5, enemy) &&
         !isSquareAttacked(state.board, homeRow, 6, enemy)
       ) {
@@ -302,9 +291,9 @@ function generatePseudoMovesForSquare(
         rookQ &&
         rookQ.color === piece.color &&
         rookQ.type === 'R' &&
-        !state.board[homeRow][1] &&
-        !state.board[homeRow][2] &&
-        !state.board[homeRow][3] &&
+        !state.board[homeRow]?.[1] &&
+        !state.board[homeRow]?.[2] &&
+        !state.board[homeRow]?.[3] &&
         !isSquareAttacked(state.board, homeRow, 3, enemy) &&
         !isSquareAttacked(state.board, homeRow, 2, enemy)
       ) {
@@ -315,19 +304,12 @@ function generatePseudoMovesForSquare(
   }
 
   // Sliding pieces (R, B, Q)
-  const dirs: number[][] = [];
-  if (piece.type === 'R' || piece.type === 'Q') {
-    dirs.push([-1, 0], [1, 0], [0, -1], [0, 1]);
-  }
-  if (piece.type === 'B' || piece.type === 'Q') {
-    dirs.push([-1, -1], [-1, 1], [1, -1], [1, 1]);
-  }
-
+  const dirs = piece.type === 'R' ? ORTHOGONAL : piece.type === 'B' ? DIAGONAL : QUEEN_STEPS;
   for (const [dr, dc] of dirs) {
     let nr = row + dr;
     let nc = col + dc;
     while (inBounds(nr, nc)) {
-      const target = state.board[nr][nc];
+      const target = state.board[nr]?.[nc];
       if (!target) {
         moves.push({ from, to: { row: nr, col: nc } });
       } else {
@@ -363,7 +345,7 @@ export function getAllLegalMoves(state: ChessGameState): ChessMove[] {
   const all: ChessMove[] = [];
   for (let r = 0; r < 8; r += 1) {
     for (let c = 0; c < 8; c += 1) {
-      const p = state.board[r][c];
+      const p = state.board[r]?.[c];
       if (p && p.color === state.turn) {
         all.push(...getLegalMovesForSquare(state, r, c));
       }
@@ -391,12 +373,12 @@ export function formatMoveNotation(
 }
 
 export function applyChessMove(state: ChessGameState, move: ChessMove): ChessGameState {
-  const movingPiece = state.board[move.from.row][move.from.col];
+  const movingPiece = state.board[move.from.row]?.[move.from.col];
   if (!movingPiece || movingPiece.color !== state.turn) return state;
 
   const capturedPiece = move.isEnPassant
-    ? state.board[move.from.row][move.to.col]
-    : state.board[move.to.row][move.to.col];
+    ? state.board[move.from.row]?.[move.to.col]
+    : state.board[move.to.row]?.[move.to.col];
 
   const nextBoard = applyRawMove(state.board, move);
 
@@ -505,7 +487,7 @@ function evaluateBoardForBlack(board: Array<Array<ChessPiece | null>>): number {
   let score = 0;
   for (let r = 0; r < 8; r += 1) {
     for (let c = 0; c < 8; c += 1) {
-      const p = board[r][c];
+      const p = board[r]?.[c];
       if (!p) continue;
       const centerBonus = (3.5 - Math.abs(3.5 - r)) * 4 + (3.5 - Math.abs(3.5 - c)) * 5;
       const val = PIECE_VALUES[p.type] + (p.type === 'K' ? 0 : centerBonus);
@@ -537,7 +519,7 @@ export function chooseChessBotMove(state: ChessGameState): ChessMove | null {
       let worstReplyPenalty = 0;
       for (const reply of whiteReplies) {
         if (!reply.isCapture) continue;
-        const victim = after.board[reply.to.row][reply.to.col];
+        const victim = after.board[reply.to.row]?.[reply.to.col];
         if (victim && PIECE_VALUES[victim.type] > worstReplyPenalty) {
           worstReplyPenalty = PIECE_VALUES[victim.type];
         }
@@ -553,5 +535,5 @@ export function chooseChessBotMove(state: ChessGameState): ChessMove | null {
     }
   }
 
-  return bestMoves[Math.floor(Math.random() * bestMoves.length)] ?? legalMoves[0];
+  return bestMoves[Math.floor(Math.random() * bestMoves.length)] ?? legalMoves[0] ?? null;
 }

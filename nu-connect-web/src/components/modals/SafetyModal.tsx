@@ -27,7 +27,7 @@ const REPORT_REASONS = [
   'ชักชวนออกนอกพื้นที่สาธารณะอย่างน่าสงสัย',
   'สแปมข้อความหรือโฆษณา',
   'อื่นๆ (ต้องการให้แอดมินตรวจสอบ)',
-];
+] as const;
 
 export const SafetyModal: React.FC<SafetyModalProps> = ({
   initialTargetNpc,

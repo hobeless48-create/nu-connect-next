@@ -14,10 +14,12 @@ export const QrCodeSvg: React.FC<QrCodeSvgProps> = ({ value, size = 148 }) => {
 
   const drawFinder = (ox: number, oy: number) => {
     for (let y = 0; y < 7; y += 1) {
+      const row = cells[oy + y];
+      if (!row) continue;
       for (let x = 0; x < 7; x += 1) {
         const isBorder = x === 0 || y === 0 || x === 6 || y === 6;
         const isCore = x >= 2 && x <= 4 && y >= 2 && y <= 4;
-        cells[oy + y][ox + x] = isBorder || isCore;
+        row[ox + x] = isBorder || isCore;
       }
     }
   };
@@ -32,7 +34,7 @@ export const QrCodeSvg: React.FC<QrCodeSvgProps> = ({ value, size = 148 }) => {
     hash = Math.imul(hash, 16777619);
   }
 
-  for (let y = 0; y < grid; y += 1) {
+  for (const [y, row] of cells.entries()) {
     for (let x = 0; x < grid; x += 1) {
       const inFinder =
         (x < 8 && y < 8) ||
@@ -41,13 +43,13 @@ export const QrCodeSvg: React.FC<QrCodeSvgProps> = ({ value, size = 148 }) => {
       if (inFinder) continue;
 
       if (x === 6 || y === 6) {
-        cells[y][x] = (x + y) % 2 === 0;
+        row[x] = (x + y) % 2 === 0;
         continue;
       }
 
       hash ^= (x * 31 + y * 17) & 0xff;
       hash = Math.imul(hash, 16777619);
-      cells[y][x] = ((hash >>> 3) & 1) === 1;
+      row[x] = ((hash >>> 3) & 1) === 1;
     }
   }
 
