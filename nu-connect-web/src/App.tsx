@@ -1,32 +1,22 @@
+import { usePlayer } from './hooks/usePlayer';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type {
-  AvatarConfig,
-  ChatMessage,
   ChessGameState,
   FloatingReaction,
   MapPropInteractionType,
   MapPropSpec,
   ModalName,
   NpcStudent,
-  PlayerProfile,
   Point2D,
   RigClipName,
-  RoomId,
   SafetyRecord,
   UnoGameState,
 } from './types';
 import {
   CAMPUS_ROOMS,
-  DEFAULT_PLAYER_AVATAR,
-  DEFAULT_PLAYER_PROFILE,
-  INITIAL_CHAT_MESSAGES,
   MOCK_NPCS,
   QUICK_EMOJIS,
 } from './data/mockCampusData';
-import {
-  loadAvatarBundle,
-  type LoadedAvatarBundle,
-} from './services/avatarLoader';
 import {
   DEFAULT_RIG_BONES,
   loadAvatarRigBundle,
@@ -37,7 +27,8 @@ import {
   loadMapBundle,
   type LoadedMapBundle,
 } from './services/mapLoader';
-import { MockRealtimeAdapter } from './services/realtimeAdapter';
+import { useRoomChat } from './hooks/useRoomChat';
+import type { RealtimeAdapter } from './services/realtimeAdapter';
 import { soundEffects } from './services/soundEffects';
 import {
   findNearestInteractableProp,
@@ -61,40 +52,6 @@ import { UnoPartyModal } from './components/modals/UnoPartyModal';
 import { CafeCouponModal } from './components/modals/CafeCouponModal';
 import { SafetyModal } from './components/modals/SafetyModal';
 
-const STORAGE_ONBOARDING_KEY = 'nu_connect_onboarding_v1';
-
-interface StoredOnboardingData {
-  completed: boolean;
-  profile: PlayerProfile;
-  presetId?: string;
-}
-
-function readStoredOnboarding(): StoredOnboardingData | null {
-  try {
-    const raw = window.localStorage.getItem(STORAGE_ONBOARDING_KEY);
-    if (!raw) return null;
-    const parsed = JSON.parse(raw) as StoredOnboardingData;
-    if (parsed && parsed.completed && parsed.profile?.nickname) {
-      return parsed;
-    }
-    return null;
-  } catch {
-    return null;
-  }
-}
-
-function writeStoredOnboarding(data: StoredOnboardingData | null): void {
-  try {
-    if (!data) {
-      window.localStorage.removeItem(STORAGE_ONBOARDING_KEY);
-    } else {
-      window.localStorage.setItem(STORAGE_ONBOARDING_KEY, JSON.stringify(data));
-    }
-  } catch {
-    // Ignore storage quota/privacy restrictions
-  }
-}
-
 const INITIAL_MAP_BUNDLE: LoadedMapBundle = {
   config: FALLBACK_MAP_ZONES,
   backgroundImage: null,
@@ -109,24 +66,9 @@ const INITIAL_MAP_BUNDLE: LoadedMapBundle = {
 };
 
 export function App() {
-  const initialStored = useMemo(() => readStoredOnboarding(), []);
-
-  const [onboardingOpen, setOnboardingOpen] = useState<boolean>(() => !initialStored);
-  const [playerProfile, setPlayerProfile] = useState<PlayerProfile>(
-    () => initialStored?.profile ?? DEFAULT_PLAYER_PROFILE
-  );
-
-  const [avatarBundle, setAvatarBundle] = useState<LoadedAvatarBundle | null>(null);
   const [rigBundle, setRigBundle] = useState<LoadedRigBundle | null>(null);
   const [mapBundle, setMapBundle] = useState<LoadedMapBundle>(INITIAL_MAP_BUNDLE);
-  const [playerConfig, setPlayerConfig] = useState<AvatarConfig>(DEFAULT_PLAYER_AVATAR);
   const [showBones, setShowBones] = useState<boolean>(false);
-
-  const [currentRoomId, setCurrentRoomId] = useState<RoomId>('nu_plaza');
-  const [unlockedRoomIds, setUnlockedRoomIds] = useState<RoomId[]>([
-    'nu_plaza',
-    'library_study',
-  ]);
 
   const [playerPosition, setPlayerPosition] = useState<Point2D>(
     FALLBACK_MAP_ZONES.spawn
@@ -138,7 +80,6 @@ export function App() {
   const [activeModal, setActiveModal] = useState<ModalName>(null);
   const [selectedNpc, setSelectedNpc] = useState<NpcStudent>(MOCK_NPCS[0]);
   const [safetyTargetNpc, setSafetyTargetNpc] = useState<NpcStudent | null>(null);
-  const [chatMessages, setChatMessages] = useState<ChatMessage[]>(INITIAL_CHAT_MESSAGES);
   const [playerBubble, setPlayerBubble] = useState<ActiveSpeechBubble | null>(null);
   const [npcBubbleOverrides, setNpcBubbleOverrides] = useState<
     Record<string, ActiveSpeechBubble>
@@ -160,7 +101,7 @@ export function App() {
   const [chessHistory, setChessHistory] = useState<ChessGameState[]>([]);
 
   const dpadVectorRef = useRef<Point2D>({ x: 0, y: 0 });
-  const realtimeRef = useRef<MockRealtimeAdapter | null>(null);
+  const realtimeRef = useRef<RealtimeAdapter | null>(null);
   const bubbleTimerRef = useRef<number | null>(null);
   const emoteTimerRef = useRef<number | null>(null);
   const reactionTimersRef = useRef<number[]>([]);
@@ -198,35 +139,9 @@ export function App() {
     []
   );
 
-  const currentRoom = useMemo(
-    () => CAMPUS_ROOMS.find((r) => r.id === currentRoomId) ?? CAMPUS_ROOMS[0],
-    [currentRoomId]
-  );
-
-  // Load Avatar & Map assets dynamically
+  // Load map and rig once per mount.
   useEffect(() => {
     let active = true;
-    loadAvatarBundle()
-      .then((bundle) => {
-        if (!active) return;
-        setAvatarBundle(bundle);
-        if (initialStored?.presetId) {
-          const preset = bundle.catalog.presets.find(
-            (p) => p.id === initialStored.presetId
-          );
-          if (preset) {
-            setPlayerConfig((prev) => ({
-              ...prev,
-              presetId: preset.id,
-              enabledLayerIds: [...preset.layers],
-            }));
-          }
-        }
-      })
-      .catch(() => {
-        // Error state handled inside AvatarCanvas as well
-      });
-
     loadMapBundle().then((bundle) => {
       if (!active) return;
       setMapBundle(bundle);
@@ -240,45 +155,7 @@ export function App() {
     return () => {
       active = false;
     };
-  }, [initialStored]);
-
-  // Connect MockRealtimeAdapter (with local BroadcastChannel multi-tab sync)
-  useEffect(() => {
-    const adapter = new MockRealtimeAdapter();
-    realtimeRef.current = adapter;
-    adapter.connect({
-      onChatMessage: (msg) => {
-        setChatMessages((prev) => [...prev.slice(-35), msg]);
-      },
-      onPlayerPosition: () => {
-        // Hook for syncing presence across clients
-      },
-      onRemoteRoomChange: (senderName, roomId) => {
-        const room = CAMPUS_ROOMS.find((r) => r.id === roomId);
-        if (!room) return;
-        setChatMessages((prev) => [
-          ...prev.slice(-35),
-          {
-            id: `msg_tab_${Date.now()}`,
-            senderId: 'system',
-            senderName: 'ซิงก์ข้ามแท็บ',
-            text: `${senderName} ย้ายไปที่ห้อง "${room.name}"`,
-            timestamp: Date.now(),
-            isSystem: true,
-            isMock: true,
-            roomId,
-          },
-        ]);
-      },
-      onRemoteReaction: (actorId, emoji) => {
-        spawnReaction(emoji, actorId, false, false);
-      },
-    });
-    return () => {
-      adapter.disconnect();
-      realtimeRef.current = null;
-    };
-  }, [spawnReaction]);
+  }, []);
 
   useEffect(() => {
     const stopUnlock = soundEffects.initUnlockListeners();
@@ -308,6 +185,19 @@ export function App() {
       setPlayerBubble(null);
     }, 4500);
   }, []);
+
+  const {
+    playerConfig, setPlayerConfig, avatarBundle, playerProfile, onboardingOpen,
+    handleSelectAvatarPreset, handleCompleteOnboarding, resetOnboarding,
+  } = usePlayer(showPlayerSpeech);
+
+  const handleResetOnboarding = useCallback(() => {
+    setActiveModal(null);
+    resetOnboarding();
+  }, [resetOnboarding]);
+
+  const { currentRoom, currentRoomId, unlockedRoomIds, chatMessages, appendMessage, handleSwitchRoom } =
+    useRoomChat(playerProfile.nickname, realtimeRef, spawnReaction, showPlayerSpeech);
 
   const handleSendChat = useCallback(
     (rawText: string) => {
@@ -382,22 +272,6 @@ export function App() {
     setActiveModal('npc_profile');
   }, []);
 
-  const handleSelectAvatarPreset = useCallback(
-    (presetId: string): boolean => {
-      if (!avatarBundle) return false;
-      const preset = avatarBundle.catalog.presets.find((p) => p.id === presetId);
-      if (!preset) return false;
-      setPlayerConfig((prev) => ({
-        ...prev,
-        presetId: preset.id,
-        enabledLayerIds: [...preset.layers],
-      }));
-      soundEffects.playClick();
-      return true;
-    },
-    [avatarBundle]
-  );
-
   const handleTeleport = useCallback(
     (x: number, y: number): Point2D => {
       const resolved = resolveWorldCollisions({ x, y }, mapBundle.config);
@@ -408,71 +282,6 @@ export function App() {
       return resolved;
     },
     [mapBundle.config]
-  );
-
-  const handleCompleteOnboarding = useCallback(
-    (partialOrFull?: Partial<PlayerProfile>): PlayerProfile => {
-      const nextProfile: PlayerProfile = {
-        ...playerProfile,
-        ...partialOrFull,
-      };
-      setPlayerProfile(nextProfile);
-      setOnboardingOpen(false);
-      writeStoredOnboarding({
-        completed: true,
-        profile: nextProfile,
-        presetId: playerConfig.presetId,
-      });
-      showPlayerSpeech(`สวัสดี! เรา${nextProfile.nickname} เข้าลาน มน. แล้ว 👋`);
-      soundEffects.playSuccess();
-      return nextProfile;
-    },
-    [playerConfig.presetId, playerProfile, showPlayerSpeech]
-  );
-
-  const handleResetOnboarding = useCallback(() => {
-    writeStoredOnboarding(null);
-    setActiveModal(null);
-    setOnboardingOpen(true);
-  }, []);
-
-  const handleSwitchRoom = useCallback(
-    (roomId: RoomId, password?: string): { ok: boolean; error?: string } => {
-      const room = CAMPUS_ROOMS.find((r) => r.id === roomId);
-      if (!room) return { ok: false, error: 'ไม่พบห้องที่เลือก' };
-
-      if (room.isPrivate && !unlockedRoomIds.includes(room.id)) {
-        const cleanPass = (password ?? '').trim();
-        if (cleanPass.toUpperCase() !== (room.password ?? '').toUpperCase()) {
-          soundEffects.playClick();
-          return {
-            ok: false,
-            error: `รหัสห้องไม่ถูกต้อง (${room.passwordHint ?? 'ลองใหม่อีกครั้ง'})`,
-          };
-        }
-        setUnlockedRoomIds((prev) => (prev.includes(room.id) ? prev : [...prev, room.id]));
-      }
-
-      setCurrentRoomId(room.id);
-      setChatMessages((prev) => [
-        ...prev.slice(-35),
-        {
-          id: `msg_room_${Date.now()}`,
-          senderId: 'system',
-          senderName: 'ระบบห้อง',
-          text: `ย้ายเข้าสู่ "${room.name}" เรียบร้อย (${room.occupancy}/${room.maxCapacity} คน)`,
-          timestamp: Date.now(),
-          isSystem: true,
-          isMock: true,
-          roomId: room.id,
-        },
-      ]);
-      realtimeRef.current?.broadcastRoomSwitch(playerProfile.nickname, room.id);
-      showPlayerSpeech(`เข้าห้อง ${room.shortName} แล้ว!`);
-      soundEffects.playSuccess();
-      return { ok: true };
-    },
-    [playerProfile.nickname, showPlayerSpeech, unlockedRoomIds]
   );
 
   const handlePlayEmote = useCallback((clip: RigClipName) => {
@@ -529,20 +338,17 @@ export function App() {
         `@${npc.nickname} ${promptText}`,
         currentRoomId
       );
-      setChatMessages((prev) => [
-        ...prev.slice(-35),
-        {
-          id: `msg_npc_reply_${Date.now()}`,
-          senderId: npc.id,
-          senderName: `${npc.nickname} (${npc.faculty.replace('คณะ', '')})`,
-          text: replyText,
-          timestamp: Date.now(),
-          isMock: true,
-          roomId: currentRoomId,
-        },
-      ]);
+      appendMessage({
+        id: `msg_npc_reply_${Date.now()}`,
+        senderId: npc.id,
+        senderName: `${npc.nickname} (${npc.faculty.replace('คณะ', '')})`,
+        text: replyText,
+        timestamp: Date.now(),
+        isMock: true,
+        roomId: currentRoomId,
+      });
     },
-    [currentRoomId, playerProfile.nickname, spawnReaction]
+    [appendMessage, currentRoomId, playerProfile.nickname, spawnReaction]
   );
 
   const handleClaimCoupon = useCallback((couponId: string) => {
@@ -603,39 +409,7 @@ export function App() {
   }, [mapBundle.stats]);
 
   // Stable ref-backed QA Hook: window.__NU_CONNECT__ (never goes stale across renders)
-  const qaStateRef = useRef({
-    playerPosition,
-    targetPosition,
-    isMoving,
-    playerConfig,
-    playerProfile,
-    activeModal,
-    onboardingOpen,
-    currentRoomId,
-    unlockedRoomIds,
-    nearbyProp,
-    avatarBundle,
-    rigBundle,
-    showBones,
-    mapAssetsLoaded,
-    mapBundle,
-    claimedCouponIds,
-    safetyRecord,
-    chatMessages,
-    activeReactions,
-    unoState,
-    chessState,
-    handleTeleport,
-    handleSelectAvatarPreset,
-    handleCompleteOnboarding,
-    handleResetOnboarding,
-    handleSwitchRoom,
-    handlePlayEmote,
-    handleSetMuted,
-    spawnReaction,
-  });
-
-  qaStateRef.current = {
+  const qaState = {
     playerPosition,
     targetPosition,
     isMoving,
@@ -666,6 +440,9 @@ export function App() {
     handleSetMuted,
     spawnReaction,
   };
+
+  const qaStateRef = useRef(qaState);
+  qaStateRef.current = qaState;
 
   useEffect(() => {
     window.__NU_CONNECT__ = {

@@ -20,7 +20,7 @@ function shuffle<T>(arr: T[]): T[] {
   const copy = [...arr];
   for (let i = copy.length - 1; i > 0; i -= 1) {
     const j = Math.floor(Math.random() * (i + 1));
-    [copy[i], copy[j]] = [copy[j], copy[i]];
+    [copy[i], copy[j]] = [copy[j]!, copy[i]!];
   }
   return copy;
 }
@@ -92,6 +92,7 @@ function drawFromPile(
     if (currentDraw.length === 0) {
       if (currentDiscard.length <= 1) break;
       const top = currentDiscard[currentDiscard.length - 1];
+      if (!top) break;
       const recycled = shuffle(currentDiscard.slice(0, -1));
       currentDraw = recycled;
       currentDiscard = [top];
@@ -104,7 +105,7 @@ function drawFromPile(
 }
 
 export function createInitialUnoState(playerName = 'คุณ (นิสิต มน.)'): UnoGameState {
-  let deck = createUnoDeck();
+  const deck = createUnoDeck();
   const players: UnoPlayer[] = [
     { id: 'human', name: playerName, faculty: 'ผู้เล่น', isHuman: true, hand: [], saidUno: false },
     { id: 'bot_ton', name: 'ต้นกล้า', faculty: 'วิศวะ ปี 3', isHuman: false, hand: [], saidUno: false },
@@ -122,7 +123,8 @@ export function createInitialUnoState(playerName = 'คุณ (นิสิต �
   const starterIdx = deck.findIndex(
     (c) => c.color !== 'wild' && !['skip', 'reverse', 'draw2'].includes(c.value)
   );
-  const starterCard = starterIdx >= 0 ? deck.splice(starterIdx, 1)[0] : (deck.pop() as UnoCard);
+  const starterCard = starterIdx >= 0 ? deck.splice(starterIdx, 1)[0] : deck.pop();
+  if (!starterCard) throw new Error('Cannot start UNO with an empty deck');
   const activeColor: UnoColor = starterCard.color === 'wild' ? 'red' : starterCard.color;
 
   return {
@@ -152,6 +154,7 @@ export function applyPlayCard(
   if (playerIdx !== state.currentPlayerIndex) return state;
 
   const player = state.players[playerIdx];
+  if (!player) return state;
   const card = player.hand.find((c) => c.id === cardId);
   const topCard = state.discardPile[state.discardPile.length - 1];
   if (!card || !topCard || !canPlayCard(card, topCard, state.activeColor)) {
@@ -182,6 +185,40 @@ export function applyPlayCard(
     card.color === 'wild' ? (chosenWildColor || 'red') : card.color;
 
   const updatedPlayer = nextPlayers[playerIdx];
+  if (!updatedPlayer) return state;
+  let nextDir = state.direction;
+  let stepAdvance = 1;
+  let actionDesc = `${player.name} ลง ${UNO_COLOR_LABELS[nextActiveColor]} ${getCardLabel(card)}`;
+
+  if (card.value === 'reverse') {
+    nextDir = (state.direction * -1) as 1 | -1;
+    actionDesc = `${player.name} ลง Reverse เปลี่ยนทิศทางวง!`;
+  } else if (card.value === 'skip') {
+    const skipped = nextPlayers[nextIndex(playerIdx, nextDir, nextPlayers.length, 1)];
+    if (!skipped) return state;
+    stepAdvance = 2;
+    actionDesc = `${player.name} ลง Skip ข้ามตาของ ${skipped.name}`;
+  } else if (card.value === 'draw2' || card.value === 'wild4') {
+    const count = card.value === 'draw2' ? 2 : 4;
+    const victimIdx = nextIndex(playerIdx, nextDir, nextPlayers.length);
+    const victim = nextPlayers[victimIdx];
+    if (!victim) return state;
+    const drawRes = drawFromPile(nextDrawPile, nextDiscardPile, count);
+    nextDrawPile = drawRes.drawPile;
+    nextDiscardPile = drawRes.discardPile;
+    nextPlayers[victimIdx] = {
+      ...victim,
+      hand: [...victim.hand, ...drawRes.drawn],
+      saidUno: false,
+    };
+    stepAdvance = 2;
+    actionDesc = count === 2
+      ? `${player.name} ลง +2! ${victim.name} จั่ว 2 ใบและถูกข้ามตา`
+      : `${player.name} ลง +4 เปลี่ยนสีเป็น${UNO_COLOR_LABELS[nextActiveColor]}! ${victim.name} จั่ว 4 ใบ`;
+  } else if (card.value === 'wild') {
+    actionDesc = `${player.name} ลง Wild เปลี่ยนสีเป็น${UNO_COLOR_LABELS[nextActiveColor]}`;
+  }
+
   if (updatedPlayer.hand.length === 0) {
     return {
       ...state,
@@ -195,45 +232,6 @@ export function applyPlayCard(
       lastActionText: `🎉 ${updatedPlayer.name} ลงการ์ดหมดมือก่อนและชนะเกม UNO Party!`,
       turnCount: state.turnCount + 1,
     };
-  }
-
-  let nextDir = state.direction;
-  let stepAdvance = 1;
-  let actionDesc = `${player.name} ลง ${UNO_COLOR_LABELS[nextActiveColor]} ${getCardLabel(card)}`;
-
-  if (card.value === 'reverse') {
-    nextDir = (state.direction * -1) as 1 | -1;
-    actionDesc = `${player.name} ลง Reverse เปลี่ยนทิศทางวง!`;
-  } else if (card.value === 'skip') {
-    const skipped = nextPlayers[nextIndex(playerIdx, nextDir, nextPlayers.length, 1)];
-    stepAdvance = 2;
-    actionDesc = `${player.name} ลง Skip ข้ามตาของ ${skipped.name}`;
-  } else if (card.value === 'draw2') {
-    const victimIdx = nextIndex(playerIdx, nextDir, nextPlayers.length, 1);
-    const drawRes = drawFromPile(nextDrawPile, nextDiscardPile, 2);
-    nextDrawPile = drawRes.drawPile;
-    nextDiscardPile = drawRes.discardPile;
-    nextPlayers[victimIdx] = {
-      ...nextPlayers[victimIdx],
-      hand: [...nextPlayers[victimIdx].hand, ...drawRes.drawn],
-      saidUno: false,
-    };
-    stepAdvance = 2;
-    actionDesc = `${player.name} ลง +2! ${nextPlayers[victimIdx].name} จั่ว 2 ใบและถูกข้ามตา`;
-  } else if (card.value === 'wild4') {
-    const victimIdx = nextIndex(playerIdx, nextDir, nextPlayers.length, 1);
-    const drawRes = drawFromPile(nextDrawPile, nextDiscardPile, 4);
-    nextDrawPile = drawRes.drawPile;
-    nextDiscardPile = drawRes.discardPile;
-    nextPlayers[victimIdx] = {
-      ...nextPlayers[victimIdx],
-      hand: [...nextPlayers[victimIdx].hand, ...drawRes.drawn],
-      saidUno: false,
-    };
-    stepAdvance = 2;
-    actionDesc = `${player.name} ลง +4 เปลี่ยนสีเป็น${UNO_COLOR_LABELS[nextActiveColor]}! ${nextPlayers[victimIdx].name} จั่ว 4 ใบ`;
-  } else if (card.value === 'wild') {
-    actionDesc = `${player.name} ลง Wild เปลี่ยนสีเป็น${UNO_COLOR_LABELS[nextActiveColor]}`;
   }
 
   let pendingUno: string | null = null;
@@ -275,18 +273,20 @@ export function applyDrawCard(state: UnoGameState, playerId: string): UnoGameSta
   const playerIdx = state.players.findIndex((p) => p.id === playerId);
   if (playerIdx !== state.currentPlayerIndex) return state;
 
+  const player = state.players[playerIdx];
+  if (!player) return state;
   const drawRes = drawFromPile(state.drawPile, state.discardPile, 1);
-  if (drawRes.drawn.length === 0) {
+  const drawnCard = drawRes.drawn[0];
+  if (!drawnCard) {
     const nextIdx = nextIndex(playerIdx, state.direction, state.players.length, 1);
     return {
       ...state,
       currentPlayerIndex: nextIdx,
-      lastActionText: `${state.players[playerIdx].name} ผ่านตา (กองจั่วหมด)`,
+      lastActionText: `${player.name} ผ่านตา (กองจั่วหมด)`,
       turnCount: state.turnCount + 1,
     };
   }
 
-  const drawnCard = drawRes.drawn[0];
   const nextPlayers = state.players.map((p, idx) =>
     idx === playerIdx
       ? { ...p, hand: [...p.hand, drawnCard], saidUno: false }
@@ -303,7 +303,7 @@ export function applyDrawCard(state: UnoGameState, playerId: string): UnoGameSta
     discardPile: drawRes.discardPile,
     pendingUnoPenaltyPlayerId:
       state.pendingUnoPenaltyPlayerId === playerId ? null : state.pendingUnoPenaltyPlayerId,
-    lastActionText: `${state.players[playerIdx].name} จั่วการ์ด 1 ใบ`,
+    lastActionText: `${player.name} จั่วการ์ด 1 ใบ`,
     turnCount: state.turnCount + 1,
   };
 }
@@ -329,7 +329,7 @@ export function applyUnoPenalty(state: UnoGameState, playerId: string): UnoGameS
   const playerIdx = state.players.findIndex((p) => p.id === playerId);
   if (playerIdx < 0) return state;
   const player = state.players[playerIdx];
-  if (player.saidUno || player.hand.length !== 1) return state;
+  if (!player || player.saidUno || player.hand.length !== 1) return state;
 
   const drawRes = drawFromPile(state.drawPile, state.discardPile, 2);
   const nextPlayers = state.players.map((p, idx) =>
@@ -354,6 +354,7 @@ export function chooseBotMove(state: UnoGameState): {
 } {
   const bot = state.players[state.currentPlayerIndex];
   const topCard = state.discardPile[state.discardPile.length - 1];
+  if (!bot || !topCard) return { card: null, wildColor: state.activeColor };
   const playable = bot.hand.filter((c) => canPlayCard(c, topCard, state.activeColor));
 
   // Prefer colored action/number cards over wilds

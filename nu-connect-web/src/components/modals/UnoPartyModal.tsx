@@ -105,6 +105,16 @@ export const UnoPartyModal: React.FC<UnoPartyModalProps> = ({
     return () => window.clearTimeout(timer);
   }, [unoState.pendingUnoPenaltyPlayerId, unoState.status, setUnoState]);
 
+  if (!humanPlayer || !topCard) return null;
+
+  const playCard = (cardId: string, color?: UnoColor) => {
+    const next = applyPlayCard(unoState, 'human', cardId, color);
+    if (next === unoState) return;
+    soundEffects.playCard();
+    setUnoState(next);
+    if (next.winnerId === 'human') soundEffects.playSuccess();
+  };
+
   const handleCardClick = (card: UnoCard) => {
     if (!isHumanTurn || !topCard) return;
     if (!canPlayCard(card, topCard, unoState.activeColor)) return;
@@ -114,28 +124,14 @@ export const UnoPartyModal: React.FC<UnoPartyModalProps> = ({
       setPendingWildCardId(card.id);
       return;
     }
-    soundEffects.playCard();
-    setUnoState((prev) => {
-      const next = applyPlayCard(prev, 'human', card.id);
-      if (next.status === 'finished' && next.winnerId === 'human') {
-        soundEffects.playSuccess();
-      }
-      return next;
-    });
+    playCard(card.id);
   };
 
   const handlePickWildColor = (color: UnoColor) => {
     if (!pendingWildCardId) return;
     const cardId = pendingWildCardId;
     setPendingWildCardId(null);
-    soundEffects.playCard();
-    setUnoState((prev) => {
-      const next = applyPlayCard(prev, 'human', cardId, color);
-      if (next.status === 'finished' && next.winnerId === 'human') {
-        soundEffects.playSuccess();
-      }
-      return next;
-    });
+    playCard(cardId, color);
   };
 
   const handleRestart = () => {
