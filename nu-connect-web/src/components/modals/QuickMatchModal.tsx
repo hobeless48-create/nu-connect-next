@@ -9,7 +9,7 @@ import {
   ShieldCheck,
   Sparkles,
 } from 'lucide-react';
-import type { AvatarCatalog, MatchGoalType, NpcStudent, PlayerProfile, Point2D } from '../../types';
+import type { AvatarCatalog, MatchGoalType, PlayerProfile, Point2D } from '../../types';
 import {
   FACULTY_OPTIONS,
   HOBBY_TAGS,
@@ -18,12 +18,27 @@ import {
   SAFETY_PUBLIC_SPOTS,
 } from '../../data/mockCampusData';
 import { resolveAvailableLayers } from '../../services/avatarLoader';
-import { calculateCompatibility } from '../../utils/compatibility';
+import { habits, type DiscoveryPreferences } from '../../data/discovery';
+import { searchPeople } from '../../utils/compatibility';
 import { soundEffects } from '../../services/soundEffects';
 import { AvatarCanvas } from '../AvatarCanvas';
 import { ModalShell } from './ModalShell';
 
+const demoStyles: Record<string, Pick<DiscoveryPreferences, 'habits' | 'socialStyle'>> = {
+  npc_ton: { habits: ['late'], socialStyle: 'group' },
+  npc_fern: { habits: ['early'], socialStyle: 'pair' },
+  npc_pim: { habits: ['cafe'], socialStyle: 'small' },
+  npc_khao: { habits: ['exercise', 'early'], socialStyle: 'group' },
+  npc_mek: { habits: ['late', 'exercise'], socialStyle: 'pair' },
+};
+
+const candidates = MOCK_NPCS.map(npc => ({
+  ...npc, online: true, blockedIds: [],
+  preferences: { discoverable: true, ...(demoStyles[npc.id] ?? { habits: [], socialStyle: 'any' as const }) },
+}));
+
 interface QuickMatchModalProps {
+  blockedIds: string[];
   playerProfile: PlayerProfile;
   catalog: AvatarCatalog | null;
   onTeleportAndClose: (point: Point2D, announceText: string) => void;
@@ -33,6 +48,7 @@ interface QuickMatchModalProps {
 }
 
 export const QuickMatchModal: React.FC<QuickMatchModalProps> = ({
+  blockedIds,
   playerProfile,
   catalog,
   onTeleportAndClose,
@@ -62,15 +78,9 @@ export const QuickMatchModal: React.FC<QuickMatchModalProps> = ({
       todayGoal: selectedGoal,
     };
 
-    return MOCK_NPCS.map((npc) => {
-      const compat = calculateCompatibility(queryProfile, npc, selectedGoal);
-      let score = compat.percent;
-      if (faculty === FACULTY_OPTIONS[0] || npc.faculty === faculty) score += 10;
-      return { npc, compat, rankScore: score };
-    })
-      .sort((a, b) => b.rankScore - a.rankScore)
-      .slice(0, 3);
-  }, [faculty, playerProfile, selectedGoal, selectedHobbies]);
+    return searchPeople(queryProfile, candidates, 'player', blockedIds,
+      faculty === FACULTY_OPTIONS[0] ? undefined : faculty);
+  }, [blockedIds, faculty, playerProfile, selectedGoal, selectedHobbies]);
 
   const handleStartMatch = () => {
     if (!consentChecked) {
@@ -88,7 +98,7 @@ export const QuickMatchModal: React.FC<QuickMatchModalProps> = ({
   return (
     <ModalShell
       title="Quick Match — จับคู่เพื่อน มน."
-      subtitle={`ดึงความสนใจของคุณ (${playerProfile.nickname}) มาจับคู่พร้อมคำนวณ % ความเข้ากันได้`}
+      subtitle={`ค้นหาจากเป้าหมาย ความสนใจ และกิจวัตรของ ${playerProfile.nickname}`}
       maxWidthClass="max-w-3xl"
       onClose={onClose}
     >
@@ -149,8 +159,10 @@ export const QuickMatchModal: React.FC<QuickMatchModalProps> = ({
 
             <div>
               <span className="mb-1.5 block text-sm font-bold text-slate-900">
-                3. ความสนใจ / งานอดิเรก
+                3. ความสนใจ (ตรงอย่างน้อยหนึ่งข้อ)
               </span>
+              <button type="button" className="mb-1 min-h-11 text-xs font-bold text-teal-800"
+                onClick={() => setSelectedHobbies([])}>ล้างความสนใจเพื่อดูทุกคนในเป้าหมายนี้</button>
               <div className="flex flex-wrap gap-1.5">
                 {HOBBY_TAGS.map((tag) => {
                   const selected = selectedHobbies.includes(tag);
@@ -237,7 +249,7 @@ export const QuickMatchModal: React.FC<QuickMatchModalProps> = ({
           <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-teal-200 bg-teal-50 px-4 py-3">
             <div className="flex items-center gap-2 text-xs font-bold text-teal-900 sm:text-sm">
               <CheckCircle2 className="h-5 w-5 text-teal-600" />
-              <span>พบเพื่อนนิสิต มน. ที่เป้าหมายตรงกัน ({activeGoal.title})</span>
+              <span>{activeGoal.title} · พบ {matchedEntries.length} คน (ข้อมูลจำลอง)</span>
             </div>
             <button
               type="button"
@@ -248,8 +260,13 @@ export const QuickMatchModal: React.FC<QuickMatchModalProps> = ({
             </button>
           </div>
 
+          {!matchedEntries.length && (
+            <p role="status" className="py-6 text-center text-sm text-slate-700">
+              ยังไม่พบเพื่อนที่ตรงกัน ลองเลือกทุกคณะหรือล้างความสนใจ
+            </p>
+          )}
           <div className="grid gap-3 sm:grid-cols-3">
-            {matchedEntries.map(({ npc, compat }: { npc: NpcStudent; compat: ReturnType<typeof calculateCompatibility> }) => (
+            {matchedEntries.map(({ npc, compat, shared, style }) => (
               <article
                 key={npc.id}
                 className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-3 shadow-xs"
@@ -257,7 +274,7 @@ export const QuickMatchModal: React.FC<QuickMatchModalProps> = ({
                 <div>
                   <div className="mb-2 flex items-center justify-between">
                     <span className="rounded-full bg-teal-600 px-2.5 py-0.5 text-[11px] font-extrabold text-white">
-                      เข้ากันได้ {compat.percent}%
+                      ออนไลน์ · จำลอง
                     </span>
                     {compat.sameFaculty && (
                       <span className="rounded-full bg-orange-100 px-2 py-0.5 text-[10px] font-bold text-orange-800">
@@ -290,6 +307,9 @@ export const QuickMatchModal: React.FC<QuickMatchModalProps> = ({
                       </p>
                     </div>
                   </div>
+                  <p className="mt-3 text-xs font-semibold text-teal-800">
+                    {['เป้าหมายเดียวกัน', ...shared.map(h => habits[h]), ...(style ? ['ชอบกลุ่มขนาดเดียวกัน'] : [])].join(' · ')}
+                  </p>
                   <div className="mt-2.5 flex flex-wrap gap-1">
                     {npc.hobbies.map((hobby) => {
                       const matched = compat.matchedHobbies.includes(hobby);

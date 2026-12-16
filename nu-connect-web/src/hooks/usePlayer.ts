@@ -7,6 +7,8 @@ import {
   type LoadedAvatarBundle,
 } from '../services/avatarLoader';
 
+import { readPreferences } from '../data/discovery';
+
 const STORAGE_ONBOARDING_KEY = 'nu_connect_onboarding_v1';
 
 interface StoredOnboardingData {
@@ -21,7 +23,10 @@ function readStoredOnboarding(): StoredOnboardingData | null {
     if (!raw) return null;
     const parsed = JSON.parse(raw) as StoredOnboardingData;
     if (parsed && parsed.completed && parsed.profile?.nickname) {
-      return parsed;
+      const profile = parsed.profile;
+      if (!Array.isArray(profile.hobbies) || !profile.hobbies.every(tag => typeof tag === 'string')
+        || typeof profile.nickname !== 'string' || typeof profile.faculty !== 'string') return null;
+      return { ...parsed, profile: { ...profile, discovery: readPreferences(profile.discovery) } };
     }
     return null;
   } catch {
@@ -94,6 +99,7 @@ export function usePlayer(showPlayerSpeech: (text: string) => void) {
       const nextProfile: PlayerProfile = {
         ...playerProfile,
         ...partialOrFull,
+        discovery: readPreferences(partialOrFull?.discovery ?? playerProfile.discovery),
       };
       setPlayerProfile(nextProfile);
       setOnboardingOpen(false);
@@ -102,11 +108,11 @@ export function usePlayer(showPlayerSpeech: (text: string) => void) {
         profile: nextProfile,
         presetId: playerConfig.presetId,
       });
-      showPlayerSpeech(`สวัสดี! เรา${nextProfile.nickname} เข้าลาน มน. แล้ว 👋`);
+      if (onboardingOpen) showPlayerSpeech(`สวัสดี! เรา${nextProfile.nickname} เข้าลาน มน. แล้ว 👋`);
       soundEffects.playSuccess();
       return nextProfile;
     },
-    [playerConfig.presetId, playerProfile, showPlayerSpeech]
+    [onboardingOpen, playerConfig.presetId, playerProfile, showPlayerSpeech]
   );
 
   const resetOnboarding = useCallback(() => {

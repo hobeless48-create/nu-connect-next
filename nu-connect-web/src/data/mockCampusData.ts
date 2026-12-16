@@ -59,6 +59,7 @@ export const DEFAULT_PLAYER_PROFILE: PlayerProfile = {
   year: 'ปี 2',
   hobbies: ['บอร์ดเกม / UNO', 'ติวเขียนโค้ด'],
   todayGoal: 'study',
+  discovery: { habits: [], socialStyle: 'any', discoverable: false },
   verifiedDemoEmail: 'tonkhao68@nu.ac.th',
 };
 

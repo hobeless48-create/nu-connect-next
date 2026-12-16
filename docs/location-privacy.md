@@ -1,0 +1,23 @@
+# Location privacy decision record
+
+**Release blocked.** No campus privacy lead has approved manual sharing, zone-linked activity invitations, GPS processing or campus boundaries. This is an engineering review for sign-off. Verify the controlling Thai text, current notices and any university policies with counsel before release.
+
+| Mode | Current behavior | Required approval |
+|---|---|---|
+| Manual check-in | The demo uses three candidate public places and sample students. Its state is in memory and expires after 30 minutes or closing the panel. Live writes require a zone in the empty private allowlist. | University privacy lead and campus safety lead must approve public meeting areas, purpose, audience, withdrawal, abuse controls and server retention. |
+| Activity venue | A demo host may choose a future meeting point. A live post sends a null venue. | Review separately because a planned meeting can disclose future presence. Do not add any zones to the shared allowlist before both manual and venue review. |
+| GPS suggestion | Empty approved boundaries disable the UI and short-circuit the resolver. Only tests supply synthetic boundaries. | Separate approval for device processing, verified boundaries, accuracy policy, notices and client tests. Do not enable with a server flag alone. |
+
+## Decisions required
+
+- **Purpose and lawful basis.** Proposed purpose is finding opted-in peers in one public campus zone for a short meeting. Candidate basis is separate, optional consent for manual publication and a separate choice for a one-time device reading. Document the applicable basis and alternatives with the controller. A browser permission prompt alone does not establish that decision. Review sections 19–24 in the [Ministry-hosted unofficial English translation of Thailand’s PDPA](https://mdes.go.th/uploads/tinymce/source/%E0%B8%AA%E0%B8%84%E0%B8%AA/Personal%20Data%20Protection%20Act%202019.pdf#page=7).
+- **Age and capacity.** Obtain a determination under section 20. A university email is not evidence of legal capacity. Keep unverified cases out of location features pending an approved consent process.
+- **Notice.** Before collection give a Thai notice naming the controller and contact, privacy lead, purpose, scope, recipients, hosting and processors, any transfers, retention, rights and complaint route. Explain that check-in can be skipped without losing other services. Provide equally accessible withdrawal and rights requests.
+- **Data minimization.** Limit manual data to one account, one allowed zone ID and expiry. Never accept coordinates, routes, residences, continuous updates or a free-text location. Do not include zones in tracking, notifications, crash data or URLs. Review platform logs, backups and processor settings independently. Location can expose sensitive associations. Exclude sensitive sites.
+- **Access and abuse.** Require active verified accounts and matching opt-in zones before returning peer names. Exclude self, offline and blocked accounts in both directions. Limit venue invitations to accepted contacts. Before launch add server limits for zone changes and repeated lookups, test stalking and enumeration scenarios, provide a report channel and assign response owners.
+- **Retention and rights.** Server reads exclude expired check-ins after 30 minutes. Withdrawal deletes the row. The next check-in clears expired rows. Activities expire 30 minutes after the selected start and the next post purges expired rows. These lazy deletes are not a timed erasure guarantee. Schedule and monitor purges, document backup retention and deletion exceptions, prevent restoration of expired records and test access, correction and erasure requests. Review sections 30, 33 and 37 in the [PDPA translation](https://mdes.go.th/uploads/tinymce/source/%E0%B8%AA%E0%B8%84%E0%B8%AA/Personal%20Data%20Protection%20Act%202019.pdf#page=13).
+- **GPS review.** A future suggestion requires HTTPS, explicit action and permission. Use one reading, an eight-second timeout and a manual fallback. Discard raw coordinates after on-device matching. Require a separate confirmation for zone submission. See [MDN’s getCurrentPosition reference](https://developer.mozilla.org/en-US/docs/Web/API/Geolocation/getCurrentPosition).
+
+## Evidence still needed
+
+Record reviewer names, approval dates, notice version, lawful basis, boundaries, retention jobs, access request procedure, incident process and rollback owner for each mode. On a staging deployment inspect network and server logs, verify expiry and deletion across devices, block a peer mid-session, revoke access and inspect restoration from backup. Confirm denial and timeout leave manual use available. Never use real student locations in test fixtures.

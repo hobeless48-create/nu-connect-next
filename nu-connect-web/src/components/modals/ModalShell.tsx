@@ -3,6 +3,7 @@ import { X } from 'lucide-react';
 import { PROTOTYPE_DATA_BADGE } from '../../data/mockCampusData';
 
 interface ModalShellProps {
+  badge?: string;
   title: string;
   subtitle?: string;
   maxWidthClass?: string;
@@ -17,6 +18,7 @@ interface ModalShellProps {
  * centered dialog on desktop, and strictly NO backdrop-blur over the canvas.
  */
 export const ModalShell: React.FC<ModalShellProps> = ({
+  badge = PROTOTYPE_DATA_BADGE,
   title,
   subtitle,
   maxWidthClass = 'max-w-2xl',
@@ -56,7 +58,7 @@ export const ModalShell: React.FC<ModalShellProps> = ({
             <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
               <h2 className="text-base font-bold text-slate-900 sm:text-lg">{title}</h2>
               <span className="rounded-full bg-slate-900 px-2 py-0.5 text-[10px] font-semibold text-white">
-                {PROTOTYPE_DATA_BADGE}
+                {badge}
               </span>
             </div>
             {subtitle && (

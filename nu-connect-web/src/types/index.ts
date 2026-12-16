@@ -140,6 +140,7 @@ export interface MapZonesConfig {
 export type MatchGoalType = 'study' | 'uno' | 'cafe' | 'chess';
 
 export interface PlayerProfile {
+  discovery: import('../data/discovery').DiscoveryPreferences;
   nickname: string;
   faculty: string;
   year: string;
@@ -309,6 +310,10 @@ export interface ChatMessage {
 }
 
 export type ModalName =
+  | 'games'
+  | 'activities'
+  | 'live'
+  | 'discovery_profile'
   | 'wardrobe'
   | 'quick_match'
   | 'uno'

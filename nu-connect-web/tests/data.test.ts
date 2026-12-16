@@ -44,3 +44,10 @@ it('preserves preferred layer order, matched hair and individual outfit override
     ['npc_mek', 'hair_back_03_short', 'outfit_04_nu_hoodie', 'face_02_wink', 'acc_03_headphones'],
   ]);
 });
+
+it('defaults old and malformed discovery preferences to private', async () => {
+  const { readPreferences } = await import('../src/data/discovery');
+  expect(readPreferences(undefined)).toEqual({ habits: [], socialStyle: 'any', discoverable: false });
+  expect(readPreferences({ habits: ['late', 'late', 'unknown'], discoverable: 'true', socialStyle: 'bad' }))
+    .toEqual({ habits: ['late'], socialStyle: 'any', discoverable: false });
+});

@@ -1,5 +1,5 @@
 import { usePlayer } from './hooks/usePlayer';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type {
   ChessGameState,
   FloatingReaction,
@@ -51,6 +51,10 @@ import { QuickMatchModal } from './components/modals/QuickMatchModal';
 import { UnoPartyModal } from './components/modals/UnoPartyModal';
 import { CafeCouponModal } from './components/modals/CafeCouponModal';
 import { SafetyModal } from './components/modals/SafetyModal';
+
+const GameHub = lazy(() => import('./games/GameHub').then(m => ({ default: m.GameHub })));
+const ActivityHub = lazy(() => import('./activities/ActivityHub').then(m => ({ default: m.ActivityHub })));
+const Online = lazy(() => import('./Online'));
 
 const INITIAL_MAP_BUNDLE: LoadedMapBundle = {
   config: FALLBACK_MAP_ZONES,
@@ -459,7 +463,7 @@ export function App() {
           activeModal: s.activeModal,
           onboardingOpen: s.onboardingOpen,
           currentRoomId: s.currentRoomId,
-          playerProfile: { ...s.playerProfile, hobbies: [...s.playerProfile.hobbies] },
+          playerProfile: structuredClone(s.playerProfile),
           nearbyPropId: s.nearbyProp?.id ?? null,
           nearbyInteractionType: s.nearbyProp?.interaction?.type ?? null,
           avatarCatalogLoaded: s.avatarBundle !== null,
@@ -477,10 +481,7 @@ export function App() {
       setAvatarPreset: (id) => qaStateRef.current.handleSelectAvatarPreset(id),
       getUnoState: () => qaStateRef.current.unoState,
       isMapAssetsLoaded: () => qaStateRef.current.mapAssetsLoaded,
-      getPlayerProfile: () => ({
-        ...qaStateRef.current.playerProfile,
-        hobbies: [...qaStateRef.current.playerProfile.hobbies],
-      }),
+      getPlayerProfile: () => structuredClone(qaStateRef.current.playerProfile),
       completeOnboarding: (profile) => qaStateRef.current.handleCompleteOnboarding(profile),
       resetOnboarding: () => qaStateRef.current.handleResetOnboarding(),
       getRoomsState: () => ({
@@ -579,13 +580,17 @@ export function App() {
         onResetOnboarding={handleResetOnboarding}
       />
 
-      {onboardingOpen && (
+      {(onboardingOpen || activeModal === 'discovery_profile') && (
         <OnboardingModal
           initialProfile={playerProfile}
           catalog={avatarBundle?.catalog ?? null}
           avatarConfig={playerConfig}
           onSelectPreset={handleSelectAvatarPreset}
-          onComplete={handleCompleteOnboarding}
+          onCancel={onboardingOpen ? undefined : () => setActiveModal(null)}
+          onComplete={profile => {
+            handleCompleteOnboarding(profile);
+            setActiveModal(null);
+          }}
         />
       )}
 
@@ -637,6 +642,7 @@ export function App() {
 
       {activeModal === 'quick_match' && (
         <QuickMatchModal
+          blockedIds={safetyRecord.blockedNpcIds}
           playerProfile={playerProfile}
           catalog={avatarBundle?.catalog ?? null}
           onTeleportAndClose={(point, announce) => {
@@ -649,6 +655,13 @@ export function App() {
           onClose={handleCloseModal}
         />
       )}
+
+      <Suspense fallback={<p role="status" className="fixed inset-x-0 top-20 z-40 bg-white p-4 text-center">กำลังโหลด…</p>}>
+        {activeModal === 'games' && <GameHub onClose={handleCloseModal} onHost={() => setActiveModal('live')} />}
+        {activeModal === 'activities' && <ActivityHub profile={playerProfile}
+          blockedIds={safetyRecord.blockedNpcIds} onClose={handleCloseModal} />}
+        {activeModal === 'live' && <Online profile={playerProfile} blockedIds={safetyRecord.blockedNpcIds} onClose={handleCloseModal} />}
+      </Suspense>
 
       {activeModal === 'uno' && (
         <UnoPartyModal

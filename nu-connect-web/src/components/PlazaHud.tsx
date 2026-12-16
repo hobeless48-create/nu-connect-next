@@ -31,6 +31,10 @@ import type {
 import { PROTOTYPE_DATA_BADGE, QUICK_EMOJIS } from '../data/mockCampusData';
 import { ThumbJoystick } from './ThumbJoystick';
 
+const shortcuts = [
+  ['games', 'โต๊ะเกม'], ['activities', 'กิจกรรม'], ['live', 'เพื่อนออนไลน์'],
+] as const;
+
 const REACTION_STICKERS = ['❤️', '✨', '🔥', '☕', '🎵'];
 
 interface PlazaHudProps {
@@ -97,8 +101,9 @@ export const PlazaHud: React.FC<PlazaHudProps> = React.memo(({
           <div className="pointer-events-auto flex min-w-0 items-center gap-1 sm:gap-2">
             <button
               type="button"
-              onClick={onResetOnboarding}
-              title="ตั้งค่าโปรไฟล์ / เริ่มเดโมใหม่"
+              onClick={() => onOpenModal('discovery_profile')}
+              title="ตั้งค่าการค้นหาเพื่อน"
+              aria-label="ตั้งค่าการค้นหาเพื่อน"
               className="flex min-h-[44px] min-w-0 max-w-[116px] items-center gap-1.5 rounded-2xl border border-slate-200/90 bg-white/95 px-2 py-1.5 text-left shadow-md transition hover:bg-orange-50 active:scale-95 sm:max-w-none sm:gap-2 sm:px-3"
             >
               <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-orange-500 text-[11px] font-extrabold text-white">
@@ -174,6 +179,12 @@ export const PlazaHud: React.FC<PlazaHudProps> = React.memo(({
             aria-label="เมนูลัด NU CONNECT"
             className="pointer-events-auto hidden flex-wrap items-center justify-end gap-1.5 md:flex"
           >
+            {shortcuts.map(([id, label]) => (
+              <button key={id} type="button" onClick={() => onOpenModal(id)}
+                className="min-h-11 rounded-xl border border-teal-200 bg-white px-2 text-xs font-bold text-teal-800 shadow-sm hover:bg-teal-50">
+                {label}
+              </button>
+            ))}
             <button
               type="button"
               onClick={() => onOpenModal('wardrobe')}
@@ -263,6 +274,12 @@ export const PlazaHud: React.FC<PlazaHudProps> = React.memo(({
             aria-label="เมนูด่วนมือถือ"
             className="pointer-events-auto grid grid-cols-3 gap-1.5 rounded-2xl border border-slate-200 bg-white/95 p-2 shadow-xl md:hidden"
           >
+            {shortcuts.map(([id, label]) => (
+              <button key={id} type="button" onClick={() => openAndCloseMobileDock(id)}
+                className="min-h-11 rounded-xl border border-teal-200 bg-white px-2 text-xs font-bold text-teal-800 shadow-sm hover:bg-teal-50">
+                {label}
+              </button>
+            ))}
             <button
               type="button"
               onClick={() => openAndCloseMobileDock('wardrobe')}

@@ -106,3 +106,34 @@ it('opens the activity screens and handles reactions and teleportation', () => {
   expect(qa.getState().nearbyInteractionType).toBe('uno');
   expect(qa.getActiveReactions()).toContainEqual({ actorId: 'player', emoji: '✨' });
 });
+
+it('edits discovery preferences without resetting onboarding and discards cancelled changes', async () => {
+  const qa = window.__NU_CONNECT__!;
+  act(() => { qa.completeOnboarding(); });
+  function click(selector: string) {
+    const button = container.querySelector<HTMLElement>(selector);
+    if (!button) throw Error(selector);
+    act(() => button.click());
+  }
+  const open = 'button[aria-label="ตั้งค่าการค้นหาเพื่อน"]';
+  expect(qa.getPlayerProfile().discovery.discoverable).toBe(false);
+  click(open);
+  click('fieldset button');
+  click('input[type=checkbox]');
+  click('button[aria-label="ปิดหน้าต่าง"]');
+  expect(qa.getPlayerProfile().discovery.habits).toEqual([]);
+  expect(qa.getPlayerProfile().discovery.discoverable).toBe(false);
+  click(open);
+  click('fieldset button');
+  click('input[type=checkbox]');
+  const save = Array.from(container.querySelectorAll('button')).find(b => b.textContent === 'บันทึก');
+  act(() => save!.click());
+  expect(qa.getState().activeModal).toBeNull();
+  act(() => root.unmount());
+  root = createRoot(container);
+  await act(async () => { root.render(<App />); });
+  expect(window.__NU_CONNECT__!.getPlayerProfile().discovery).toEqual({
+    habits: ['early'], socialStyle: 'any', discoverable: true,
+  });
+  expect(window.__NU_CONNECT__!.getState().onboardingOpen).toBe(false);
+});

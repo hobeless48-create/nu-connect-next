@@ -16,7 +16,10 @@ import { soundEffects } from '../../services/soundEffects';
 import { AvatarCanvas } from '../AvatarCanvas';
 import { ModalShell } from './ModalShell';
 
+import { habits, socialStyles } from '../../data/discovery';
+
 interface OnboardingModalProps {
+  onCancel?: () => void;
   initialProfile: PlayerProfile;
   catalog: AvatarCatalog | null;
   avatarConfig: AvatarConfig;
@@ -30,8 +33,10 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
   avatarConfig,
   onSelectPreset,
   onComplete,
+  onCancel,
 }) => {
-  const [step, setStep] = useState<1 | 2 | 3>(1);
+  const [step, setStep] = useState<1 | 2 | 3>(onCancel ? 2 : 1);
+  const [discovery, setDiscovery] = useState(initialProfile.discovery);
   const [previewClip, setPreviewClip] = useState<RigClipName>('idle');
   const [nickname, setNickname] = useState(initialProfile.nickname);
   const [faculty, setFaculty] = useState(initialProfile.faculty);
@@ -55,22 +60,23 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
       nickname: cleanName,
       faculty,
       year,
-      hobbies: hobbies.length > 0 ? hobbies : ['บอร์ดเกม / UNO'],
+      hobbies,
+      discovery,
       todayGoal,
-      verifiedDemoEmail: `${emailSlug}68@nu.ac.th`,
+      verifiedDemoEmail: onCancel ? initialProfile.verifiedDemoEmail : `${emailSlug}68@nu.ac.th`,
     });
   };
 
   return (
     <ModalShell
-      title="สร้างตัวตนนิสิต มน. (NU CONNECT)"
-      subtitle={`ขั้นตอนที่ ${step} จาก 3 · ตั้งค่าโปรไฟล์และชุดอวาตาร์ก่อนเข้าลาน NU Plaza`}
+      title={onCancel ? 'ตั้งค่าการค้นหาเพื่อน' : 'สร้างตัวตนนิสิต มน. (NU CONNECT)'}
+      subtitle={onCancel ? "แก้ไขความสนใจและการมองเห็น" : `ขั้นตอนที่ ${step} จาก 3 · ตั้งค่าโปรไฟล์และชุดอวาตาร์ก่อนเข้าลาน NU Plaza`}
       maxWidthClass="max-w-2xl"
-      hideCloseButton
-      onClose={handleFinish}
+      hideCloseButton={!onCancel}
+      onClose={onCancel ?? handleFinish}
     >
       {/* Stepper Indicator */}
-      <div className="mb-4 grid grid-cols-3 gap-2">
+      {!onCancel && <div className="mb-4 grid grid-cols-3 gap-2">
         {[
           { num: 1, label: '1. ตัวตนนิสิต มน.' },
           { num: 2, label: '2. ความสนใจ & เป้าหมาย' },
@@ -91,7 +97,7 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
             {item.label}
           </button>
         ))}
-      </div>
+      </div>}
 
       {/* Step 1: Student Identity */}
       {step === 1 && (
@@ -242,21 +248,53 @@ export const OnboardingModal: React.FC<OnboardingModalProps> = ({
             </div>
           </div>
 
+          <fieldset>
+            <legend className="mb-2 text-sm font-bold">กิจวัตรของคุณ (เลือกได้หลายข้อ)</legend>
+            <div className="flex flex-wrap gap-2">
+              {(Object.keys(habits) as (keyof typeof habits)[]).map(id => {
+                const selected = discovery.habits.includes(id);
+                return (
+                  <button key={id} type="button" aria-pressed={selected}
+                    className="min-h-11 rounded-full border border-slate-200 px-3 text-xs font-bold aria-pressed:bg-teal-700 aria-pressed:text-white"
+                    onClick={() => setDiscovery({ ...discovery, habits: selected
+                      ? discovery.habits.filter(h => h !== id) : [...discovery.habits, id] })}>
+                    {habits[id]}
+                  </button>
+                );
+              })}
+            </div>
+          </fieldset>
+          <label className="block text-sm font-bold">
+            ชอบพบเพื่อนแบบไหน
+            <select className="mt-2 block min-h-11 w-full rounded-xl border border-slate-200 px-3 text-base"
+              value={discovery.socialStyle}
+              onChange={e => setDiscovery({ ...discovery, socialStyle: e.target.value as keyof typeof socialStyles })}>
+              {Object.entries(socialStyles).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
+            </select>
+          </label>
+          <label className="flex min-h-11 items-center gap-3 rounded-xl bg-teal-50 p-3 text-sm">
+            <input type="checkbox" className="size-5 shrink-0 accent-teal-700"
+              checked={discovery.discoverable}
+              onChange={e => setDiscovery({ ...discovery, discoverable: e.target.checked })} />
+            <span><strong>ให้เพื่อนค้นพบโปรไฟล์เมื่อออนไลน์</strong>
+              <small className="block">บันทึกในเครื่องเท่านั้น ต้องยืนยันอีกครั้งในเมนูเพื่อนออนไลน์ก่อนเผยแพร่ ไม่ใช้ตำแหน่ง</small>
+            </span>
+          </label>
           <div className="flex items-center justify-between gap-2 pt-2">
             <button
               type="button"
-              onClick={() => setStep(1)}
+              onClick={onCancel ?? (() => setStep(1))}
               className="inline-flex min-h-[46px] items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 text-xs font-bold text-slate-700 hover:bg-slate-50"
             >
               <ArrowLeft className="h-4 w-4" />
-              <span>ย้อนกลับ</span>
+              <span>{onCancel ? 'ยกเลิก' : 'ย้อนกลับ'}</span>
             </button>
             <button
               type="button"
-              onClick={() => setStep(3)}
+              onClick={onCancel ? handleFinish : () => setStep(3)}
               className="inline-flex min-h-[46px] items-center gap-2 rounded-xl bg-orange-500 px-5 text-sm font-bold text-white shadow hover:bg-orange-600"
             >
-              <span>ถัดไป: เลือกชุดอวาตาร์</span>
+              <span>{onCancel ? 'บันทึก' : 'ถัดไป: เลือกชุดอวาตาร์'}</span>
               <ArrowRight className="h-4 w-4" />
             </button>
           </div>
