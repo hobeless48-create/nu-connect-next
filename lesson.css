@@ -1,0 +1,97 @@
+#lesson,#boardView{font:700 15px system-ui;color:#203c73}
+#lesson{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);display:flex;gap:7px;z-index:7;white-space:nowrap}
+#lesson [hidden],#lesson[hidden]{display:none}
+#lesson button,#boardView button{height:44px;width:auto;padding:0 17px;font:inherit;border-width:2px}
+#lesson .use,#boardView button{background:#315fbe;color:white}
+#lesson .live{background:#b52c39;color:white}
+#lesson output{position:absolute;bottom:115%;left:50%;transform:translateX(-50%);padding:8px 14px;background:#19345bee;color:white;border-radius:15px;white-space:normal;text-align:center;width:max-content;max-width:74vw;font-size:13px}
+#boardView{padding:10px;border:none;border-radius:18px;background:#e3ecf6}
+#boardView::backdrop{background:#10213bcc}
+#boardView canvas{display:block;width:min(92vw,150vh);height:auto;background:white;border-radius:9px}
+#boardView button{margin:0 0 8px auto}
+@media(max-width:1160px){main:has(.travel) footer{display:none}}
+@media(max-width:740px),(pointer:coarse){#lesson{bottom:auto;top:calc(169px + env(safe-area-inset-top));gap:4px}#lesson button{padding:0 9px;height:36px;font-size:13px}#lesson output{bottom:auto;top:110%}}
+@media(max-height:520px){#lesson{top:8px;bottom:auto;left:35%;transform:none}#lesson button{height:34px;padding:0 7px;font-size:12px}main:has(.travel) .travel{top:auto;bottom:85px;right:12px;left:auto;transform:none}}
+#lesson{flex-wrap:wrap;justify-content:center;width:max-content;max-width:calc(100vw - 32px)}
+#lesson button{padding:0 12px;font-size:14px}
+#lesson .end{color:#a82737}
+#lesson .invite{color:#2452a3}
+#toast{position:fixed;top:calc(16px + env(safe-area-inset-top));right:16px;z-index:99;max-width:min(320px,75vw);padding:13px 18px;border-radius:16px;background:#163464f5;color:white;font:700 14px system-ui;box-shadow:0 6px 24px #16346436;pointer-events:none;border-left:5px solid #ffca4c}
+#boardView .toolbar,#boardView .tools{display:flex;align-items:center;gap:5px}
+#boardView .tools[hidden]{display:none}
+#boardView .toolbar{justify-content:space-between;margin-bottom:8px}
+#boardView button{margin:0;padding:0 10px;height:36px;font-size:14px}
+#boardView .tools button{background:white;color:#234777}
+#boardView .tools button.picked{border-color:#ffba29}
+#boardView .tools button:nth-child(2){color:#b52431}
+#boardView canvas{touch-action:none;width:min(92vw,calc((100dvh - 95px)*1.85));cursor:crosshair}
+@media(max-width:1300px){main:has(.travel) footer{display:none}}
+@media(max-width:920px),(pointer:coarse){#lesson{top:auto;bottom:calc(210px + env(safe-area-inset-bottom));max-width:96vw;gap:4px}#lesson button{font-size:13px;height:36px;padding:0 9px}}
+@media(max-height:550px){#lesson{bottom:8px;max-width:calc(100vw - 320px)}#lesson button{font-size:12px;padding:0 6px;height:32px}main:has(.travel) .travel{top:8px;bottom:auto;left:50%;right:auto;transform:translateX(-50%)}}
+@media(max-width:460px){#boardView button{padding:0 5px;font-size:12px}}
+#lesson .preview{display:flex;align-items:center;background:#fffdf5;color:#234777;border-radius:24px;padding:0 10px;font-size:13px}#lesson .preview[hidden]{display:none}#lesson .view{background:#e6f3ff} @media(max-width:1450px){main:has(.travel) footer{display:none}}
+#boardView .toolbar,#boardView .tools{flex-wrap:wrap;justify-content:center}
+#boardView [hidden]{display:none!important}
+#boardView .voice.live{background:#aa293d}
+#boardView .tools .addPage{background:#e0efff}
+#boardView{max-height:94dvh;overscroll-behavior:contain}
+#boardView canvas{margin:auto;width:min(92vw,calc((100dvh - 148px)*1.85))}
+@media(max-width:650px){#boardView .tools{width:100%}#boardView button{font-size:12px;padding:0 6px;height:32px}}
+#boardView{padding:12px;background:#edf3fc;border-radius:20px;box-sizing:border-box;width:min(98vw,calc((100dvh - 140px)*1.855 + 24px));max-width:98vw;max-height:98dvh}
+#boardView .toolbar,#boardView .tools,#boardView .pages{display:flex;gap:5px;flex-wrap:wrap;align-items:center;justify-content:center}
+#boardView .tools{display:contents}
+#boardView .pages{margin:0 0 9px}
+#boardView .pages button,#boardView .tools button{border:1px solid #d3def1;background:white;color:#193963;box-shadow:none;font-size:14px;height:35px;padding:0 11px}
+#boardView .tools .pdfOpen,#boardView button.picked{background:#285cc2;color:white;border-color:#285cc2}
+#boardView button[data-ink="high"]{background:#ffe77a;color:#533709}
+#boardView button[data-ink="#d4314c"]{color:#be2a45}
+#boardView button[data-ink].picked{outline:2px solid #e7a61c;outline-offset:-2px}
+#boardView button[data-ink="#d4314c"].picked{background:#be2a45;color:white}
+#boardView button:disabled{opacity:.45}
+#boardView .counter{font-size:14px;padding:0 6px}
+#boardView canvas{width:100%;height:auto;box-shadow:0 1px 5px #203c7320}
+@media(max-width:950px),(max-height:710px){
+#boardView{width:98vw;padding:7px}
+#boardView button,#boardView .tools button,#boardView .pages button{font-size:13px;padding:0 8px;height:32px}
+#boardView canvas{width:min(100%,calc((100dvh - 155px)*1.855))}}
+@media(orientation:portrait){#boardView{width:98vw}#boardView canvas{width:100%}}
+
+#boardView.sharingScreen .tools,
+#boardView.sharingScreen .pages{display:none}
+#boardView.sharingScreen canvas{pointer-events:none}
+#boardView .boardShare.live{background:#aa293d}
+#tabletHelp,#classStream{font:500 16px/1.5 system-ui;color:#193762}
+#tabletHelp{border:0;padding:20px;border-radius:20px;width:min(470px,85vw);max-height:82dvh;background:#fffdf7;overscroll-behavior:contain}
+#tabletHelp::backdrop{background:#10213ba8}
+#tabletHelp .shareHeading,#classStream .controls{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#tabletHelp h2{font-size:20px;margin:0}
+#tabletHelp input{width:100%;box-sizing:border-box;border:1px solid #c2d1e7;border-radius:10px;padding:10px;font:14px system-ui}
+#tabletHelp button,#classStream button,#tabletHelp .launch{height:auto;width:auto;padding:8px 13px;font:700 14px system-ui;border:1px solid #d8e1ec;color:#254879;background:white;border-radius:16px}
+#tabletHelp .copyClass,#tabletHelp .launch{display:block;text-align:center;text-decoration:none;background:#315fbe;color:white;margin-top:8px;width:100%;box-sizing:border-box;padding:10px}
+#tabletHelp .shareNote{background:#fff0cd;padding:10px;border-radius:12px}
+#classStream{position:fixed;left:0;top:0;z-index:2;width:1280px;height:690px;transform-origin:0 0;background:#112038}
+#classStream [hidden]{display:none!important}
+#classStream iframe{display:block;width:100%;height:100%;border:0;pointer-events:none}
+#classStream .expand{position:absolute;inset:0;width:100%;height:100%;border-radius:0;background:transparent;border:0;box-shadow:none;cursor:zoom-in}
+#classStream.large{inset:0;width:100%;height:100dvh;display:flex;flex-direction:column;transform:none!important;z-index:80}
+#classStream.large .controls{background:#f8faff;padding:8px 12px}
+#classStream.large iframe{flex:1;min-height:0;pointer-events:auto}
+.hall-link{position:absolute;z-index:3;left:calc(50% + 9px);top:22px;width:126px;background:#137870;color:white;font-size:16px}
+main:has(.hall-link) .travel{left:calc(50% - 67px);top:22px;bottom:auto;right:auto;transform:translateX(-50%)}
+.grand-hall .perf,.grand-hall .compare{display:none}
+#hall-bar{position:fixed;z-index:4;bottom:18px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;white-space:nowrap;font:bold 15px system-ui;color:#23436b;background:#fffef5ed;padding:6px 7px 6px 18px;border-radius:32px;box-shadow:0 5px 18px #183b6630}
+#hall-bar button{width:auto;padding:0 15px;height:40px;font:inherit;background:#315fbe;color:white}
+#hall-bar button:last-child{background:#137870}
+#hall-bar button[aria-pressed=true]{background:#a24320}
+@media(max-width:900px),(max-height:600px){
+main:has(.hall-link) .travel,.hall-link{top:10px;bottom:auto;right:auto;width:105px;height:38px;transform:none;font-size:13px}
+main:has(.hall-link) .travel{left:calc(50% - 108px)}
+.hall-link{left:calc(50% + 4px)}
+#hall-bar{font-size:12px;gap:4px;padding:4px 5px 4px 10px;bottom:8px}
+#hall-bar button{height:34px;padding:0 8px}
+}
+@media(max-width:610px){
+main:has(.hall-link) .travel,.hall-link{top:78px}
+#hall-bar{bottom:154px}
+}
+.grand-hall footer{display:none}
