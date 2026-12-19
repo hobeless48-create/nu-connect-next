@@ -1,0 +1,22 @@
+{
+  "regions": [
+    "sin1"
+  ],
+  "outputDirectory": "public",
+  "framework": null,
+  "rewrites": [
+    {
+      "source": "/api/:action",
+      "destination": "/api/gateway"
+    },
+    {
+      "source": "/hall/:action",
+      "destination": "/api/gateway"
+    },
+    {
+      "source": "/auth/:action",
+      "destination": "/api/gateway"
+    }
+  ],
+  "buildCommand": "mkdir -p public && cp -R assets index.html lesson.css lesson.js classroom.js notebook.js app-share.js public/"
+}

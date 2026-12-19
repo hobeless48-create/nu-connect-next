@@ -3,7 +3,7 @@ import {seatPose} from '/lesson.js'
 export const hall=new URLSearchParams(location.search).has('hall')
 const pi=Math.PI,S=Math.sin,C=Math.cos,chairs=[],blocks=[]
 const wood='#cb7944',oak='#f6b76e',pale='#ffe3ae',teal='#228e88',mint='#63cabc',blue='#24466b',gold='#ffb528',orange='#f37a48',ivory='#fff5db'
-const level=(x,z)=>z<=-14?5.5:Math.abs(Math.abs(x)-25)<3&&z< -3?(-3-z)*.5:
+export const level=(x,z)=>z<=-14?5.5:Math.abs(Math.abs(x)-25)<3&&z< -3?(-3-z)*.5:
  Math.abs(z-3)<1.6&&Math.abs(x-16)<7?.85*C((x-16)*pi/14):0
 export function hallWalk(x,z){
  const ax=Math.abs(x),stair=Math.abs(ax-25)
@@ -138,7 +138,7 @@ export function buildHall(T){
  buildPark({box,ball,drum,plant,round,block,sign,T,room})
  })
 }
-let local,seat,back,token,others=[],online=false,bar
+let local,seat,back,others=[],bar
 export const hallSat=()=>!!seat
 let hintUntil=0
 function hint(text){
@@ -159,38 +159,17 @@ function sit(){
  }
  bar.querySelector('button').textContent=seat?'E · ลุก':'E · นั่ง'
 }
-async function sync(){
- try{
-  const requestedSeat=local.state[3]?seat:null
-  const res=await fetch('/hall/sync',{method:'POST',body:JSON.stringify({token,state:local.state}),signal:AbortSignal.timeout(5000)})
-  if(!res.ok)throw Error(res.status)
-  const data=await res.json()
-  if(data.seatTaken&&requestedSeat&&requestedSeat===seat){
-   Object.assign(local.b,back)
-   seat=null
-   hint('ที่นั่งนี้มีคนแล้ว')
-  }
-  others=data.all.filter(([id])=>id!==data.me)
-  if(!token&&!seat&&local.b.x===0&&local.b.z===7){
-   for(let i=0;i<100;i++){
-    const x=(i%10-5)*1.48,z=7+Math.floor(i/10)*1.4
-    if(!others.some(([,a,b])=>Math.hypot(local.b.x-a,local.b.z-b)<1.2))break
-    if(hallWalk(x,z))Object.assign(local.b,{x,z})
-   }
-  }
-  token=data.token;online=true
-  bar.firstChild.textContent='ออนไลน์ '+data.all.length+' / 100'
- }catch(e){
-  online=false;others=[]
-  bar.firstChild.textContent=e.message==='409'?'ห้องเต็ม · รอเข้า':'ออฟไลน์'
- }
- setTimeout(sync,online?150:3000)
+export function hallPresence(peers,status,rejected){
+ others=peers
+ if(!bar)return
+ if(rejected&&seat===rejected){Object.assign(local.b,back);seat=null;hint('ที่นั่งนี้มีคนแล้ว')}
+ bar.firstChild.textContent=status
 }
+export function currentSeat(){return seat}
 export function hallTick(b,root,model,V,Q){
  b.y=level(b.x,b.z);root.position.y=b.y
  seatPose(root,model,seat,V,Q,b.y)
- const dir=new V(0,0,1).applyQuaternion(root.quaternion)
- local={b,state:[b.x,b.z,Math.atan2(dir.x,dir.z),seat?1:0]}
+ local={b}
  if(bar){animatePark(b);return}
  bar=document.createElement('div');bar.id='hall-bar'
  bar.innerHTML='<span>กำลังเชื่อมต่อ</span><button>E · นั่ง</button><b>★ 0/5</b><button>มุมมอง</button>'
@@ -198,8 +177,7 @@ export function hallTick(b,root,model,V,Q){
  bar.querySelector('button').onclick=sit
  bar.lastChild.onclick=()=>window.dispatchEvent(new Event('hall-view'))
  addEventListener('keydown',e=>{if(e.code==='KeyE'&&!e.repeat)sit()})
- addEventListener('pagehide',()=>{if(token)navigator.sendBeacon('/hall/leave',JSON.stringify({token}))})
- sync()
+
 }
 if(hall)document.documentElement.classList.add('grand-hall')
 

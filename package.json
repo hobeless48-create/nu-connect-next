@@ -5,6 +5,10 @@
   "scripts": {
     "start": "node server.cjs",
     "dev": "node server.cjs",
-    "test": "node test-walk.cjs && node test-hall.cjs"
+    "test": "node test-auth.cjs && node test-walk.cjs && node test-hall.cjs"
+  },
+  "dependencies": {
+    "@azure/msal-node": "^7.2.5",
+    "jose": "^6.3.1"
   }
 }

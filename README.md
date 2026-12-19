@@ -43,5 +43,9 @@ server.cjs และ package.json จัดทำเพิ่มเพื่อ�
 เพื่อนในเครือข่ายเดียวกันใช้ IP ของเครื่องที่เปิดเซิร์ฟเวอร์แทน localhost ถ้าไฟร์วอลล์อนุญาต
 กด WASD หรือใช้จอย เดินใกล้เก้าอี้แล้วกด E นั่งหรือลุก ซูมด้วย + และ -
 เดินเก็บดาว 5 ดวง ข้ามสะพาน และเหยียบคีย์เปียโนเพื่อเล่นเสียง ปุ่มมุมมองใช้สลับภาพรวมกับกล้องตามตัวละคร
-โถงใช้เซิร์ฟเวอร์ Node เดียว เก็บสถานะชั่วคราวในหน่วยความจำ ไม่มีบัญชีหรือระบบห้องส่วนตัว ใช้ในเครือข่ายที่เชื่อถือได้
+โถงใช้เซิร์ฟเวอร์ Node เดียว เก็บตำแหน่งชั่วคราวในหน่วยความจำ ไม่มีบัญชีหรือระบบห้องส่วนตัว ใช้ในเครือข่ายที่เชื่อถือได้
 ทดสอบเซิร์ฟเวอร์แยกด้วย node test-hall.cjs
+
+## Supabase
+Node 22, npm ci, npm start. Microsoft login is paused. Guest identity uses a signed HttpOnly cookie for 30 days. Logout clears the browser cookie. Positions and seat leases stay in Node memory. Profiles, room records, messages and invitations use Supabase. Rooms expire from discovery after 75 seconds without a heartbeat.
+Set SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, CAMPUS_KEY (random 32 bytes encoded as hex) and NU_ORIGIN in the server environment. Keep .env private. For a new database apply the migration and insert only the SHA-256 digest of the UTF-8 CAMPUS_KEY into nu_campus.access_key.digest as bytea. Do not expose nu_campus via the Data API.

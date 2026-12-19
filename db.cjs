@@ -1,0 +1,6 @@
+const {SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,CAMPUS_KEY}=process.env
+module.exports=async function db(actor,action,args={}){
+ const res=await fetch(SUPABASE_URL+'/rest/v1/rpc/'+(['motion','leave'].includes(action)?'nu_motion':'nu_campus_api'),{method:'POST',headers:{apikey:SUPABASE_PUBLISHABLE_KEY,'x-campus-key':CAMPUS_KEY,'Content-Type':'application/json'},body:JSON.stringify({actor,action,args}),signal:AbortSignal.timeout(9000)})
+ if(!res.ok){const {code}=await res.json();throw Error(code||String(res.status))}
+ return res.json()
+}
