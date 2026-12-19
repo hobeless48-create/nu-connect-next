@@ -45,14 +45,14 @@ export function buildRoom({Group,Box,Ball,Cylinder,Mesh,Instances,Color,Material
  if(layout)layout({box,ball,put,drum,round,plant,room})
  else{
  round('#bd7147',0,-.26,0,12.35,.49,10.35,.21)
- box('#c38353',0,-.05,0,12.03,.08,10.03)
- for(let j=0;j<20;j++)for(let i=0;i<4;i++)box(['#ffdaa5','#ffcf97','#ffdbb1','#f9ca93'][(i*7+j*3+j*i)%4],i*3-4.5,-.034,j*.5-4.75,2.99,.068,.488)
+ box('#f5c58d',34,-.05,35,80,.08,80)
+ for(let j=0;j<52;j++)for(let i=0;i<10;i++)box(['#ffdaa5','#ffcf97','#ffdbb1','#f9ca93'][(i*7+j*3+j*i)%4],i*3-4.5,-.034,j*.5-4.75,2.99,.068,.488)
  // Walls and window seat
- box(cream,0,2.6,-5,12.28,5.2,.28)
- box('#ffe3bd',-6,2.6,0,.28,5.2,10.15)
+ box(cream,34,40,-5,80.28,80,.28)
+ box('#ffe3bd',-6,40,35,.28,80,80.15)
  for(const y of [.16,5.17]){
-   round(oak,0,y,-5,12.4,.27,.42)
-   round(oak,-6,y,0,.42,.27,10.32)
+   round(oak,14,y,-5,40.4,.27,.42)
+   round(oak,-6,y,15,.42,.27,40.32)
  }
  box(navy,-5.81,3,0,.15,3.8,8.45)
  for(let j=-2;j<=2;j++){

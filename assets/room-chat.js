@@ -1,0 +1,78 @@
+export function roomChat({room,api,host,uid}){
+ const panel=document.createElement('div')
+ panel.id='room-chat'
+ panel.setAttribute('aria-label','แชตในห้อง')
+ panel.innerHTML='<div class="room-log" role="log" aria-live="polite"></div><form><input aria-label="แชตในห้อง" placeholder="แชตในห้อง…" maxlength="300" required><button aria-label="ส่งข้อความ">ส่ง</button>'+(host?'':'<button type="button" class="raise">✋ ยกมือ</button>')+'</form>'
+ document.body.append(panel)
+ const form=panel.querySelector('form'),input=form.querySelector('input'),log=panel.firstChild
+ const segmenter=Intl.Segmenter?new Intl.Segmenter('th',{granularity:'grapheme'}):null
+ let audio,cursor=0,pending=false
+ function unlock(){
+  if(!host||!window.AudioContext)return
+  audio??=new AudioContext()
+  if(audio.state==='suspended')audio.resume().catch(()=>{})
+ }
+ if(host)for(const type of ['pointerdown','keydown'])document.addEventListener(type,unlock,{capture:true})
+ function ding(){
+  if(audio?.state!=='running')return
+  for(const [hz,delay] of [[880,0],[1318,.12]]){
+   const tone=audio.createOscillator(),gain=audio.createGain(),at=audio.currentTime+delay
+   tone.frequency.value=hz
+   gain.gain.setValueAtTime(.001,at)
+   gain.gain.exponentialRampToValueAtTime(.12,at+.012)
+   gain.gain.exponentialRampToValueAtTime(.001,at+.65)
+   tone.connect(gain).connect(audio.destination);tone.start(at);tone.stop(at+.7)
+  }
+ }
+ function bubble(name,text,hand=false){
+  const item=document.createElement('div'),title=document.createElement('b')
+  title.textContent=name
+  item.append(title,document.createTextNode('  '+text))
+  if(hand)item.className='raised'
+  const length=segmenter?[...segmenter.segment(text)].length:Array.from(text).length
+  const ms=hand?5000:Math.max(1000,length*100)
+  log.append(item)
+  while(log.childElementCount>8)log.firstChild.remove()
+  item.animate([{opacity:1},{opacity:1,offset:.65},{opacity:0}],{duration:ms,fill:'forwards'})
+  setTimeout(()=>item.remove(),ms)
+ }
+ async function sync(kind='poll',text=''){
+  const events=await api('feed',{room,kind,text,after:cursor})
+  for(const e of events){
+   if(e.id<=cursor)continue
+   cursor=e.id
+   if(e.kind==='hand'){
+    bubble('✋ '+e.name,host?'ขอยกมือถาม':'แจ้งผู้สอนแล้ว',true)
+    if(host)ding()
+   }else bubble(e.sender===uid?'คุณ':e.name,e.text)
+  }
+ }
+ form.addEventListener('keydown',e=>e.stopPropagation())
+ form.addEventListener('keyup',e=>e.stopPropagation())
+ form.onsubmit=async e=>{
+  e.preventDefault()
+  const text=input.value.trim()
+  if(!text||pending)return
+  pending=true
+  try{await sync('chat',text);if(input.value.trim()===text)input.value=''}
+  catch{bubble('ส่งไม่ได้','ลองอีกครั้ง',true)}
+  finally{pending=false}
+ }
+ const hand=form.querySelector('.raise')
+ if(hand)hand.onclick=async()=>{
+  hand.disabled=true
+  try{await sync('hand')}catch{bubble('ยกมือไม่ได้','ลองอีกครั้ง',true)}
+  setTimeout(()=>hand.disabled=false,5000)
+ }
+ let stopped=false
+ async function poll(){
+  if(stopped)return
+  const board=document.querySelector('#boardView[open]')
+  const target=board||document.body
+  if(panel.parentNode!==target)target.append(panel)
+  try{await sync()}catch{}
+  if(!stopped)setTimeout(poll,900)
+ }
+ window.addEventListener('pagehide',()=>{stopped=true;audio?.close()},{once:true})
+ poll()
+}

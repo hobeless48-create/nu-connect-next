@@ -52,3 +52,8 @@ main .travel,main .hall-link,main .perf,main .compare{display:none!important}
 #campus .avatar i{background-size:515% auto;background-position:24.5% 41%}
 #campus .avatar:last-child i{background-position:49% 49%}
 @media(max-width:650px){#campus .avatar i{aspect-ratio:.76}}
+
+.player-tags{position:fixed;inset:0;pointer-events:none;z-index:4;overflow:hidden}
+.player-tags span,.player-tags button{position:absolute;left:0;top:0;width:max-content;height:auto;transition:none;transform:translate(-50%,-100%);background:#18365ee8;color:white;border:1px solid #ffffffa8;padding:3px 9px;border-radius:12px;font:600 12px system-ui;white-space:nowrap;box-shadow:0 2px 7px #19375b44}
+.player-tags button{pointer-events:auto;cursor:pointer}
+body:has(.wardrobe-panel) .player-tags{display:none}

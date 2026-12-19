@@ -1,0 +1,229 @@
+/* Keep movement controls and drawing tools out of the decorative layer. */
+#campus .gate{background:linear-gradient(145deg,#fff 24%,#edf7ff 68%,#d4ebff)}
+#campus .scene{position:relative;overflow:hidden}
+#campus :is(.brand,.caption,.access){position:relative;z-index:1}
+.nu-water{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+#campus .nu-water{position:absolute;z-index:0}
+.nu-water span{position:absolute;pointer-events:none}
+.nu-water i{position:absolute;inset:-104px;border-radius:50%;border:1.5px solid #329aff;box-shadow:inset 0 2px 4px #fffd,0 1px 5px #008aff73;animation:nu-water 1.32s cubic-bezier(.17,.52,.34,1) both}
+.nu-water i:nth-child(2){inset:-78px;animation-delay:140ms}
+.nu-water i:last-child{inset:-50px;animation-delay:280ms}
+@keyframes nu-water{0%{transform:scale(.025,.015);opacity:0}14%{opacity:.93}55%{opacity:.5}100%{transform:scale(1,.63);opacity:0}}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes nu-reveal{from{clip-path:inset(0 100% 0 0 round 22px);opacity:.4}to{clip-path:inset(0 round 22px);opacity:1}}
+ @keyframes nu-rise{from{opacity:0;translate:0 10px}}
+ @keyframes nu-check{from{scale:.88}70%{scale:1.04}}
+ :is(#nu-dialog,#nu-invite,#boardView)[open],.wardrobe-panel,.gate .access{animation:nu-reveal .38s cubic-bezier(.22,.75,.24,1)}
+ #campus dialog[open]::backdrop,#boardView[open]::backdrop{animation:nu-fade .24s both}
+ @keyframes nu-fade{from{opacity:0}}
+ #campus .dock,#nu-toast,#toast,#campus .feed,#campus #results .row{animation:nu-rise .26s both}
+ #results .row:nth-child(2){animation-delay:45ms}
+ #results .row:nth-child(3){animation-delay:85ms}
+ #campus .avatar.chosen,#campus #unread:not(:empty){animation:nu-check .28s}
+ :is(#campus,#lesson,#hall-bar,#boardView,.wardrobe-panel) button:enabled svg{transition:rotate .28s cubic-bezier(.2,1.6,.4,1)}
+ @media(hover:hover){
+ :is(#campus,#lesson,#hall-bar,#boardView,.wardrobe-panel) button:enabled:hover{outline:3px solid #008aff35;outline-offset:2px}
+ #campus button:enabled:hover svg{rotate:-10deg}
+ #campus [data-act=close]:hover svg,#campus [data-act=new]:hover svg{rotate:90deg}
+ #campus .row:hover{background:#eef7ff}
+ }
+}
+@media(prefers-reduced-motion:reduce){.nu-water{display:none}}
+@supports (transition-behavior:allow-discrete){
+ @media(prefers-reduced-motion:no-preference){
+  :is(#nu-dialog,#nu-invite,#boardView){
+   transition:opacity .18s,display .18s allow-discrete,overlay .18s allow-discrete;
+  }
+  :is(#nu-dialog,#nu-invite,#boardView):not([open]){opacity:0;pointer-events:none}
+ }
+}
+
+#campus dialog>.nu-water{z-index:-1;border-radius:inherit}
+@media(max-width:950px){
+ #campus .dock button{padding-inline:7px}
+ #campus .dock svg{display:none}
+}
+@media(max-width:380px){#campus .dock button{font-size:13px;padding-inline:5px}}
+#campus .friendRow{width:100%;justify-content:space-between;margin:6px 0;overflow-wrap:anywhere}
+#campus .friendRow span{color:#2465c7;font-size:21px}
+#friendView h3{font-size:15px;margin:18px 0 6px;color:#32568a}
+#friendView h2{overflow-wrap:anywhere}
+@media(max-width:1150px){
+ #campus .dock svg{display:none}
+ #campus .dock{gap:2px}
+ #campus .dock button{padding-inline:5px;font-size:14px}
+}
+@media(max-width:450px){
+ #campus .dock{overflow-x:auto;max-width:96vw}
+ #campus .dock button{font-size:13px;padding-inline:4px;flex:none}
+}
+#campus #nu-dialog:has(#results){width:min(95vw,740px)}
+#campus #results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-height:59dvh;overflow:auto;margin:16px 0;padding:2px 2px 6px}
+#results article{display:flex;flex-direction:column;gap:5px;padding:16px;border:1px solid #cde3ff;border-radius:21px;background:linear-gradient(140deg,#ecf6ff,white 70%);overflow-wrap:anywhere;color:#496286;font-size:14px}
+#results strong{font-size:18px;color:#173567}
+#results .roomMeta{display:flex;align-items:center;justify-content:space-between;color:#215bc1;font-weight:700}
+#campus .roomMeta svg{width:32px;height:32px;padding:6px;border-radius:11px;background:#d5eaff}
+#campus article:nth-child(even) .roomMeta svg{background:#ffead3;color:#bc5106}
+#campus #results small{letter-spacing:1px}
+#results .limits{margin:auto 0 4px;color:#245cb2;font-weight:700}
+#campus #results button:disabled{background:#e1eaf5;color:#526684;box-shadow:none}
+#results .empty{grid-column:1/-1}
+#campus .friendsOnly{display:flex;align-items:center;gap:8px}
+#campus .friendsOnly input{width:20px;height:20px;margin:0;accent-color:#2458cc}
+#notes{display:flex;overflow:auto;gap:6px;padding:6px 0 14px;border-bottom:1px solid #dceafb;margin-bottom:14px}
+#campus .noteChip,#campus .thread{background:transparent;border:none;box-shadow:none;padding:5px;min-width:0;gap:8px}
+#campus .noteChip{flex:0 0 105px;flex-direction:column;justify-content:end;font-size:13px}
+#campus .noteChip span{position:relative;padding:8px 10px;border-radius:16px;background:#e7f3ff;overflow-wrap:anywhere;white-space:normal;line-height:1.4}
+.noteChip span:after{content:"";position:absolute;bottom:-5px;left:42%;border-radius:50%;background:inherit;width:10px;height:10px}
+#campus .portrait{display:grid;place-items:center;background:linear-gradient(135deg,#71bbff,#224bd1);color:white;font: bold 20px system-ui;width:48px;height:48px;border-radius:50%;flex:none;box-shadow:0 0 0 2px white,0 0 0 4px #dfedff}
+#campus :nth-child(even)>.portrait{background:linear-gradient(145deg,#ffbc73,#e65b2d)}
+#threads{max-height:34dvh;overflow:auto;margin:10px 0}
+#campus .thread{width:100%;text-align:left;padding:12px;gap:14px;border-bottom:1px solid #edf3ff}
+#campus .thread:hover,#campus .noteChip:hover{background:#f0f7ff}
+.thread>span{flex:1;min-width:0}
+.thread span span,.thread b,.noteChip b{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.thread span span,.thread time{font-size:13px;color:#536e90;font-weight:400}
+#campus #history .bubble{width:fit-content;max-width:85%;padding:10px 14px;background:#edf5ff;border-radius:16px;margin:5px 0;overflow-wrap:anywhere;white-space:pre-wrap}
+#campus #history .own{margin-left:auto;background:#245bd4;color:white}
+@media(max-width:500px){#campus #nu-dialog:has(#results){padding:13px}#campus #results{gap:7px}#results article{padding:10px;font-size:13px}#results strong{font-size:16px}#campus #results button{padding:8px;font-size:14px}}
+#campus #nu-dialog[open]{display:block;max-height:88dvh}
+#campus #nu-dialog>.heading:first-child{position:sticky;top:0;z-index:3;background:white;display:flex;justify-content:space-between;padding:4px 0}
+#campus #friendView{position:static;display:block;max-height:59dvh;overflow:auto;padding:2px}
+#campus #nu-dialog [data-act=close]{position:static;flex:none;width:44px}
+#campus dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;padding:16px;background:#f0f7ff;border-radius:18px}
+#campus dd{margin:0;font-weight:bold;overflow-wrap:anywhere}
+#campus .dock:has(#phase){flex-wrap:wrap;justify-content:center;width:max-content;max-width:96vw}
+#campus #phase{font-size:13px;color:#2055be;padding:0 6px}
+#campus #nu-dialog .wide{overflow-wrap:anywhere}
+#campus .gate:has(#details) .access{align-self:start}
+#campus .gate:has(#details) .scene{min-height:120px}
+#campus .gate:has(#details) h1{margin:8px 0}
+#campus #details input{padding:9px;margin:4px 0 9px}
+#campus #nu-dialog #nu-toast{position:sticky;bottom:0;transform:none;left:auto}
+#campus .balance{padding:18px;background:linear-gradient(115deg,#143c9f,#1879dc);border-radius:20px;color:white;font-size:14px}#campus .balance strong{display:block;font-size:24px;margin:5px 0}
+@font-face{font-family:CampusThai;src:url('/assets/thai.woff2') format('woff2');font-weight:100 900;font-display:swap}
+#campus,#campus button,#campus input,#campus textarea,#campus select,#hall-bar button{font-family:CampusThai,"Segoe UI",system-ui,sans-serif}
+#campus{--blue:#2057d8;color:#18376a}
+#campus #nu-dialog,#campus #nu-invite{background:radial-gradient(ellipse at 95% 0,#d9ebff,transparent 55%),linear-gradient(145deg,#fff,#f4f9ff);border:1px solid #fff;box-shadow:0 22px 80px #062f6b42,inset 0 1px 2px white;border-radius:28px}
+#campus #nu-dialog>.heading:first-child{background:linear-gradient(110deg,#f9fcff,#dfedff);border-radius:18px;padding:7px 9px 7px 15px;margin-bottom:16px}
+#campus .heading h2{font-size:22px;letter-spacing:-.4px;font-weight:800;line-height:1.35;margin:0;border-left:5px solid #ff883b;padding-left:10px}
+#campus .dock{background:#fffffff5;border:1px solid white;box-shadow:0 6px 22px #163d7926}
+#campus button.primary{background:linear-gradient(110deg,#194ccb,#1678ee);box-shadow:0 5px 12px #145cd524}
+#campus #friendView h3{color:#2357a7;font-weight:700}
+#campus .friendRow,#campus .thread,#campus dl{background:#fff;border:1px solid #e2edff;box-shadow:0 3px 9px #193d7310;margin-bottom:8px}
+#campus dl dt{color:#526e96;font-size:14px}
+#campus dl dd{text-align:right}
+#campus #results article{background:linear-gradient(155deg,#fff 55%,#edf5ff);box-shadow:0 3px 8px #103b750d}
+#campus #results .limits{color:#94410c;font-size:13px}
+#campus .noteChip span{color:#173965;background:#fff;box-shadow:0 3px 10px #20497c1a}
+#campus .balance{background:radial-gradient(ellipse at top right,#3494ff,transparent 70%),linear-gradient(110deg,#132e81,#165ddd)}
+#hall-bar{padding:0;background:none;box-shadow:none}
+#hall-bar button:last-child{background:#2458d7;border:3px solid white;border-radius:24px;box-shadow:0 4px 14px #152f6040}
+@media(max-width:500px){#campus .dock:not(:has(#phase)) button{font-size:12px;padding:5px}#campus .heading h2{font-size:19px}#campus #results article{font-size:13px}#campus dl{font-size:14px;padding:11px}}
+#campus #signout{width:min(92vw,390px);text-align:center;background:linear-gradient(155deg,#e6f3ff,#fff 60%);border:1px solid white;border-radius:26px;padding:26px}
+#campus #signout i{display:inline-grid;place-items:center;width:52px;height:52px;border-radius:18px;color:#245bd4;background:white;box-shadow:0 5px 18px #2854ac20}
+#campus #signout h2{margin:14px 0 4px}
+#campus #signout p{font-size:15px;margin:0 0 6px;color:#466184}
+#campus #signout button{padding:8px;flex:1}
+#campus #signout [role=alert]{color:#a3361d}
+@media(prefers-reduced-motion:no-preference){#campus #signout[open]{animation:nu-reveal .28s ease-out}}
+#campus .identity{display:flex;gap:14px;align-items:center;margin-bottom:14px}
+#campus .identity div{flex:1;min-width:0;overflow-wrap:anywhere}
+#campus .identity strong{display:block;font-size:20px}
+#campus .identity small{letter-spacing:0}
+#account-face{width:84px;height:84px;border-radius:50%;background:#def0ff;border:3px solid white;box-shadow:0 0 0 2px #a2cbff}
+#campus #details select{margin:4px 0 10px;padding:11px;cursor:pointer;text-overflow:ellipsis}
+#campus .bio{background:#e7f2ff;border-radius:18px;padding:15px}
+@media(max-width:460px){#campus .identity{gap:9px}#account-face{width:68px;height:68px}#campus .identity button{padding:7px 11px}}
+
+body:has(.wardrobe-panel) #campus .dock,body:has(.wardrobe-panel) #hall-bar{display:none!important}
+#room-chat{position:fixed;z-index:8;left:16px;bottom:88px;width:min(355px,92vw);font:500 14px CampusThai,system-ui;color:#183664;pointer-events:none}
+#room-chat form{display:flex;gap:5px;padding:5px;background:#fffffff5;border-radius:21px;box-shadow:0 5px 18px #16376526;pointer-events:auto}
+#room-chat input{flex:1;min-width:0;border:0;background:#eef6ff;padding:8px 11px;font:inherit;font-size:16px;user-select:text;border-radius:16px;color:inherit}
+#room-chat button{position:static;margin:0;width:auto;height:42px;border:0;border-radius:16px;padding:0 12px;background:#205cdb;color:white;font:inherit;font-weight:700;cursor:pointer}
+#room-chat button.raise{background:#fff0dc;color:#85420a}
+#room-chat button:disabled{opacity:.55}
+#room-chat .room-log{display:flex;flex-direction:column;justify-content:end;align-items:start;gap:5px;max-height:30dvh;overflow:hidden}
+#room-chat .room-log div{background:#103464eb;color:#fff;border-radius:15px;padding:8px 13px;overflow-wrap:anywhere;max-width:100%;box-sizing:border-box}
+#room-chat .room-log b{color:#a4dcff}
+#room-chat .room-log .raised{background:#ffe0a8;color:#773b06}
+#room-chat .raised b{color:#59330a}
+#room-chat .room-log:not(:empty){margin-bottom:8px}
+@media(max-width:920px),(pointer:coarse){#room-chat{bottom:auto;top:calc(182px + env(safe-area-inset-top));left:4vw;display:flex;flex-direction:column-reverse}#room-chat .room-log{margin-top:6px}}
+@media(max-height:550px){#room-chat{top:74px;left:8px;width:min(330px,52vw)}}
+#boardView #room-chat{position:sticky;top:auto;bottom:0;left:0;margin:6px 0 0;display:block}
+#boardView #room-chat .room-log{position:absolute;bottom:100%;width:100%}
+
+#room-chat{box-sizing:border-box;transform:none;text-align:left}
+#room-chat input{width:auto}
+#room-chat .room-log div{flex:none}
+@media(max-width:500px){#room-chat{top:204px}#campus .dock:has(#phase){gap:1px}#campus .dock:has(#phase) button{min-height:36px;font-size:12px;padding:4px 7px}}
+.study-mode #campus .dock:has(#phase){left:auto;right:18px;transform:none;width:max-content;top:18px;z-index:12;max-width:calc(100vw - 270px);overflow:visible}
+.room-settings,.pen-group{position:relative}
+#campus .room-settings>button{padding:8px 11px;background:#e9f3ff}
+#campus .room-settings svg{fill:none;stroke:currentColor;stroke-width:2}
+#room-options,#pen-options{position:absolute;right:0;top:calc(100% + 8px);padding:7px;background:#fff;border:1px solid #d6e6ff;border-radius:18px;box-shadow:0 10px 40px #16396a35;z-index:30;width:186px;max-height:55dvh;overflow:auto}
+#room-options[hidden],#pen-options[hidden]{display:none!important}
+#campus .dock #room-options button,#boardView .tools #pen-options button{justify-content:flex-start;width:100%;font-size:15px;display:flex;align-items:center;gap:9px;padding:10px 14px;min-height:43px;border:none}
+#campus .dock #room-options button:hover,#boardView #pen-options button:hover{background:#edf5ff;color:#16376b}
+#campus .dock #room-options svg{display:block}
+#campus .dock .room-zoom{color:#215dd1;min-width:46px;background:#f2f7ff}
+#boardView .pen-toggle{display:inline-flex;align-items:center;gap:4px;color:#164dc0}
+#pen-options{width:150px;right:auto;left:0}
+#pen-options button:before{content:"";width:14px;height:14px;border-radius:50%;background:#164dc0;box-shadow:0 0 0 2px #e7efff}
+#pen-options button:nth-child(2):before{background:#d4314c}
+#pen-options button:nth-child(3):before{background:#ffce38}
+#pen-options button:nth-child(4):before{background:#eee}
+.study-mode #lesson{transform:none;left:0;right:0;margin:auto;max-width:calc(100vw - 336px);bottom:16px}
+.study-mode #lesson .use{position:fixed;box-shadow:0 4px 12px #0b3b7140;border:2px solid white;min-width:78px;min-height:40px}
+.study-mode #lesson .end{display:none}
+.study-mode #room-chat{bottom:96px}
+@media(max-width:920px),(pointer:coarse){
+.study-mode #campus .dock:has(#phase){top:78px;left:0;right:0;margin:auto;max-width:97vw;gap:2px}
+.study-mode #campus .dock:has(#phase) button{padding:6px 9px;min-height:38px;font-size:13px}
+.study-mode #campus .dock:has(#phase)>button svg{display:none}
+.study-mode #lesson{max-width:96vw;bottom:calc(175px + env(safe-area-inset-bottom))}
+.study-mode #room-chat{top:174px;bottom:auto}
+.study-mode #boardView #room-chat{top:auto;bottom:0}
+}
+@media(max-width:520px){
+.study-mode #phase{order:9;flex-basis:100%;text-align:center;font-size:12px}
+.study-mode #campus .dock:has(#phase){width:fit-content}
+.study-mode #campus .dock:has(#phase) button{padding:5px 7px}
+}
+@media(max-height:550px){
+.study-mode #campus .dock:has(#phase){left:auto;right:5px;top:6px;max-width:calc(100vw - 205px)}
+.study-mode #lesson{bottom:6px;max-width:calc(100vw - 282px)}
+.study-mode #room-chat{top:86px;bottom:auto}
+.study-mode #boardView #room-chat{top:auto;bottom:0}
+}
+.study-mode #campus .dock .room-settings>button{background:#e6f0ff;color:#194fae;min-width:42px}
+.study-mode #campus .room-settings>button svg{display:block!important}
+.study-mode .dock .room-settings #room-options{top:calc(100% + 10px)}
+@media(max-width:520px){.study-mode .dock .room-settings #room-options{top:calc(100% + 33px)}}
+@media(max-height:550px){.study-mode #room-chat{bottom:auto}}
+@media(min-height:551px) and (max-width:920px){.study-mode #lesson{bottom:calc(198px + env(safe-area-inset-bottom))}}
+#boardView #toast{pointer-events:none;top:auto;bottom:14px;right:15px;max-width:45vw}
+#nu-confirm{box-sizing:border-box;width:min(92vw,400px);padding:25px;border-radius:26px;border:1px solid white;box-shadow:0 20px 70px #10264a55;background:linear-gradient(145deg,#ebf5ff,#fff 80%);color:#183669;font:500 16px CampusThai,system-ui}
+#nu-confirm::backdrop{background:#0b234c66;backdrop-filter:blur(5px)}
+#nu-confirm h2{margin:0;font-size:22px}
+#nu-confirm p{white-space:pre-line;overflow-wrap:anywhere;color:#436182;margin:10px 0 20px}
+#nu-confirm form{display:flex;gap:10px}
+#nu-confirm button{position:static;flex:1;border:1px solid #d5e5ff;border-radius:15px;background:white;color:#1c458b;font:700 15px CampusThai,system-ui;height:48px;padding:0 10px}
+#nu-confirm button[value=accept]{background:#2059d9;color:white}
+#nu-confirm input{box-sizing:border-box;user-select:text;width:100%;margin:0 0 16px;padding:10px}
+@media(prefers-reduced-motion:no-preference){#nu-confirm[open]{animation:nu-reveal .28s ease-out}}
+body:has(.wardrobe-panel) :is(#room-chat,#lesson,.wardrobe-toggle,.swap,main footer){display:none!important}
+#campus #nu-dialog .role-demo{margin:9px 0 0 auto;padding:5px 12px;min-height:35px;font-size:13px;color:#244fb6;background:#edf5ff;border-radius:20px}
+#campus .old-demo{display:block;margin:12px auto;text-align:center;color:#194eb7;font-weight:600}
+#campus img.chat-face.portrait,#campus img#account-face.chat-face{width:48px;height:48px;object-fit:cover;border:2px solid white;background:#dcedff;display:block}
+@media(min-width:650px){
+ #campus #results article{gap:3px;padding:12px 15px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+ #campus #results article>*{grid-column:1/-1}
+ #campus #results article>small{grid-column:2;grid-row:3;letter-spacing:0}
+ #campus #results article>div:nth-child(3){grid-column:1;grid-row:3}
+ #campus #results article>.limits{grid-column:2;grid-row:4;margin:0;text-align:right}
+ #campus #results article>div:nth-child(5){grid-column:1;grid-row:4}
+ #campus #results article>button{margin-top:4px}
+ #campus #threads .thread{padding:9px 12px;margin-bottom:5px}
+}

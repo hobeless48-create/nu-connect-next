@@ -1,4 +1,8 @@
-import {appAudience, openAppShare, showAppStream, closeAppStream, appShareIsOpen, positionAppStream} from './app-share.js'
+import {ask} from './assets/confirm.js'
+import {lessonStream} from './assets/lesson-stream.js'
+let relay
+const roomId=new URLSearchParams(location.search).get('id')
+import {appAudience, showAppStream, closeAppStream, appShareIsOpen, positionAppStream} from './app-share.js'
 import {notebook} from './notebook.js'
 let book
 const board=document.createElement('canvas')
@@ -14,6 +18,7 @@ function paint(image){
     ctx.drawImage(image,(board.width-w*k)/2,(board.height-h*k)/2,w*k,h*k)
   }
   if(texture)texture.needsUpdate=true
+  if(window.nuHosting)relay?.dirty()
 }
 export function attachBoard(Texture){
   texture=new Texture(board);texture.colorSpace='srgb';texture.generateMipmaps=false;texture.minFilter=1006
@@ -46,24 +51,9 @@ async function setPage(data,local=false){
   if(local){
     if(img)stop('screen',true)
     sendPage()
-    dialog.querySelector('.removePage').hidden=!img
     say(img?'แสดงภาพบนกระดานแล้ว':'นำภาพออกแล้ว')
   }
   redraw()
-}
-async function selectPage(input){
-  const file=input.files[0];input.value=''
-  if(!file)return
-  try{
-    const img=await createImageBitmap(file)
-    const tmp=document.createElement('canvas')
-    const scale=Math.min(1,1440/img.width,1440/img.height)
-    tmp.width=Math.max(1,Math.round(img.width*scale));tmp.height=Math.max(1,Math.round(img.height*scale))
-    const g=tmp.getContext('2d');g.fillStyle='white';g.fillRect(0,0,tmp.width,tmp.height)
-    g.drawImage(img,0,0,tmp.width,tmp.height);img.close()
-    const blob=await new Promise(resolve=>tmp.toBlob(resolve,'image/jpeg',.88))
-    await setPage(await blob.arrayBuffer(),true)
-  }catch{say('เปิดภาพไม่ได้ ลองเลือกไฟล์ PNG หรือ JPEG')}
 }
 function redraw(){
   paint(video ? (video.readyState>=2 ? video : null) : page)
@@ -106,6 +96,18 @@ function ui(){
   $('listen').textContent=speaker.paused?'ฟังเสียง':'ปิดเสียง'
   $('retry').hidden=appAudience||!viewer||!!peer
   dialog.querySelector('.tools').hidden=!!viewer
+  if(relay){
+    $('end').hidden=!window.nuHosting
+    $('retry').hidden=true
+    $('invite').hidden=!window.nuHosting
+    $('invite').disabled=false
+    $('invite').textContent='คัดลอกลิงก์'
+    if(viewer){
+      voice.hidden=$('listen').hidden=false
+      voice.textContent=$('listen').textContent=relay.audible?'ปิดเสียง':'ฟังเสียง'
+      $('listen').classList.toggle('live',relay.playing&&!relay.audible)
+    }
+  }
 }
 let inkSequence=0,received=0
 function sendInk(to){
@@ -129,6 +131,7 @@ function publish(c,kind){
 function stop(kind,silent=false){
   const stream=sources[kind]
   if(!stream)return
+  if(kind==='mic')relay?.stopMic()
   delete sources[kind]
   stream.getTracks().forEach(t=>t.stop())
   for(const c of listeners.values()){
@@ -147,7 +150,7 @@ function silence(kind){
 }
 function end(message,keepNotes=false){
   nonce++
-  if(!keepNotes){book?.reset();setPage(null);dialog.querySelector('.removePage').hidden=true}
+  if(!keepNotes){book?.reset();setPage(null)}
   const old=peer;peer=null;link=null;remote=null
   stop('screen',true);stop('mic',true)
   listeners.clear();old?.destroy()
@@ -182,7 +185,7 @@ function join(p){
   setTimeout(()=>{if(c===remote&&!c.open)end('เข้าห้องไม่ได้ ตรวจลิงก์หรือลองเปลี่ยนเครือข่าย')},18000)
 }
 function start(){
-  if(peer)return
+  if(peer||relay)return
   if(!window.Peer||!window.RTCPeerConnection)return say('อุปกรณ์นี้ไม่รองรับการเชื่อมต่อสด')
   secret=target?.[2]||crypto.randomUUID()
   const p=peer=new Peer(crypto.randomUUID(),{secure:true})
@@ -190,7 +193,7 @@ function start(){
   p.on('open',id=>{
     if(p!==peer)return
     if(viewer)return join(p)
-    link=location.origin+'/?room#watch='+id+'.'+secret
+    link=location.origin+'/?room&id='+roomId
     window.nuLive?.('#watch='+id+'.'+secret)
     ui();say('ห้องพร้อมแล้ว · กดคัดลอกลิงก์เพื่อเชิญผู้เรียน')
   })
@@ -240,24 +243,28 @@ async function capture(kind){
   try{
     start()
     const p=peer
-    if(!p)return
-    const s=await (mic?navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true},video:false}):navigator.mediaDevices.getDisplayMedia({video:{frameRate:20},audio:false}))
+    if(!p&&!relay)return
+    const s=await (mic?navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:false,channelCount:1},video:false}):navigator.mediaDevices.getDisplayMedia({video:{frameRate:20},audio:false}))
     if(p!==peer){s.getTracks().forEach(t=>t.stop());return}
+    if(mic&&relay){
+      try{await relay.mic(s)}catch(err){s.getTracks().forEach(t=>t.stop());throw err}
+    }
     sources[kind]=s
     s.getTracks()[0].onended=()=>{if(sources[kind]===s)stop(kind)}
     if(!mic)showVideo(s)
     for(const c of listeners.values())publish(c,kind)
     ui();say(mic?'เปิดไมค์แล้ว · ผู้มีลิงก์ห้องจะได้ยินเสียง':'เริ่มแชร์หน้าจอแล้ว · ผู้มีลิงก์ห้องจะเห็นภาพ')
-  }catch{say(mic?'เปิดไมค์ไม่ได้ ตรวจสิทธิ์ไมโครโฟน':'ยกเลิกหรือไม่ได้รับสิทธิ์แชร์หน้าจอ')}
+  }catch(err){say(mic?({NotAllowedError:'กรุณาอนุญาตไมโครโฟนในการตั้งค่าเว็บไซต์',NotFoundError:'ไม่พบไมโครโฟน',NotReadableError:'ไมโครโฟนถูกใช้งานอยู่ ลองปิดแอปอื่น'}[err.name]||'เปิดไมค์ไม่ได้ ลองใช้เบราว์เซอร์รุ่นล่าสุด'):'ยกเลิกหรือไม่ได้รับสิทธิ์แชร์หน้าจอ')}
   finally{
     btn.disabled=false
     if(!mic)boardShare.disabled=false
   }
 }
 async function invite(){
+  if(relay)link=location.origin+'/?room&id='+roomId
   if(!link)return start()
   try{await navigator.clipboard.writeText(link);say('คัดลอกลิงก์แล้ว · ส่งเฉพาะผู้เรียนที่ไว้ใจ')}
-  catch{prompt('ลิงก์ผู้ชม',link)}
+  catch{await ask('ลิงก์ผู้ชม','เลือกลิงก์เพื่อคัดลอกด้วยตนเอง','ปิด',link)}
 }
 function nearest(){
   if(!active)return null
@@ -282,7 +289,7 @@ function sit(){
 }
 function openBoard(){
   if(dialog.open)dialog.close()
-  else {dialog.showModal();if(video)video.play().catch(()=>{});if(!viewer)say(link?'ทุกคนในห้องเห็นรูปและลายเส้นที่แชร์':'กดสร้างลิงก์ในหน้าห้องเพื่อเชิญผู้เรียน')}
+  else {dialog.showModal();if(video)video.play().catch(()=>{});if(!viewer)say(relay?.ready?'กำลังส่งกระดานให้ผู้เรียน':link?'ทุกคนในห้องเห็นรูปและลายเส้นที่แชร์':'กดสร้างลิงก์ในหน้าห้องเพื่อเชิญผู้เรียน')}
 }
 function interact(){
   if(appShareIsOpen())return
@@ -295,46 +302,48 @@ function interact(){
 function refresh(){
   if(!bar||!active)return
   bar.hidden=active.blocked
-  const state=occupied[active.id]?'ลุก':nearest()?.d<=2.05?'นั่ง':'ดูจอ'
+  const {id,camera,V}=active
+  const sitting=occupied[id],near=sitting||nearest()
   const action=bar.querySelector('.use')
-  if(action.textContent!=='E · '+state)action.textContent='E · '+state
-  bar.querySelector('.view').hidden=!appAudience&&!!viewer&&state==='ดูจอ'
+  action.hidden=active.blocked||!near||(!sitting&&near.d>2.05)
+  if(action.hidden)return
+  const [x,z]=near.seat
+  const point=new V(x,1.15,z).project(camera)
+  const left=(point.x+1)*innerWidth/2
+  const top=(1-point.y)*innerHeight/2
+  action.style.left=Math.max(5,Math.min(innerWidth-96,left+(left>innerWidth/2?-102:20)))+'px'
+  action.style.top=Math.max(6,Math.min(innerHeight-55,top))+'px'
+  const label=sitting?'E · ลุก':'E · นั่ง'
+  if(action.textContent!==label)action.textContent=label
 }
 function setup(){
   viewer=target?.[1]||window.nuWaiting || appAudience
   bar=document.createElement('div');bar.id='lesson'
-  bar.innerHTML='<button class="use"></button><button class="view">ดูจอ</button><button class="mic">เปิดไมค์</button><button class="send">แชร์หน้าจอ</button><button class="appShare">แชร์ผ่านแอป</button><button class="invite">สร้างลิงก์</button><a class="preview" target="_blank" rel="noopener noreferrer" hidden>ลองดู</a><button class="end">จบห้อง</button><button class="listen">ฟังเสียง</button><button class="retry">เชื่อมต่อใหม่</button>'
+  bar.innerHTML='<button class="use"></button><button class="view">ดูจอ</button><button class="mic">เปิดไมค์</button><button class="send">แชร์หน้าจอ</button><button class="invite">สร้างลิงก์</button><a class="preview" target="_blank" rel="noopener noreferrer" hidden>ลองดู</a><button class="end">จบห้อง</button><button class="listen">ฟังเสียง</button><button class="retry">เชื่อมต่อใหม่</button>'
   notice=document.createElement('output');notice.id='toast';notice.hidden=true
   dialog=document.createElement('dialog');dialog.id='boardView'
-  dialog.innerHTML='<div class="toolbar"><div class="tools"><button data-ink="#1b469c" class="picked">น้ำเงิน</button><button data-ink="#e53c45">แดง</button><button data-ink="erase">ยางลบ</button><button class="clear">ล้างหมึก</button><button class="addPage">แชร์รูป</button><input hidden type="file" accept="image/png,image/jpeg,image/webp"><button class="removePage" hidden>เอารูปออก</button></div><button class="boardShare" hidden>แชร์หน้าจอ</button><button class="voice"></button><button class="close">ปิด · E</button></div>'
+  dialog.innerHTML='<div class="toolbar"><div class="tools"><button data-ink="#1b469c" class="picked">น้ำเงิน</button><button data-ink="#e53c45">แดง</button><button data-ink="erase">ยางลบ</button><button class="clear">ล้างหมึก</button></div><button class="boardShare" hidden>แชร์หน้าจอ</button><button class="voice"></button><button class="close">ปิด · E</button></div>'
   dialog.append(board);document.body.append(bar,dialog,notice)
   dialog.onclose=()=>document.body.append(notice)
   dialog.querySelector('.close').onclick=openBoard
-  $('use').onclick=interact;$('view').onclick=appAudience ? ()=>showAppStream(say) : openBoard
-  $('appShare').hidden=!!viewer
-  $('appShare').onclick=()=>openAppShare(message=>{stop('mic',true);stop('screen',true);say(message)})
+  $('use').onclick=sit;$('view').onclick=appAudience ? ()=>showAppStream(say) : openBoard
   $('mic').onclick=()=>capture('mic');$('send').onclick=()=>capture('screen')
   $('invite').onclick=invite;$('retry').onclick=start
   $('end').onclick=()=>window.nuHosting?window.nuExit():end('จบห้องแล้ว · ปิดไมค์และหยุดแชร์')
-  $('listen').onclick=()=>{if(speaker.paused)listen();else{speaker.pause();ui()}}
+  $('listen').onclick=()=>{if(relay)return relay.toggle();if(speaker.paused)listen();else{speaker.pause();ui()}}
   for(const k of ['mic','send','invite'])$(k).hidden=!!viewer
   book=notebook({dialog,board,ink,redraw,queueInk,say,viewer,background:(canvas,bytes)=>{
     if(canvas)stop('screen',true)
     pageVersion++;page?.close?.();page=canvas;pageData=bytes
-    dialog.querySelector('.removePage').hidden=true
     if(bytes||!canvas)sendPage()
   }})
-  const picker=dialog.querySelector('.imageFile')||dialog.querySelector('input')
-  picker.onchange=()=>selectPage(picker)
-  dialog.querySelector('.addPage').onclick=()=>picker.click()
-  dialog.querySelector('.removePage').onclick=()=>setPage(null,true)
   dialog.querySelector('.boardShare').onclick=()=>capture('screen')
   dialog.querySelector('.voice').onclick=()=>viewer?$('listen').click():$('mic').click()
   ui()
   if(appAudience)say('กดดูจอเพื่อเข้าร่วมห้องที่ติวเตอร์แชร์ผ่านแอป')
   else if(location.hash.startsWith('#class='))say('ลิงก์ห้องผ่านแอปไม่ถูกต้อง')
-  else if(!viewer&&!canCapture)say('ใช้ปุ่มแชร์ผ่านแอปเพื่อส่งจอมือถือหรือแท็บเล็ต')
   window.addEventListener('keydown',e=>{
+    if(document.getElementById('nu-confirm')||e.target.closest?.('input,textarea,select'))return
     if(appShareIsOpen()){e.stopImmediatePropagation();return}
     if(e.code==='KeyE'){e.preventDefault();if(!e.repeat)interact()}
     if(dialog.open)e.stopImmediatePropagation()
@@ -342,7 +351,16 @@ function setup(){
   document.querySelector('.travel')?.addEventListener('click',e=>{
     e.stopPropagation();end();sessionStorage.setItem('leftLesson','1');location.href='/?hall'
   },true)
-  window.addEventListener('pagehide',()=>{closeAppStream();end()})
+  window.addEventListener('pagehide',()=>{closeAppStream();relay?.close();end()})
+  if(roomId&&!appAudience&&(window.nuHosting||target?.[1]==='relay')){
+    relay=lessonStream({host:window.nuHosting,room:roomId,board,paint,say,ui,screen:()=>!!sources.screen})
+    ui()
+    relay.start().catch(()=>say('เริ่มห้องเรียนไม่ได้ กรุณาโหลดหน้าใหม่'))
+    if(viewer)document.addEventListener('pointerdown',e=>{
+      if(!e.target.closest('.listen,.voice'))relay.listen()
+    },{once:true})
+    return
+  }
   if((viewer||window.nuHosting)&&!window.nuWaiting&&!appAudience)start()
 }
 if(!new URLSearchParams(location.search).has('room')&&sessionStorage.getItem('leftLesson')){
@@ -358,7 +376,7 @@ export function sitting(id){return appShareIsOpen()||!!occupied[id]||dialog?.ope
 export function pose(id,isActive,positions,seats,root,model,blocked,V,Q,camera){
   if(isActive){
     positionAppStream(camera,V)
-    active={id,positions,seats,blocked}
+    active={id,positions,seats,blocked,camera,V}
     if(!bar)setup()
     refresh()
   }

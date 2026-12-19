@@ -25,12 +25,12 @@ export function buildHall(T){
   const m=new T.Mesh(new T.Box(w,h,.04),new T.Basic({map:tex}));m.position.set(x,y,z);m.rotation.y=a;room.add(m)
  }
  // Tiled atrium and tall glazed facades
- box(wood,0,-.46,0,64.5,.8,48.5)
- for(let i=0;i<32;i++)for(let j=0;j<24;j++)box(['#ffdfb7','#ffe5be','#ffe8ca'][(i*j+i+j)%3],2*i-31,-.06,2*j-23,1.982,.12,1.982)
- box(pale,0,5.8,-24,64.5,11.6,.46)
- box('#a2dcf6',-32,5.8,0,.38,11.6,48)
- for(let z=-24;z<=24;z+=2)box(blue,-31.75,5.8,z,.18,11.55,.12)
- for(let y of [1,4,7,10.8])box(blue,-31.72,y,0,.19,.15,48)
+ box(pale,48,-.46,56,160.5,.8,160.5)
+ for(let i=0;i<50;i++)for(let j=0;j<42;j++)box(['#ffdfb7','#ffe5be','#ffe8ca'][(i*j+i+j)%3],2*i-31,-.06,2*j-23,1.982,.12,1.982)
+ box(pale,48,60,-24,160.5,120,.46)
+ box('#a2dcf6',-32,60,56,.38,120,160)
+ for(let z=-24;z<=60;z+=2)box(blue,-31.75,16,z,.18,32,.12)
+ for(let y of [1,4,7,10.8,14,17,20,23,26,29])box(blue,-31.72,y,18,.19,.15,84)
  for(let z=-24;z<=24;z+=6){
   box(pale,-31.6,5.8,z,.7,11.6,.55)
   box(wood,-31.17,8,z,.24,2,.42);box('#fffbd4',-31,8,z,.18,1.6,.34)
@@ -152,18 +152,26 @@ function sit(){
  const {b}=local
  if(seat){Object.assign(b,back);seat=null}
  else{
-  const dist=([x,z])=>Math.hypot(b.x-x,b.z-z)
-  const near=chairs.filter(([x,z])=>level(x,z)===b.y&&!others.some(([,u,v,,s])=>s&&Math.hypot(x-u,z-v)<.5)).sort((a,c)=>dist(a)-dist(c))[0]
-  if(!near||dist(near)>3){hint('เดินใกล้เก้าอี้ก่อน');return}
+  const near=availableChair(b)
+  if(!near)return
   back={x:b.x,z:b.z};seat={seat:near};[b.x,b.z]=near
  }
  bar.querySelector('button').textContent=seat?'E · ลุก':'E · นั่ง'
+}
+function availableChair(b){
+ let nearest=null,limit=2
+ for(const chair of chairs){
+  const [x,z]=chair,d=Math.hypot(b.x-x,b.z-z)
+  if(d>limit||level(x,z)!==b.y||others.some(([,u,v,,s])=>s&&Math.hypot(x-u,z-v)<.5))continue
+  limit=d;nearest=chair
+ }
+ return nearest
 }
 export function hallPresence(peers,status,rejected){
  others=peers
  if(!bar)return
  if(rejected&&seat===rejected){Object.assign(local.b,back);seat=null;hint('ที่นั่งนี้มีคนแล้ว')}
- bar.firstChild.textContent=status
+
 }
 export function currentSeat(){return seat}
 export function hallTick(b,root,model,V,Q){
@@ -172,10 +180,11 @@ export function hallTick(b,root,model,V,Q){
  local={b}
  if(bar){animatePark(b);return}
  bar=document.createElement('div');bar.id='hall-bar'
- bar.innerHTML='<span>กำลังเชื่อมต่อ</span><button>E · นั่ง</button><b>★ 0/5</b><button>มุมมอง</button>'
+ bar.innerHTML='<button>E · นั่ง</button>'
+ bar.style.display='none'
  document.body.append(bar)
  bar.querySelector('button').onclick=sit
- bar.lastChild.onclick=()=>window.dispatchEvent(new Event('hall-view'))
+
  addEventListener('keydown',e=>{if(e.code==='KeyE'&&!e.repeat)sit()})
 
 }
@@ -305,6 +314,9 @@ function animatePark(b){
   if(n>=0){keys[n].material.color.set(gold);tone(n)}
   activeNote=n
  }
+ const visible=seat||n>=0||availableChair(b)
+ const display=visible?'flex':'none'
+ if(bar.style.display!==display)bar.style.display=display
  const label=seat?'E · ลุก':n>=0?'E · เล่นโน้ต':'E · นั่ง'
  if(performance.now()>hintUntil&&bar.querySelector('button').textContent!==label)bar.querySelector('button').textContent=label
  stars.forEach((m,i)=>{
@@ -313,7 +325,7 @@ function animatePark(b){
   p.y=level(p.x,p.z)+1.74+.23*S(t*2+i)
   if(Math.hypot(p.x-b.x,p.z-b.z)<1.24){
    m.visible=false;found++
-   bar.querySelector('b').textContent=found===5?'★ ครบ 5 ดวง':'★ '+found+'/5'
+   hint('★ '+found+'/5')
    tone(4);tone(7,.13)
   }
  })
