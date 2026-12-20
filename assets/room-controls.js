@@ -44,5 +44,28 @@ export function roomControls(dock){
  const options=settings.lastChild
  options.append(...dock.querySelectorAll('[data-act=invite],[data-act=lock],[data-act=friends],[data-act=messages],[data-act=profile]'))
  dock.append(settings)
+ const phase=dock.querySelector('#phase')
+ const compact=matchMedia('(max-width: 720px)')
+ function placePhase(){
+  if(compact.matches)options.prepend(phase)
+  else dock.insertBefore(phase,settings)
+ }
+ placePhase()
+ compact.addEventListener('change',placePhase)
  dropdown(settings.firstChild,options)
+}
+
+export function lessonFan(bar){
+ const list=document.createElement('div')
+ list.id='lesson-actions'
+ list.append(...bar.querySelectorAll(':scope > :not(.use)'))
+ const trigger=document.createElement('button')
+ trigger.className='fan-toggle'
+ trigger.setAttribute('aria-controls',list.id)
+ trigger.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 15l7-7 7 7"/></svg>เครื่องมือ'
+ bar.append(trigger,list)
+ dropdown(trigger,list)
+ list.addEventListener('click',e=>{if(e.target.closest('a'))trigger.click()})
+ const status=()=>trigger.classList.toggle('live',!!list.querySelector('.live:not([hidden])'))
+ new MutationObserver(status).observe(list,{attributes:true,subtree:true,attributeFilter:['class','hidden']})
 }

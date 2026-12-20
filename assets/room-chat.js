@@ -2,7 +2,7 @@ export function roomChat({room,api,host,uid}){
  const panel=document.createElement('div')
  panel.id='room-chat'
  panel.setAttribute('aria-label','แชตในห้อง')
- panel.innerHTML='<div class="room-log" role="log" aria-live="polite"></div><form><input aria-label="แชตในห้อง" placeholder="แชตในห้อง…" maxlength="300" required><button aria-label="ส่งข้อความ">ส่ง</button>'+(host?'':'<button type="button" class="raise">✋ ยกมือ</button>')+'</form>'
+ panel.innerHTML='<div class="room-log" role="log" aria-live="polite"></div><form><input aria-label="แชตในห้อง" placeholder="แชตในห้อง…" maxlength="300" required><button aria-label="ส่งข้อความ">ส่ง</button>'+(host?'':'<button type="button" class="raise">ยกมือ</button>')+'</form>'
  document.body.append(panel)
  const form=panel.querySelector('form'),input=form.querySelector('input'),log=panel.firstChild
  const segmenter=Intl.Segmenter?new Intl.Segmenter('th',{granularity:'grapheme'}):null
@@ -42,7 +42,7 @@ export function roomChat({room,api,host,uid}){
    if(e.id<=cursor)continue
    cursor=e.id
    if(e.kind==='hand'){
-    bubble('✋ '+e.name,host?'ขอยกมือถาม':'แจ้งผู้สอนแล้ว',true)
+    bubble(e.name,host?'ขอยกมือถาม':'แจ้งผู้สอนแล้ว',true)
     if(host)ding()
    }else bubble(e.sender===uid?'คุณ':e.name,e.text)
   }
@@ -59,6 +59,26 @@ export function roomChat({room,api,host,uid}){
   finally{pending=false}
  }
  const hand=form.querySelector('.raise')
+ const controls=document.createElement('div')
+ controls.className='chat-buttons'
+ controls.innerHTML='<button type="button" aria-controls="chat-compose" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6 4V6a2 2 0 0 1 2-2Z M7 9h10M7 13h6"/></svg>แชต</button>'
+ const toggle=controls.firstChild
+ form.id='chat-compose'
+ form.hidden=true
+ if(hand)controls.append(hand)
+ panel.append(controls)
+ function openChat(open){
+  form.hidden=!open
+  toggle.setAttribute('aria-expanded',String(open))
+  if(open)input.focus()
+ }
+ toggle.onclick=()=>openChat(form.hidden)
+ document.addEventListener('pointerdown',e=>{
+  if(!form.hidden&&!panel.contains(e.target))openChat(false)
+ },true)
+ form.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){e.preventDefault();openChat(false);toggle.focus()}
+ })
  if(hand)hand.onclick=async()=>{
   hand.disabled=true
   try{await sync('hand')}catch{bubble('ยกมือไม่ได้','ลองอีกครั้ง',true)}

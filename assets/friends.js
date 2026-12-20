@@ -1,3 +1,4 @@
+import {footsteps} from './game-audio.js'
 import {resting} from './character.js'
 import {movement} from './movement.js'
 import {hall,hallWalk,hallPresence,currentSeat,level} from './hall.js'
@@ -28,7 +29,9 @@ function receive(rows){
   const key=id+':'+avatar+':'+colors.join(',')
   let p=peers.get(id)
   if(!p||p.key!==key){
-   p={id,key,avatar,outfit:Object.fromEntries(slots.map((k,i)=>[k,colors[i]])),x,z,yaw}
+   // Pack hat and hair into the existing appearance field to preserve timestamps.
+   const Hat=Math.floor(colors[0]/3);colors[0]%=3
+   p={id,key,avatar,outfit:{Hat:0,...Object.fromEntries(slots.map((k,i)=>[k,colors[i]]))},x,z,yaw}
    peers.set(id,p);changed=true
   }
   const now=performance.now()
@@ -111,7 +114,8 @@ export function broadcast(b,root,id,move,outfit,V){
  if(!zone)return
  const d=new V(0,0,1).applyQuaternion(root.quaternion)
  const seat=hall?currentSeat():indoor?isSeated(id):null
- const pose=[b.x,b.z,Math.atan2(d.x,d.z),+!!seat,id,seat?0:move,...slots.map(k=>outfit[k]||0)].map(v=>Math.round(v*100)/100)
+ footsteps(b.x,b.z,move,!!seat,indoor)
+ const pose=[b.x,b.z,Math.atan2(d.x,d.z),+!!seat,id,seat?0:move,...slots.map(k=>k==="Hair"?outfit.Hair||0:outfit[k]||0)].map(v=>Math.round(v*100)/100)
  latest={pose,seat,id,b}
  if(!document.hidden)stream.send(pose)
  if(!started){started=true;sync()}

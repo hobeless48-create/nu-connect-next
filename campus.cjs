@@ -106,7 +106,7 @@ module.exports={user,async handle(req,res,path){
   if(action==='motion'||action==='leave'){
    const {zone,tab,pose}=args
    if(typeof zone!=='string'||zone.length>36||!/^[-a-f0-9]{36}$/.test(tab))return send(null,400)
-   if(action==='motion'&&(!Array.isArray(pose)||pose.length!==11||!pose.every(Number.isFinite)||Math.abs(pose[0])>32||Math.abs(pose[1])>24||Math.abs(pose[2])>3.15||pose.slice(3).some((n,i)=>!Number.isInteger(n)||n<0||n>[1,1,2,2,2,4,2,2][i])))return send(null,400)
+   if(action==='motion'&&(!Array.isArray(pose)||pose.length!==11||!pose.every(Number.isFinite)||Math.abs(pose[0])>32||Math.abs(pose[1])>24||Math.abs(pose[2])>3.15||pose.slice(3).some((n,i)=>!Number.isInteger(n)||n<0||n>[1,1,2,11,2,4,2,2][i])))return send(null,400)
    if(action==='motion')pose.push(Date.now(),tab)
    const result=await db(u.uid,action,{zone,tab,pose})
    if(action==='motion'&&args.stream===true&&!result.full){

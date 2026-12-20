@@ -1,7 +1,7 @@
 import {ask} from './confirm.js'
 const labels={incoming:'คำขอเป็นเพื่อน',friend:'เพื่อนของฉัน',outgoing:'ส่งคำขอแล้ว',available:'ผู้เล่นออนไลน์'}
 const actions={request:'เพิ่มเพื่อน',accept:'ยอมรับ',decline:'ปฏิเสธ',cancel:'ยกเลิกคำขอ',remove:'ลบเพื่อน'}
-export function friendPanel({api,modal,btn,esc,online,compose,dialog}){
+export function friendPanel({api,modal,btn,esc,avatar,thread,online,compose,dialog}){
  let peer,version=0
  const here=()=>dialog()?.open&&dialog().querySelector('#friendView')
  const back=()=>btn('backFriends','กลับไปที่รายชื่อ','','wide')
@@ -30,7 +30,7 @@ export function friendPanel({api,modal,btn,esc,online,compose,dialog}){
     const rows=[...all.values()].filter(x=>x.status===status)
     if(!rows.length)continue
     html+='<h3>'+label+' · '+rows.length+'</h3>'
-    for(const x of rows)html+='<button class="friendRow" data-status="'+status+'" data-act="person/'+esc(x.id)+'">'+esc(x.name)+'<span>›</span></button>'
+    for(const x of rows)html+='<button class="friendRow" data-status="'+status+'" data-act="person/'+esc(x.id)+'">'+avatar(x.name,x.id)+esc(x.name)+'<span>›</span></button>'
    }
    html=(html||'<p>ยังไม่มีผู้เล่นออนไลน์</p>')+btn('friends','รีเฟรชรายชื่อ','','wide')
   }
@@ -53,7 +53,8 @@ export function friendPanel({api,modal,btn,esc,online,compose,dialog}){
    if(a!=='remove')load(a)
    else ask('ลบเพื่อน?','ต้องการลบเพื่อนคนนี้ออกจากรายชื่อหรือไม่','ลบเพื่อน').then(ok=>{if(ok&&here())load(a)})
   }else if(here()&&peer&&(a==='friendMessage'||a==='friendInvite')){
-   compose(a==='friendInvite',{id:peer,name:here().querySelector('h2').textContent})
+   if(a==='friendMessage')return thread(peer,here().querySelector('h2').textContent)
+   compose(true,{id:peer,name:here().querySelector('h2').textContent})
   }else return false
   return true
  }

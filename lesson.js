@@ -1,3 +1,4 @@
+import {lessonFan} from './assets/room-controls.js'
 import {ask} from './assets/confirm.js'
 import {lessonStream} from './assets/lesson-stream.js'
 let relay
@@ -324,6 +325,7 @@ function setup(){
   dialog=document.createElement('dialog');dialog.id='boardView'
   dialog.innerHTML='<div class="toolbar"><div class="tools"><button data-ink="#1b469c" class="picked">น้ำเงิน</button><button data-ink="#e53c45">แดง</button><button data-ink="erase">ยางลบ</button><button class="clear">ล้างหมึก</button></div><button class="boardShare" hidden>แชร์หน้าจอ</button><button class="voice"></button><button class="close">ปิด · E</button></div>'
   dialog.append(board);document.body.append(bar,dialog,notice)
+  if(document.body.classList.contains("study-mode"))lessonFan(bar)
   dialog.onclose=()=>document.body.append(notice)
   dialog.querySelector('.close').onclick=openBoard
   $('use').onclick=sit;$('view').onclick=appAudience ? ()=>showAppStream(say) : openBoard

@@ -1,3 +1,4 @@
+import {gameAudio} from './game-audio.js'
 import {buildRoom} from '/classroom.js'
 import {seatPose} from '/lesson.js'
 export const hall=new URLSearchParams(location.search).has('hall')
@@ -190,7 +191,7 @@ export function hallTick(b,root,model,V,Q){
 }
 if(hall)document.documentElement.classList.add('grand-hall')
 
-let stars=[],fish=[],keys=[],audioCtx,activeNote=-1,found=0
+let stars=[],fish=[],keys=[],activeNote=-1,found=0
 function buildPark({box,ball,drum,plant,round,block,sign,T,room}){
  stars=[];fish=[];keys=[];found=0
  const pink='#ff8ca4',rose='#ffb4bf',aqua='#43ccde'
@@ -284,13 +285,8 @@ function buildPark({box,ball,drum,plant,round,block,sign,T,room}){
 function noteAt(b){
  return Math.abs(b.z-3)<2.34&&Math.abs(b.x+13)<5?Math.floor((b.x+18)/1.25):-1
 }
-function enableAudio(){
- if(!hall||!window.AudioContext)return
- audioCtx??=new AudioContext()
- if(audioCtx.state==='suspended')audioCtx.resume().catch(()=>{})
-}
-if(hall)for(const type of ['keydown','pointerdown'])addEventListener(type,enableAudio,{passive:true})
 function tone(index,delay=0){
+ const audioCtx=gameAudio()
  if(!audioCtx)return
  const oscillator=audioCtx.createOscillator(),volume=audioCtx.createGain(),t=audioCtx.currentTime+delay
  oscillator.frequency.value=[262,294,330,349,392,440,494,523][index]
